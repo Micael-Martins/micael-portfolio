@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/typography.css";
+@theme inline {
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-line: var(--border);
+  --font-sans: var(--font-body);
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--surface); color: var(--text); font-family: var(--font-body); }
+.skip-intro .intro-screen { display: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--text); }
+.container-shell { width: min(calc(100% - 2.5rem), var(--content-width)); margin-inline: auto; }
+.text-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -.075em; line-height: .92; }
+.section-title { font-size: var(--text-heading); }
+.eyebrow { font-size: var(--text-small); letter-spacing: .13em; text-transform: uppercase; font-weight: 700; }
+.marquee-track { animation: marquee 30s linear infinite; width: max-content; }
+.marquee-track[data-paused='true'] { animation-play-state: paused; }
+@media (max-width: 767px) { .marquee-track { animation: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.mi-draw-m { clip-path: inset(0 100% 0 0); animation: draw-m 1.25s var(--ease-in-out) forwards; }
+.mi-draw-i { clip-path: inset(0 0 100% 0); animation: draw-i .4s var(--ease-out) 1.42s forwards; }
+.mi-trail { opacity: 0; transform-origin: center top; animation: mark-trail .45s var(--ease-out) 1.65s both; }
+@keyframes draw-m { to { clip-path: inset(0 0 0 0); } }
+@keyframes draw-i { to { clip-path: inset(0 0 0 0); } }
+@keyframes mark-trail { 0% { opacity: 0; transform: scaleY(.1); } 35% { opacity: .4; } 100% { opacity: 0; transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen { display: none; }
+  html { scroll-behavior: auto; }
+  .marquee-track, .mi-draw-m, .mi-draw-i, .mi-trail { animation: none; }
+  .mi-draw-m, .mi-draw-i { clip-path: none; }
+  .mi-trail { opacity: 0; }
+  .phone-seed { display: none; }
+}

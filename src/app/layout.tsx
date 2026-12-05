@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { RouteTransition } from '@/components/route-transition';
+export const metadata: Metadata = { title: 'Micael Martins — Desenvolvedor mobile', description: 'Portfólio em construção de Micael Martins, desenvolvedor mobile.' };
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="pt-BR" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('mi-intro-seen'))document.documentElement.classList.add('skip-intro')}catch(e){}" }} /><RouteTransition>{children}</RouteTransition></body></html>; }

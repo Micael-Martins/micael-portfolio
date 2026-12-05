@@ -1,0 +1,8 @@
+:root {
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --text-small: clamp(.78rem,.7rem + .2vw,.88rem);
+  --text-body: clamp(1rem,.9rem + .35vw,1.18rem);
+  --text-heading: clamp(2.6rem,1.6rem + 4vw,5.8rem);
+  --text-hero: clamp(4.5rem,2rem + 10vw,12rem);
+}
