@@ -4,6 +4,8 @@ Este documento registra os requisitos acordados para apresentar o autor, mostrar
 
 As decisões de arquitetura estão documentadas em [arquitetura.md](arquitetura.md).
 
+As correções visuais de 5 de dezembro de 2026 estão em [melhorias do protótipo](melhorias-do-prototipo.md) e no [esqueleto revisado](esqueleto-inicial-do-site.md). Para a próxima avaliação, consultar também os [critérios de aceite](../docs/acceptance-criteria.md). A primeira implementação está distante da direção visual desejada.
+
 ## Requisitos funcionais
 
 | Código | Requisito |
@@ -44,4 +46,4 @@ A confirmação de sucesso no formulário deve indicar que a mensagem foi aceita
 - **Acessibilidade:** definir os critérios de aceitação, incluindo navegação por teclado, contraste, descrição de imagens e preferência por movimento reduzido.
 - **Compatibilidade:** definir os navegadores e tamanhos de tela utilizados na validação.
 
-Tecnologias e fornecedores serão definidos posteriormente.
+A base escolhida usa Next.js, React, TypeScript e Tailwind, com GSAP e Motion para animações. Lenis e Three.js são opções a avaliar conforme as referências e os protótipos. Manter cores centralizadas em tokens, tipografia em arquivo próprio e componentes reutilizáveis.

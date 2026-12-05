@@ -2,6 +2,15 @@
 
 Referências escolhidas por Micael para a próxima rodada de estudos da abertura, da navegação e da rolagem. As observações registram o que chamou sua atenção em cada site.
 
+## Referências detalhadas em 5 de dezembro
+
+- [Jack, 3D Creator](jack-3d-creator-prompt.md). Prompt completo para estudar hero de tela inteira, animação do Sobre mim e composição de serviços.
+- [Random Letter Swap Nav](random-letter-swap-nav.md). Prompt e wrapper recebidos para o efeito das letras da navegação.
+- [ContainerScroll](container-scroll-animation.md). Código e prompt da perspectiva e escala do iPad, a adaptar para iPhone.
+- [YADDA](yadda-site-estudo.md). Histórico de commits, rastros públicos de construção e estudo técnico do dispositivo 3D.
+
+As correções de direção estão em [melhorias do protótipo](../melhorias-do-prototipo.md). A implementação atual está distante da intenção visual do usuário.
+
 ## Referência principal para a v1
 
 [Rishi Thakor](https://therishithakor.com/home) é a referência principal de Micael para a hierarquia do portfólio. A página organiza o conteúdo em apresentação profissional, trabalhos, trajetória e contato.

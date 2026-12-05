@@ -3,6 +3,8 @@
 **Status:** exploratório, sujeito a mudanças significativas.
 **Data:** 4 de dezembro de 2026.
 
+**Revisão de 5 de dezembro de 2026:** o usuário avaliou a primeira implementação em aproximadamente 2/10. A direção visual continua em desenvolvimento. As correções atuais estão em [melhorias do protótipo](melhorias-do-prototipo.md) e no [esqueleto revisado](esqueleto-inicial-do-site.md). A hierarquia implementada e o build aprovado não equivalem à aprovação visual da página.
+
 Este documento reúne a direção de criação discutida para o portfólio pessoal. É um ponto de partida para investigar sua identidade e seu sistema visual, não um design system concluído, uma especificação de interface ou uma aprovação de layout. As propostas podem ser revistas conforme surgirem referências, estudos de UI e experimentos.
 
 Não há definição de paleta de cores neste documento. A investigação de cores e suas aplicações terá uma etapa própria de trabalho de UI.
@@ -67,9 +69,9 @@ Como hipótese de execução, posição, escala, contorno e cantos podem evoluir
 
 Na seção de projetos, o visitante poderá selecionar ícones e abrir uma representação do aplicativo, explorando o trabalho dentro do dispositivo.
 
-Ainda não foi definido se essa experiência será uma simulação funcional, uma demonstração guiada, uma sequência de telas interativas ou outra solução. Também não está decidido quanto do comportamento de cada aplicativo será reproduzido.
+O usuário definiu que os projetos surgem como ícones quando o iPhone centraliza. A seleção abre um app dentro dele e depois expande a apresentação para a janela inteira do site. A profundidade de simulação funcional de cada aplicativo e o retorno à vitrine ainda serão definidos.
 
-A apresentação deverá permitir compreender o projeto, além de observar sua interface. Uma possibilidade discutida é exibir contexto ao redor do dispositivo: nome, problema resolvido, participação do autor, decisões e resultados. Essa organização ainda não foi escolhida.
+A apresentação expandida deverá permitir compreender contexto, participação e história do projeto. Sua organização visual ainda será estudada. ContainerScroll e o dispositivo 3D do YADDA fornecem referências para diferentes aspectos desse percurso.
 
 ## 6. Movimento e microinterações
 
@@ -132,7 +134,7 @@ A pesquisa deverá abranger skills, ferramentas, repositórios, bibliotecas e co
 
 Os recursos deverão responder às necessidades reais do projeto, como animação ligada à rolagem, transformação do dispositivo, microinterações, demonstração de aplicativos e adaptação ao celular. Qualidade visual, capacidade de personalização, desempenho, acessibilidade, licença, manutenção e compatibilidade serão critérios de comparação.
 
-Nenhuma ferramenta, biblioteca ou dependência foi escolhida nesta conversa. A seleção deverá apoiar a identidade proposta e se integrar à arquitetura do projeto.
+A primeira implementação usa Next.js, React, TypeScript, Tailwind, GSAP e Motion. Lenis permanece opção de estudo para rolagem. A referência YADDA acrescenta Three.js como possibilidade para profundidade real do dispositivo. A escolha de componentes de Aceternity, React Bits e 21st.dev deverá acompanhar as referências selecionadas pelo usuário e o design system editável.
 
 ## 13. Investigações pendentes
 
