@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Micael Martins | Desenvolvedor mobile</title>
+  <meta name="description" content="Micael Martins, desenvolvedor mobile com interesse em UI e UX.">
+  <meta name="theme-color" content="#f5f6f7">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f6f7;
+      --ink: #171717;
+      --muted: #4e555d;
+      --line: #d8dce0;
+      --gutter: clamp(24px, 6vw, 100px);
+      --settle: cubic-bezier(.23, 1, .32, 1);
+      font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .shell {
+      min-height: 100svh;
+      max-width: 1680px;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .top {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .top p { margin: 0; letter-spacing: -.01em; }
+
+    #replay {
+      all: unset;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-inline: 12px;
+      margin-inline-end: -12px;
+      border-radius: 8px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 180ms var(--settle), background-color 180ms var(--settle);
+    }
+
+    #replay[hidden] { display: none; }
+    #replay svg { width: 15px; height: 15px; transition: transform 220ms var(--settle); }
+    #replay:active svg { transform: scale(.87); }
+    :focus-visible { outline: 2px solid #334457; outline-offset: 3px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      #replay:hover { color: var(--ink); background: #e9ecef; }
+      #replay:hover svg { transform: rotate(-19deg); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 3.8vw, 64px);
+      padding-block: clamp(40px, 7vh, 84px);
+    }
+
+    .intro { max-width: 100%; padding-block: 4px; }
+
+    h1 {
+      margin: 0 0 30px -.048em;
+      font-size: clamp(3.8rem, min(9.5vw, 17.5vh), 9.7rem);
+      font-weight: 650;
+      line-height: .87;
+      letter-spacing: -.035em;
+    }
+
+    .name-row {
+      display: block;
+      overflow: hidden;
+      padding: .11em .09em .13em .048em;
+      margin-block: -.11em -.13em;
+    }
+
+    .name-row span { display: block; transform-origin: left bottom; }
+
+    .role {
+      font-size: clamp(1.2rem, 2.05vw, 1.75rem);
+      font-weight: 550;
+      line-height: 1.2;
+      letter-spacing: -.028em;
+      margin: 0 0 8px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: clamp(.975rem, 1.5vw, 1.12rem);
+      line-height: 1.5;
+      max-width: 33ch;
+      margin: 0;
+    }
+
+    .art {
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 1.04;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      max-width: 588px;
+      justify-self: end;
+    }
+
+    .surface {
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 12%, #fcfdfe 0, transparent 61%),
+        linear-gradient(146deg, #e9edf0, #dbe1e7);
+      box-shadow: inset 0 0 0 1px #c7d0d977, inset 0 1px 0 #fff;
+    }
+
+    .sheen {
+      position: absolute;
+      inset: -20% -35%;
+      background: linear-gradient(110deg, transparent 36%, #fff9 49%, transparent 63%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .signature {
+      display: block;
+      width: 68%;
+      max-width: 360px;
+      z-index: 1;
+      overflow: visible;
+      fill: var(--ink);
+    }
+
+    @media (max-width: 750px) {
+      .top { height: 64px; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        gap: 30px;
+        padding-block: 36px 34px;
+      }
+      h1 {
+        font-size: clamp(3.75rem, 16.2vw, 7rem);
+        margin-bottom: 24px;
+      }
+      .art { aspect-ratio: 1.48; max-width: none; }
+      .surface { border-radius: 23px; }
+      .signature { width: auto; height: 79%; max-height: 290px; max-width: 72%; }
+    }
+
+    @media (max-width: 360px) {
+      .hero { gap: 24px; padding-block: 26px; }
+      h1 { font-size: clamp(3.3rem, 16.5vw, 3.75rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; }
+      #replay:hover svg, #replay:active svg { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <p>Portfólio</p>
+      <button id="replay" type="button" hidden>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 6.8a6 6 0 1 1-.7 5.3M5 3v4.2h4.2"/>
+        </svg>
+        Rever abertura
+      </button>
+    </header>
+
+    <main class="hero">
+      <div class="intro">
+        <h1 aria-label="Micael Martins">
+          <span class="name-row" aria-hidden="true"><span id="first-name">Micael</span></span>
+          <span class="name-row" aria-hidden="true"><span id="last-name">Martins</span></span>
+        </h1>
+        <div id="intro-copy">
+          <p class="role">Desenvolvedor mobile</p>
+          <p class="description">Crio aplicativos e cuido de como cada interação responde ao toque.</p>
+        </div>
+      </div>
+      <div class="art">
+        <div class="surface" id="surface" aria-hidden="true"><div class="sheen" id="sheen"></div></div>
+        <svg class="signature" viewBox="145 66 318 328" role="img" aria-labelledby="logo-title logo-description">
+        <title id="logo-title">Monograma MI</title>
+        <desc id="logo-description">Um M de ombros arredondados e uma haste direita separada por um recorte.</desc>
+        <defs>
+          <clipPath id="i-reveal">
+            <path id="i-window" d="M365 160 H415 V344 H365Z"/>
+          </clipPath>
+          <filter id="trail-blur" filterUnits="userSpaceOnUse" x="411" y="141" width="22" height="224">
+            <feGaussianBlur stdDeviation="1.2 5.5"/>
+          </filter>
+        </defs>
+        <g id="mark" class="ink">
+          <path id="m"
+            d="M203 337 V133 C203 119 219 113 229 124
+               L297 213 Q304 222 311 213 L379 124 C389 113 405 119 405 133
+               V136 Q405 141 401 144 L379 161 Q376 163 373 167 L313 250
+               Q304 262 295 250 L237 172 Q233 167 233 174 V337
+               Q233 344 226 344 H210 Q203 344 203 337Z"/>
+          <path id="i" clip-path="url(#i-reveal)"
+            d="M375 180 Q375 174 382 169 L391 163 C398 158 405 162 405 170
+               V337 Q405 344 398 344 H382 Q375 344 375 337Z"/>
+          <g id="trail" opacity="0" aria-hidden="true">
+            <use href="#trail-line" filter="url(#trail-blur)" opacity=".7"/>
+            <line id="trail-line" x1="420" x2="420" y1="160" y2="160"
+              stroke="#171717" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Signature geometry and timing from the frozen MI reference.
+    const m = document.getElementById("m");
+    const finishedM = m.getAttribute("d");
+    const stemWindow = document.getElementById("i-window");
+    const trail = document.getElementById("trail");
+    const trailLine = document.getElementById("trail-line");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const stemTop = 160;
+    const baseline = 344;
+
+    function sampleOutline(data, count) {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", data);
+      const length = path.getTotalLength();
+      return Array.from({ length: count + 1 }, (_, index) =>
+        path.getPointAtLength(length * index / count));
+    }
+
+    // Each pair follows opposite edges of the finished M through the same turn.
+    // They meet at a single rounded brush tip, so no two ink surfaces overlap.
+    const inkSections = [
+      [123, "M203 337 V151", "M233 337 V151"],
+      [29, "M203 151 V133 C203 119 219 113 229 124 L247.2 147.82", "M233 151 V174 Q233 167 237 172"],
+      [61, "M247.2 147.82 L297 213", "M237 172 L281 231.1724"],
+      [17, "M297 213 Q300.5 217.5 304 217.5", "M281 231.1724 L295 250 Q299.5 256 304 256"],
+      [20, "M304 217.5 Q307.5 217.5 311 213", "M304 256 Q308.5 256 313 250 L326 232.0167"],
+      [70, "M311 213 L379 124", "M326 232.0167 L373 167"],
+    ];
+    const edgeA = [];
+    const edgeB = [];
+    for (const [steps, outer, inner] of inkSections) {
+      const cut = edgeA.length ? 1 : 0;
+      edgeA.push(...sampleOutline(outer, steps).slice(cut));
+      edgeB.push(...sampleOutline(inner, steps).slice(cut));
+    }
+    const tipSteps = 24;
+    const shoulder = sampleOutline("M379 124 C389 113 405 119 405 133 V136 Q405 141 401 144 L379 161 Q376 163 373 167", tipSteps);
+    const heel = sampleOutline("M233 337 Q233 344 226 344 H210 Q203 344 203 337", 18);
+
+    // Each key sets time, distance along the M and speed at the turn.
+    // The first and last strokes are quick, with a slower diagonal between them.
+    const drawKeys = [
+      [0.10, 0.00, 0.00],
+      [0.40, 0.45, 0.42],
+      [0.92, 0.72, 0.46],
+      [1.18, 1.00, 0.00],
+    ];
+    const stemStart = 1.42;
+    const stemLanding = 1.62;
+    const stemDuration = stemLanding - stemStart;
+    const trailStart = stemStart + .22 * stemDuration;
+    const trailPeak = stemStart + .78 * stemDuration;
+    const trailEnd = stemLanding + .18;
+
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const ramp = (time, start, end) => clamp((time - start) / (end - start));
+    const smooth = value => value * value * (3 - 2 * value);
+    const pulse = (time, start, peak, end) =>
+      smooth(ramp(time, start, peak)) * (1 - smooth(ramp(time, peak, end)));
+    const dropDistance = progress => .24 * progress + .76 * progress ** 2.4;
+
+    function drawnDistance(time) {
+      for (let index = 1; index < drawKeys.length; index++) {
+        const [end, endDistance, endSpeed] = drawKeys[index];
+        if (time > end) continue;
+        const [start, startDistance, startSpeed] = drawKeys[index - 1];
+        const u = ramp(time, start, end);
+        const interval = end - start;
+        // Cubic Hermite interpolation keeps speed continuous across sections.
+        return (1 - smooth(u)) * startDistance + smooth(u) * endDistance
+          + interval * u * (1 - u) * ((1 - u) * startSpeed - u * endSpeed);
+      }
+      return 1;
+    }
+
+    function interpolate(a, b, progress) {
+      return { x: a.x + (b.x - a.x) * progress, y: a.y + (b.y - a.y) * progress };
+    }
+
+    function drawM(progress) {
+      if (progress === 0 || progress === 1) {
+        m.setAttribute("d", progress === 1 ? finishedM : "");
+        return;
+      }
+
+      const position = progress * (edgeA.length - 1);
+      const last = Math.floor(position);
+      const a = interpolate(edgeA[last], edgeA[last + 1], position - last);
+      const b = interpolate(edgeB[last], edgeB[last + 1], position - last);
+      const width = Math.hypot(b.x - a.x, b.y - a.y);
+      // A wider section at a turn needs a shallower cap to avoid a bulge.
+      const depth = Math.min(15, width / 2, 1180 / width ** 1.3);
+      const normalX = (b.y - a.y) / width;
+      const normalY = (a.x - b.x) / width;
+      const finish = smooth(ramp(progress, .94, 1));
+      const contact = smooth(ramp(progress, 0, .037));
+
+      const points = edgeA.slice(0, last + 1);
+      for (let index = 0; index <= tipSteps; index++) {
+        const fraction = index / tipSteps;
+        const angle = fraction * Math.PI;
+        const beam = interpolate(a, b, (1 - Math.cos(angle)) / 2);
+        const curve = Math.sin(angle) * depth;
+        const roundTip = { x: beam.x + normalX * curve, y: beam.y + normalY * curve };
+        const offset = interpolate({ x: a.x - 379, y: a.y - 124 }, { x: b.x - 373, y: b.y - 167 }, fraction);
+        const finalTip = { x: shoulder[index].x + offset.x, y: shoulder[index].y + offset.y };
+        points.push(interpolate(roundTip, finalTip, finish));
+      }
+      points.push(...edgeB.slice(0, last + 1).reverse(), ...heel.slice(1));
+
+      const coordinates = points.map(({ x, y }) =>
+        `${(218 + (x - 218) * contact).toFixed(2)} ${(baseline + (y - baseline) * contact).toFixed(2)}`);
+      m.setAttribute("d", `M${coordinates.join(" L")}Z`);
+    }
+
+    function renderSignature(time) {
+      drawM(drawnDistance(time));
+      const down = ramp(time, stemStart, stemLanding);
+      const inkY = stemTop + (baseline - stemTop) * dropDistance(down);
+
+      // Keep the slanted top fixed while the moving end of the I stays soft.
+      const radius = 13 * (1 - smooth(ramp(inkY, baseline - 22, baseline)));
+      const corner = Math.min(radius, inkY - stemTop);
+      stemWindow.setAttribute("d", down === 1 ? "M365 160 H415 V344 H365Z" :
+        `M374.5 ${stemTop} H405.5 V${inkY - corner} Q405.5 ${inkY} ${405.5 - corner} ${inkY}
+          H${374.5 + corner} Q374.5 ${inkY} 374.5 ${inkY - corner}Z`);
+
+      // The auxiliary stroke carries the speed and finishes at the fixed baseline.
+      const trailOpacity = reducedMotion.matches ? 0 : .68 * pulse(time, trailStart, trailPeak, trailEnd);
+      const trailTip = Math.max(stemTop, inkY - 5);
+      const settle = smooth(ramp(time, stemLanding, trailEnd));
+      const trailLength = (14 + 46 * smooth(down)) * (1 - .85 * settle);
+      trailLine.setAttribute("y1", Math.max(stemTop, trailTip - trailLength));
+      trailLine.setAttribute("y2", trailTip);
+      trail.setAttribute("opacity", trailOpacity);
+
+    }
+    const replay = document.getElementById("replay");
+    const firstName = document.getElementById("first-name");
+    const lastName = document.getElementById("last-name");
+    const copy = document.getElementById("intro-copy");
+    const surface = document.getElementById("surface");
+    const sheen = document.getElementById("sheen");
+    const entryEase = "cubic-bezier(.23,1,.32,1)";
+    const revealEase = "cubic-bezier(.65,0,.25,1)";
+    const openingDuration = 2360;
+    let frame = 0;
+    let players = [];
+
+    function endOpening() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      for (const player of players) player.cancel();
+      players = [];
+      renderSignature(openingDuration / 1000);
+    }
+
+    function playOpening() {
+      endOpening();
+      if (reducedMotion.matches) return;
+
+      // All tracks share one clock so the plate opens when the I reaches its base.
+      const start = document.timeline.currentTime;
+      function track(element, keyframes, delay, duration, easing = entryEase) {
+        const player = element.animate(keyframes, { duration, delay, easing, fill: "both" });
+        player.startTime = start;
+        players.push(player);
+      }
+
+      track(firstName, [
+        { transform: "translateY(102%)", opacity: .35 },
+        { transform: "translateY(0)", opacity: 1 },
+      ], 180, 820);
+
+      track(lastName, [
+        { transform: "translateY(110%)", opacity: .35 },
+        { transform: "translateY(0)", opacity: 1 },
+      ], 315, 940);
+
+      track(copy, [
+        { transform: "translateY(14px)", opacity: 0 },
+        { transform: "translateY(0)", opacity: 1 },
+      ], 680, 620);
+
+      const radius = getComputedStyle(surface).borderTopLeftRadius;
+      track(surface, [
+        { clipPath: "inset(12% 40% 12% 59% round " + radius + ")", opacity: 0 },
+        { clipPath: "inset(8% 38% 8% 54% round " + radius + ")", opacity: .9, offset: .3 },
+        { clipPath: "inset(0% 0% 0% 0% round " + radius + ")", opacity: 1 },
+      ], 1440, 860, revealEase);
+
+      track(sheen, [
+        { transform: "translateX(-22%)", opacity: 0 },
+        { transform: "translateX(0%)", opacity: .55, offset: .35 },
+        { transform: "translateX(26%)", opacity: 0 },
+      ], 1560, 760);
+
+      renderSignature(0);
+      const landing = document.timeline.currentTime;
+      function tick(now) {
+        const elapsed = now - landing;
+        renderSignature(Math.min(openingDuration, elapsed) / 1000);
+        if (elapsed < openingDuration) frame = requestAnimationFrame(tick);
+        else endOpening();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function updateMotionPreference() {
+      replay.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) endOpening();
+    }
+
+    replay.addEventListener("click", playOpening);
+    reducedMotion.addEventListener("change", updateMotionPreference);
+    updateMotionPreference();
+    if (!reducedMotion.matches) playOpening();
+  </script>
+</body>
+</html>

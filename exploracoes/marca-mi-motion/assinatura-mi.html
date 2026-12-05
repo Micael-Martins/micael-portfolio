@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assinatura MI em movimento · Micael Martins</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #171717;
+      background: #f5f5f5;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 48px);
+    }
+
+    main { width: min(100%, 940px); }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      margin: 0 0 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      letter-spacing: -.035em;
+      font-weight: 650;
+      margin: 0;
+    }
+
+    header p {
+      color: #575757;
+      font-size: .875rem;
+      margin: 0;
+    }
+
+    .stage {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-height: clamp(270px, 54vh, 544px);
+      border: 1px solid #dedede;
+      border-radius: 24px;
+      background: #fff;
+    }
+
+    svg { display: block; width: min(100%, 640px); height: auto; }
+    .ink { fill: #171717; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 14px;
+      margin-top: 13px;
+    }
+
+    button {
+      font: 600 .875rem system-ui, sans-serif;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #cfcfcf;
+      color: inherit;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    button:disabled { cursor: default; }
+    #play { min-width: 108px; color: #fff; background: #171717; border-color: #171717; }
+    #speed[aria-pressed="true"] { color: #fff; background: #171717; border-color: #171717; }
+
+    @media (hover: hover) and (pointer: fine) {
+      button:hover { border-color: #777; }
+      #play:hover { background: #353535; }
+    }
+
+    :focus-visible { outline: 2px solid #333; outline-offset: 4px; }
+    input[type="range"] { width: 100%; min-width: 0; margin: 0; accent-color: #171717; }
+
+    #time {
+      font-size: .8rem;
+      color: #575757;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 460px) {
+      .stage { border-radius: 18px; }
+      .controls { grid-template-columns: 1fr auto auto; gap: 10px; }
+      input[type="range"] { grid-area: 2 / 1 / 3 / -1; min-height: 32px; }
+      #play { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Micael Martins</h1>
+      <p>Assinatura MI em movimento</p>
+    </header>
+    <div class="stage">
+      <svg viewBox="0 0 608 460" role="img" aria-labelledby="logo-title logo-description">
+        <title id="logo-title">Monograma MI</title>
+        <desc id="logo-description">Um M de ombros arredondados e uma haste direita separada por um recorte.</desc>
+        <defs>
+          <clipPath id="i-reveal">
+            <path id="i-window" d="M365 160 H415 V344 H365Z"/>
+          </clipPath>
+          <filter id="trail-blur" filterUnits="userSpaceOnUse" x="411" y="141" width="22" height="224">
+            <feGaussianBlur stdDeviation="1.2 5.5"/>
+          </filter>
+        </defs>
+        <g id="mark" class="ink">
+          <path id="m"
+            d="M203 337 V133 C203 119 219 113 229 124
+               L297 213 Q304 222 311 213 L379 124 C389 113 405 119 405 133
+               V136 Q405 141 401 144 L379 161 Q376 163 373 167 L313 250
+               Q304 262 295 250 L237 172 Q233 167 233 174 V337
+               Q233 344 226 344 H210 Q203 344 203 337Z"/>
+          <path id="i" clip-path="url(#i-reveal)"
+            d="M375 180 Q375 174 382 169 L391 163 C398 158 405 162 405 170
+               V337 Q405 344 398 344 H382 Q375 344 375 337Z"/>
+          <g id="trail" opacity="0" aria-hidden="true">
+            <use href="#trail-line" filter="url(#trail-blur)" opacity=".7"/>
+            <line id="trail-line" x1="420" x2="420" y1="160" y2="160"
+              stroke="#171717" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="controls" aria-label="Controles da animação">
+      <button id="play" type="button" disabled>Reproduzir</button>
+      <input id="seek" type="range" min="0" max="2.4" value="2.4" step=".01"
+        aria-label="Posição da animação" disabled>
+      <span id="time" aria-hidden="true">2,40 s</span>
+      <button id="speed" type="button" aria-label="Meia velocidade"
+        aria-pressed="false" disabled>0,5×</button>
+    </div>
+  </main>
+
+  <script>
+    const playButton = document.getElementById("play");
+    const speedButton = document.getElementById("speed");
+    const seek = document.getElementById("seek");
+    const timeLabel = document.getElementById("time");
+
+    const m = document.getElementById("m");
+    const finishedM = m.getAttribute("d");
+    const stemWindow = document.getElementById("i-window");
+    const trail = document.getElementById("trail");
+    const trailLine = document.getElementById("trail-line");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const duration = Number(seek.max);
+    const stemTop = 160;
+    const baseline = 344;
+
+    function sampleOutline(data, count) {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", data);
+      const length = path.getTotalLength();
+      return Array.from({ length: count + 1 }, (_, index) =>
+        path.getPointAtLength(length * index / count));
+    }
+
+    // Each pair follows opposite edges of the finished M through the same turn.
+    // They meet at a single rounded brush tip, so no two ink surfaces overlap.
+    const inkSections = [
+      [123, "M203 337 V151", "M233 337 V151"],
+      [29, "M203 151 V133 C203 119 219 113 229 124 L247.2 147.82", "M233 151 V174 Q233 167 237 172"],
+      [61, "M247.2 147.82 L297 213", "M237 172 L281 231.1724"],
+      [17, "M297 213 Q300.5 217.5 304 217.5", "M281 231.1724 L295 250 Q299.5 256 304 256"],
+      [20, "M304 217.5 Q307.5 217.5 311 213", "M304 256 Q308.5 256 313 250 L326 232.0167"],
+      [70, "M311 213 L379 124", "M326 232.0167 L373 167"],
+    ];
+    const edgeA = [];
+    const edgeB = [];
+    for (const [steps, outer, inner] of inkSections) {
+      const cut = edgeA.length ? 1 : 0;
+      edgeA.push(...sampleOutline(outer, steps).slice(cut));
+      edgeB.push(...sampleOutline(inner, steps).slice(cut));
+    }
+    const tipSteps = 24;
+    const shoulder = sampleOutline("M379 124 C389 113 405 119 405 133 V136 Q405 141 401 144 L379 161 Q376 163 373 167", tipSteps);
+    const heel = sampleOutline("M233 337 Q233 344 226 344 H210 Q203 344 203 337", 18);
+
+    // Each key sets time, distance along the M and speed at the turn.
+    // The first and last strokes are quick, with a slower diagonal between them.
+    const drawKeys = [
+      [0.10, 0.00, 0.00],
+      [0.40, 0.45, 0.42],
+      [0.92, 0.72, 0.46],
+      [1.18, 1.00, 0.00],
+    ];
+    const stemStart = 1.42;
+    const stemLanding = 1.62;
+    const stemDuration = stemLanding - stemStart;
+    const trailStart = stemStart + .22 * stemDuration;
+    const trailPeak = stemStart + .78 * stemDuration;
+    const trailEnd = stemLanding + .18;
+    let position = duration;
+    let speed = 1;
+    let frame = 0;
+    let previousTime = 0;
+
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const ramp = (time, start, end) => clamp((time - start) / (end - start));
+    const smooth = value => value * value * (3 - 2 * value);
+    const pulse = (time, start, peak, end) =>
+      smooth(ramp(time, start, peak)) * (1 - smooth(ramp(time, peak, end)));
+    const dropDistance = progress => .24 * progress + .76 * progress ** 2.4;
+
+    function drawnDistance(time) {
+      for (let index = 1; index < drawKeys.length; index++) {
+        const [end, endDistance, endSpeed] = drawKeys[index];
+        if (time > end) continue;
+        const [start, startDistance, startSpeed] = drawKeys[index - 1];
+        const u = ramp(time, start, end);
+        const interval = end - start;
+        // Cubic Hermite interpolation keeps speed continuous across sections.
+        return (1 - smooth(u)) * startDistance + smooth(u) * endDistance
+          + interval * u * (1 - u) * ((1 - u) * startSpeed - u * endSpeed);
+      }
+      return 1;
+    }
+
+    function interpolate(a, b, progress) {
+      return { x: a.x + (b.x - a.x) * progress, y: a.y + (b.y - a.y) * progress };
+    }
+
+    function drawM(progress) {
+      if (progress === 0 || progress === 1) {
+        m.setAttribute("d", progress === 1 ? finishedM : "");
+        return;
+      }
+
+      const position = progress * (edgeA.length - 1);
+      const last = Math.floor(position);
+      const a = interpolate(edgeA[last], edgeA[last + 1], position - last);
+      const b = interpolate(edgeB[last], edgeB[last + 1], position - last);
+      const width = Math.hypot(b.x - a.x, b.y - a.y);
+      // A wider section at a turn needs a shallower cap to avoid a bulge.
+      const depth = Math.min(15, width / 2, 1180 / width ** 1.3);
+      const normalX = (b.y - a.y) / width;
+      const normalY = (a.x - b.x) / width;
+      const finish = smooth(ramp(progress, .94, 1));
+      const contact = smooth(ramp(progress, 0, .037));
+
+      const points = edgeA.slice(0, last + 1);
+      for (let index = 0; index <= tipSteps; index++) {
+        const fraction = index / tipSteps;
+        const angle = fraction * Math.PI;
+        const beam = interpolate(a, b, (1 - Math.cos(angle)) / 2);
+        const curve = Math.sin(angle) * depth;
+        const roundTip = { x: beam.x + normalX * curve, y: beam.y + normalY * curve };
+        const offset = interpolate({ x: a.x - 379, y: a.y - 124 }, { x: b.x - 373, y: b.y - 167 }, fraction);
+        const finalTip = { x: shoulder[index].x + offset.x, y: shoulder[index].y + offset.y };
+        points.push(interpolate(roundTip, finalTip, finish));
+      }
+      points.push(...edgeB.slice(0, last + 1).reverse(), ...heel.slice(1));
+
+      const coordinates = points.map(({ x, y }) =>
+        `${(218 + (x - 218) * contact).toFixed(2)} ${(baseline + (y - baseline) * contact).toFixed(2)}`);
+      m.setAttribute("d", `M${coordinates.join(" L")}Z`);
+    }
+
+    function render(time) {
+      drawM(drawnDistance(time));
+      const down = ramp(time, stemStart, stemLanding);
+      const inkY = stemTop + (baseline - stemTop) * dropDistance(down);
+
+      // Keep the slanted top fixed while the moving end of the I stays soft.
+      const radius = 13 * (1 - smooth(ramp(inkY, baseline - 22, baseline)));
+      const corner = Math.min(radius, inkY - stemTop);
+      stemWindow.setAttribute("d", down === 1 ? "M365 160 H415 V344 H365Z" :
+        `M374.5 ${stemTop} H405.5 V${inkY - corner} Q405.5 ${inkY} ${405.5 - corner} ${inkY}
+          H${374.5 + corner} Q374.5 ${inkY} 374.5 ${inkY - corner}Z`);
+
+      // The auxiliary stroke carries the speed and finishes at the fixed baseline.
+      const trailOpacity = reducedMotion.matches ? 0 : .68 * pulse(time, trailStart, trailPeak, trailEnd);
+      const trailTip = Math.max(stemTop, inkY - 5);
+      const settle = smooth(ramp(time, stemLanding, trailEnd));
+      const trailLength = (14 + 46 * smooth(down)) * (1 - .85 * settle);
+      trailLine.setAttribute("y1", Math.max(stemTop, trailTip - trailLength));
+      trailLine.setAttribute("y2", trailTip);
+      trail.setAttribute("opacity", trailOpacity);
+
+      seek.value = time;
+      const seconds = time.toFixed(2).replace(".", ",") + " s";
+      timeLabel.textContent = seconds;
+      seek.setAttribute("aria-valuetext", seconds + " de 2,40 s");
+    }
+
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+      playButton.textContent = position >= duration ? "Rever" : "Reproduzir";
+    }
+
+    function tick(now) {
+      if (previousTime) position = Math.min(duration, position + (now - previousTime) * speed / 1000);
+      previousTime = now;
+      render(position);
+      if (position < duration) frame = requestAnimationFrame(tick);
+      else pause();
+    }
+
+    function play() {
+      if (position >= duration) position = 0;
+      render(position);
+      playButton.textContent = "Pausar";
+      frame = requestAnimationFrame(tick);
+    }
+
+    playButton.addEventListener("click", () => frame ? pause() : play());
+    speedButton.addEventListener("click", () => {
+      speed = speed === 1 ? .5 : 1;
+      speedButton.setAttribute("aria-pressed", speed === .5);
+    });
+    seek.addEventListener("input", () => {
+      position = Number(seek.value);
+      pause();
+      render(position);
+    });
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) {
+        position = duration;
+        pause();
+        render(position);
+      }
+    });
+
+    for (const control of [playButton, seek, speedButton]) control.disabled = false;
+    render(position);
+    if (!reducedMotion.matches) play();
+  </script>
+</body>
+</html>
