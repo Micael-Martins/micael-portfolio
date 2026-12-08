@@ -19,7 +19,7 @@ export function PhoneShowcase() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: stage, offset: ['start end', 'center center'] });
   const rotateX = useTransform(scrollYProgress, [0, 1], [24, 0]);
-  const iconOpacity = useTransform(scrollYProgress, [.65, 1], [.35, 1]);
+  const iconOpacity = useTransform(scrollYProgress, [.65, 1], [.78, 1]);
   const scale = useTransform(scrollYProgress, [0, 1], [.84, 1]);
 
   async function open(event: React.MouseEvent<HTMLAnchorElement>, project: Project) {
@@ -31,7 +31,7 @@ export function PhoneShowcase() {
     if (opening.current) return;
     opening.current = true;
     setApp(project);
-    const icon = event.currentTarget.querySelector('svg')?.getBoundingClientRect();
+    const icon = event.currentTarget.querySelector('.app-icon')?.getBoundingClientRect();
     const from = (rect: DOMRect) => `translate(${rect.left}px, ${rect.top}px) scale(${rect.width / window.innerWidth}, ${rect.height / window.innerHeight})`;
     try {
       await panel.animate([
@@ -39,7 +39,7 @@ export function PhoneShowcase() {
         { transform: from(bounds), opacity: 1 },
         { transform: from(bounds), opacity: 1, offset: .54 },
         { transform: 'none', opacity: 1 },
-      ], { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).finished;
+      ], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).finished;
       router.push(`/projetos/${project.slug}`);
     } catch {
       setApp(null);
@@ -66,7 +66,7 @@ export function PhoneShowcase() {
                     data-app-launch href={`/projetos/${project.slug}`}
                     aria-label={`Abrir projeto ${project.name}`}
                     onClick={(event) => void open(event, project)}>
-                    <span className="app-icon" data-tint={project.tint}><Icon aria-hidden="true" /></span>
+                    <motion.span className="app-icon" data-tint={project.tint} whileTap={reduced ? undefined : { scale: .94 }}><Icon aria-hidden="true" /></motion.span>
                     {project.name}
                   </Link></li>;
                 })}
@@ -75,6 +75,7 @@ export function PhoneShowcase() {
           </motion.div>
         </div>
       </div>
+      <span className="sr-only" role="status">{app ? `Abrindo ${app.name}` : ''}</span>
       <div className="app-expansion" data-open={Boolean(app)} data-tint={app?.tint} ref={overlay} aria-hidden="true">
         {app?.name}
       </div>

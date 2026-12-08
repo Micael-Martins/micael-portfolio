@@ -127,3 +127,15 @@ dt { color: var(--text-muted); font-size: var(--text-small); }
 
 .phone-screen { --focus: var(--accent); }
 .app-grid:focus-within { opacity: 1 !important; }
+
+.cascade-item:focus-within { opacity: 1 !important; transform: none !important; }
+.tech-choices button[data-preview="true"]:not([aria-pressed="true"]) { background: var(--surface); border-color: var(--text-muted); }
+.action { transition: background-color var(--speed-fast) var(--ease-out), transform var(--speed-fast) var(--ease-out); }
+.action-dark:hover { background: var(--text); }
+.action-light:hover { background: var(--accent-light); }
+.action:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .cascade-item { opacity: 1 !important; transform: none !important; }
+  .action { transition: none; }
+  .action:active { transform: none; }
+}

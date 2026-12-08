@@ -5,6 +5,7 @@ import { Intro } from '@/components/intro';
 import { TechnologyStrip } from '@/components/technology-strip';
 import { PhoneShowcase } from '@/components/phone-showcase';
 import { ScrollText } from '@/components/scroll-text';
+import { Cascade, CascadeItem } from '@/components/reveal';
 import { timeline } from '@/content/timeline';
 
 export default function Home() {
@@ -15,16 +16,16 @@ export default function Home() {
         <SiteHeader />
         <main>
           <section id="inicio" className="hero">
-            <div className="container-shell hero-inner">
-              <h1>Micael <br />Martins<span>.</span></h1>
-              <figure className="portrait" aria-label="Espaço reservado para a fotografia pessoal">
+            <Cascade className="container-shell hero-inner" waitForIntro>
+              <CascadeItem as="h1">Micael <br />Martins<span>.</span></CascadeItem>
+              <CascadeItem as="figure" className="portrait">
                 <figcaption>Retrato a inserir</figcaption>
-              </figure>
-              <div className="hero-bottom">
+              </CascadeItem>
+              <CascadeItem className="hero-bottom">
                 <div><p>Desenvolvedor mobile</p><span>Aplicativos e interfaces pensados para o toque.</span></div>
                 <Link className="action action-dark" href="#projetos">Conheça os projetos <ArrowDown size={20} /></Link>
-              </div>
-            </div>
+              </CascadeItem>
+            </Cascade>
           </section>
           <section id="sobre" className="container-shell section-space about">
             <h2>Sobre mim</h2>
@@ -37,11 +38,11 @@ export default function Home() {
           <PhoneShowcase />
           <section id="trajetoria" className="container-shell section-space trajectory">
             <div><h2>Trajetória</h2><p className="muted">Marcos provisórios, do mais recente ao mais antigo.</p></div>
-            <ol className="timeline">
+            <Cascade as="ol" className="timeline">
               {timeline.map(({ period, title, detail }) => (
-                <li key={title}><p className="muted">{period}</p><h3>{title}</h3><p>{detail}</p></li>
+                <CascadeItem as="li" key={title}><p className="muted">{period}</p><h3>{title}</h3><p>{detail}</p></CascadeItem>
               ))}
-            </ol>
+            </Cascade>
           </section>
           <footer id="contato" className="contact section-space">
             <div className="container-shell">

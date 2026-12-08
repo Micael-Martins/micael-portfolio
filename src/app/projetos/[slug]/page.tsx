@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { projects, getProject } from '@/content/projects';
+import { Cascade, CascadeItem } from '@/components/reveal';
 import { SiteHeader } from '@/components/site-header';
 
 export function generateStaticParams() {
@@ -18,12 +19,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <SiteHeader />
       <main>
         <section className="case-hero section-space" data-tint={project.tint}>
-          <div className="container-shell">
+          <Cascade className="container-shell">
             <Link className="text-link" href="/#projetos"><ArrowLeft size={20} /> Voltar aos projetos</Link>
-            <h1>{project.name}</h1>
-            <p>{project.summary}</p>
-            <span>{project.category} · Case demonstrativo</span>
-          </div>
+            <CascadeItem as="h1">{project.name}</CascadeItem>
+            <CascadeItem>
+              <p>{project.summary}</p>
+              <span>{project.category} · Case demonstrativo</span>
+            </CascadeItem>
+          </Cascade>
         </section>
         <section className="container-shell section-space case-content">
           <div>
