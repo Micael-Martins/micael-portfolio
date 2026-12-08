@@ -1,2 +1,11 @@
 import Link from 'next/link';
-export default function NotFound() { return <main className="container-shell grid min-h-screen place-content-center text-center"><h1 className="text-display section-title">Página não encontrada.</h1><p className="mt-6 text-muted">Este projeto ainda não está na vitrine.</p><Link className="mt-8 font-semibold underline underline-offset-4" href="/#projetos">Voltar aos projetos</Link></main>; }
+
+export default function NotFound() {
+  return (
+    <main className="container-shell not-found">
+      <h2>Página não encontrada</h2>
+      <p>Este projeto ainda não está na vitrine.</p>
+      <Link className="action action-dark" href="/#projetos">Voltar aos projetos</Link>
+    </main>
+  );
+}

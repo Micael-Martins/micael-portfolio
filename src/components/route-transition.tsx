@@ -13,7 +13,7 @@ export function RouteTransition({ children }: { children: React.ReactNode }) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = event.target as Element;
     const anchor = target.closest('a');
-    if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+    if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download') || anchor.hasAttribute('data-app-launch')) return;
     const url = new URL(anchor.href);
     if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
     event.preventDefault();

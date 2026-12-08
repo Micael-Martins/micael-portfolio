@@ -3,7 +3,41 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { projects, getProject } from '@/content/projects';
 import { SiteHeader } from '@/components/site-header';
-import { Reveal } from '@/components/reveal';
 
-export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })); }
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const project = getProject(slug); if (!project) notFound(); return <><SiteHeader /><main><section className="container-shell min-h-[75svh] py-20 md:py-28"><Link href="/#projetos" className="inline-flex items-center gap-2 font-medium text-muted hover:text-ink"><ArrowLeft size={18}/> Voltar aos projetos</Link><div className="mt-20 grid items-end gap-8 lg:grid-cols-[1fr_auto]"><div><p className="eyebrow mb-6 text-muted">Case demonstrativo · {project.category}</p><h1 className="text-display" style={{ fontSize: 'var(--text-hero)' }}>{project.name}.</h1><p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted">{project.summary}</p></div><span className="rounded-full border border-line px-5 py-3 text-sm text-muted">Conteúdo provisório</span></div></section><section className="bg-white py-24"><div className="container-shell grid gap-10 md:grid-cols-[.7fr_1fr]"><Reveal><div><p className="eyebrow text-muted">Informações do projeto</p><dl className="mt-8 space-y-7"><div><dt className="text-sm text-muted">Criação</dt><dd className="mt-1 text-xl font-semibold">{project.date}</dd></div><div><dt className="text-sm text-muted">Minha participação</dt><dd className="mt-1 text-xl font-semibold">{project.role}</dd></div></dl></div></Reveal><Reveal><div className="grid aspect-[1.25] place-items-center rounded-[2rem] bg-[var(--case-visual)] p-8 text-center text-muted">{project.visual}</div></Reveal></div></section><section className="container-shell py-28 md:py-40"><Reveal><div className="max-w-3xl"><p className="eyebrow mb-6 text-muted">A história</p><h2 className="text-display section-title">O que existe por trás da tela.</h2><p className="mt-8 text-xl leading-relaxed text-muted">{project.story}</p></div></Reveal><Reveal className="mt-24"><div className="rounded-[2rem] border border-line bg-white p-8 sm:p-12"><p className="eyebrow mb-4 text-muted">Próxima etapa</p><p className="max-w-xl text-lg leading-relaxed text-muted">Imagens, processo, decisões e links reais serão incluídos quando este projeto for documentado.</p></div></Reveal><Link href="/#projetos" className="mt-16 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-4 font-semibold text-white">Explorar outros projetos <ArrowUpRight size={18}/></Link></section></main></>; }
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <section className="case-hero section-space" data-tint={project.tint}>
+          <div className="container-shell">
+            <Link className="text-link" href="/#projetos"><ArrowLeft size={20} /> Voltar aos projetos</Link>
+            <h1>{project.name}</h1>
+            <p>{project.summary}</p>
+            <span>{project.category} · Case demonstrativo</span>
+          </div>
+        </section>
+        <section className="container-shell section-space case-content">
+          <div>
+            <h2>O projeto</h2>
+            <dl className="case-facts">
+              <div><dt>Criação</dt><dd>{project.date}</dd></div>
+              <div><dt>Minha participação</dt><dd>{project.role}</dd></div>
+            </dl>
+            <p>{project.story}</p>
+          </div>
+          <figure className="case-visual" data-tint={project.tint}><figcaption>{project.visual}</figcaption></figure>
+          <Link className="action action-dark" href="/#projetos">Explorar outros projetos <ArrowUpRight size={20} /></Link>
+        </section>
+      </main>
+    </>
+  );
+}

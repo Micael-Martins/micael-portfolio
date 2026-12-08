@@ -1,6 +1,6 @@
 # Portfólio de Micael Martins
 
-Primeira versão navegável do portfólio. Textos, projetos, foto, trajetória, métricas e contato marcados como provisórios serão substituídos com os dados finais.
+Prévia navegável do portfólio, com direção visual em avaliação. Textos, projetos, foto, trajetória, métricas e contato marcados como provisórios serão substituídos com os dados finais.
 
 ## Desenvolvimento
 
@@ -19,7 +19,7 @@ Abra `http://localhost:3000`. Para verificar a entrega, execute `npm test`, `npm
 - `src/styles/tokens.css`: cores e dimensões semânticas.
 - `src/styles/typography.css`: escala e famílias tipográficas.
 
-Tailwind CSS consome os tokens definidos nos arquivos de estilo. GSAP/ScrollTrigger controla a aparição progressiva do dispositivo; Motion cuida das entradas e fades de interface. Lenis foi avaliado e não foi incluído nesta versão: a rolagem nativa preserva o controle do visitante e evita uma segunda camada de sincronização.
+Tailwind CSS consome os tokens dos arquivos de estilo. A rolagem nativa alimenta a inclinação do dispositivo e a revelação do texto da seção Sobre mim com Motion. A abertura dos apps usa a Web Animations API antes de entrar na rota do projeto.
 
 ## Pendências de conteúdo
 

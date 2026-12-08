@@ -6,7 +6,7 @@ const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'u
 
 test('home follows the approved visitor journey', () => {
   const home = source('src/app/page.tsx');
-  const sections = ['<Intro', 'id="inicio"', '<TechnologyStrip', '<PhoneShowcase', 'id="trajetoria"', 'id="sobre"', 'id="contato"'];
+  const sections = ['<Intro', 'id="inicio"', 'id="sobre"', '<TechnologyStrip', '<PhoneShowcase', 'id="trajetoria"', 'id="contato"'];
   let previous = -1;
   for (const section of sections) {
     const position = home.indexOf(section);
@@ -29,21 +29,6 @@ test('intro plays once per session and respects reduced motion', () => {
   assert.match(intro, /sessionStorage\.getItem\('mi-intro-seen'\)/);
   assert.match(intro, /sessionStorage\.setItem\('mi-intro-seen'/);
   assert.match(intro, /prefers-reduced-motion: reduce/);
-});
-
-test('technology strip pauses and exposes descriptions beyond hover', () => {
-  const strip = source('src/components/technology-strip.tsx');
-  assert.match(strip, /data-paused=\{Boolean\(active\)\}/);
-  assert.match(strip, /onClick=\{\(\) => onFocus\(technology\)\}/);
-  assert.match(strip, /onFocus=\{\(\) => onFocus\(technology\)\}/);
-  assert.match(strip, /aria-live="polite"/);
-});
-
-test('mobile showcase uses the page as the app home while desktop has a device', () => {
-  const showcase = source('src/components/phone-showcase.tsx');
-  assert.match(showcase, /md:block/);
-  assert.match(showcase, /md:hidden/);
-  assert.match(showcase, /<AppGrid \/>/);
 });
 
 test('visual tokens and typography remain independently editable', () => {

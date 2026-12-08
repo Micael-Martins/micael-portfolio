@@ -1,11 +1,45 @@
 'use client';
-import { useState } from 'react';
-import { technologies, type Technology } from '@/content/technologies';
+
+import { useId, useState } from 'react';
 import { SiFigma, SiReact, SiSwift, SiTypescript } from 'react-icons/si';
-const icons = { Swift: SiSwift, SwiftUI: SiSwift, React: SiReact, TypeScript: SiTypescript, Figma: SiFigma };
-function TechnologyButton({ technology, onFocus }: { technology: Technology; onFocus: (technology: Technology | null) => void }) { const Icon = icons[technology.name as keyof typeof icons]; return <button type="button" className="group flex min-w-36 items-center gap-3 rounded-full border border-line bg-white px-5 py-3 text-left text-ink transition-colors hover:bg-accent/50 focus:bg-accent/50" onMouseEnter={() => onFocus(technology)} onMouseLeave={() => onFocus(null)} onFocus={() => onFocus(technology)} onBlur={() => onFocus(null)} onClick={() => onFocus(technology)} aria-label={`${technology.name}: ver experiência`}><span className="grid h-8 w-8 place-items-center text-2xl text-black" aria-hidden="true">{Icon ? <Icon /> : technology.initials}</span><span className="font-semibold">{technology.name}</span></button>; }
-function TechnologyCopy({ technology }: { technology: Technology }) { const Icon = icons[technology.name as keyof typeof icons]; return <span aria-hidden="true" className="flex min-w-36 items-center gap-3 rounded-full border border-line bg-white px-5 py-3 text-ink"><span className="grid h-8 w-8 place-items-center text-2xl text-black">{Icon ? <Icon /> : technology.initials}</span><span className="font-semibold">{technology.name}</span></span>; }
+import { technologies } from '@/content/technologies';
+
+const icons = [SiSwift, SiSwift, SiReact, SiTypescript, SiFigma];
+
 export function TechnologyStrip() {
-  const [active, setActive] = useState<Technology | null>(null);
-  return <section id="tecnologias" className="overflow-hidden border-y border-line bg-white/50 py-12" aria-labelledby="tech-title"><div className="container-shell"><div className="mb-7 flex flex-wrap items-center justify-between gap-3"><h2 id="tech-title" className="text-xl font-semibold tracking-tight">Tecnologias que utilizo</h2><span className="text-sm text-muted">Dados demonstrativos</span></div></div><div className="overflow-x-auto md:overflow-hidden"><div className="marquee-track flex gap-3 px-3" data-paused={Boolean(active)}>{technologies.map((tech) => <TechnologyButton key={tech.name} technology={tech} onFocus={setActive} />)}{technologies.map((tech) => <TechnologyCopy key={`${tech.name}-copy`} technology={tech} />)}</div></div><div className="container-shell mt-7 min-h-20" aria-live="polite">{active ? <div className="flex flex-wrap gap-x-8 gap-y-2 rounded-2xl border border-line bg-white p-4 text-sm"><strong>{active.name}</strong><span>Experiência: {active.experience}</span><span>Projetos: {active.projectCount}</span><span className="text-muted">{active.capability}</span></div> : <p className="text-sm text-muted">Passe o mouse, toque ou use Tab para conhecer cada tecnologia.</p>}</div></section>;
+  const [selected, setSelected] = useState(0);
+  const [preview, setPreview] = useState<number | null>(null);
+  const active = preview ?? selected;
+  const technology = technologies[active];
+  const detailId = useId();
+
+  return (
+    <section id="tecnologias" className="technology section-space">
+      <div className="container-shell">
+        <h2>Tecnologias que utilizo</h2>
+        <ul className="tech-choices">
+          {technologies.map(({ name }, index) => {
+            const Icon = icons[index];
+            return <li key={name}>
+              <button type="button" aria-pressed={selected === index} aria-controls={detailId}
+                onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPreview(index); }}
+                onPointerLeave={() => setPreview(null)}
+                onFocus={() => setPreview(index)} onBlur={() => setPreview(null)}
+                onClick={() => { setSelected(index); setPreview(null); }}>
+                <Icon aria-hidden="true" /><span>{name}</span>
+              </button>
+            </li>;
+          })}
+        </ul>
+        <div className="tech-detail" id={detailId} aria-live="polite">
+          <h3>{technology.name}</h3>
+          <dl>
+            <div><dt>Experiência</dt><dd>{technology.experience}</dd></div>
+            <div><dt>Projetos</dt><dd>{technology.projectCount}</dd></div>
+            <div><dt>Capacidade</dt><dd>{technology.capability}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
 }

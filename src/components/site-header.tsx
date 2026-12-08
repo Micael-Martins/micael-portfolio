@@ -1,4 +1,29 @@
 import Link from 'next/link';
+import { NavLabel } from './nav-label';
 import { BrandMark } from './brand-mark';
-const links = [{ href: '/#inicio', label: 'Início' }, { href: '/#projetos', label: 'Projetos' }, { href: '/#trajetoria', label: 'Trajetória' }, { href: '/#sobre', label: 'Sobre' }, { href: '/#contato', label: 'Contato' }];
-export function SiteHeader() { return <header className="relative z-30 border-b border-line/70 bg-surface/95"><nav className="container-shell flex min-h-20 flex-wrap items-center justify-between gap-4 py-3" aria-label="Navegação principal"><Link href="/#inicio" className="flex items-center gap-2 font-semibold" aria-label="Micael Martins, voltar ao início"><BrandMark className="h-10 w-10" id="nav-brand" /><span>Micael Martins</span></Link><div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-muted">{links.map((link) => <Link className="hover:text-ink focus:text-ink" key={link.href} href={link.href}>{link.label}</Link>)}</div></nav></header>; }
+
+const links = [
+  { href: '/#sobre', label: 'Sobre' },
+  { href: '/#projetos', label: 'Projetos' },
+  { href: '/#trajetoria', label: 'Trajetória' },
+  { href: '/#contato', label: 'Contato' },
+];
+
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <nav className="container-shell nav-shell" aria-label="Navegação principal">
+        <Link href="/#inicio" className="nav-brand" aria-label="Micael Martins, voltar ao início">
+          <BrandMark id="nav-brand" />
+        </Link>
+        <div className="nav-links">
+          {links.map(({ href, label }) => (
+            <Link className="nav-link" key={href} href={href}>
+              <NavLabel label={label} />
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </header>
+  );
+}

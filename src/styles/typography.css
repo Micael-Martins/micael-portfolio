@@ -1,8 +1,12 @@
 :root {
-  --font-body: Arial, Helvetica, sans-serif;
-  --font-display: Arial, Helvetica, sans-serif;
-  --text-small: clamp(.78rem,.7rem + .2vw,.88rem);
-  --text-body: clamp(1rem,.9rem + .35vw,1.18rem);
-  --text-heading: clamp(2.6rem,1.6rem + 4vw,5.8rem);
-  --text-hero: clamp(4.5rem,2rem + 10vw,12rem);
+  --font-body: "Avenir Next", Avenir, system-ui, sans-serif;
+  --font-display: "Avenir Next", Avenir, system-ui, sans-serif;
+  --text-small: .875rem;
+  --text-body: clamp(1rem, .92rem + .3vw, 1.2rem);
+  --text-heading: clamp(2.4rem, 6vw, 6rem);
+  --text-hero: clamp(3.4rem, 13vw, 12rem);
 }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h2 { font: 700 var(--text-heading)/.98 var(--font-display); letter-spacing: -.075em; }
