@@ -370,3 +370,9 @@ html[data-intro-active] [data-intro-brand] { visibility: hidden; }
   .ios .bio-line,.ios .show-work {bottom:max(5%,calc(16px + var(--safe-bottom)))}
   .ios .topbar nav {max-height:calc(100dvh - 110px - var(--safe-top) - var(--safe-bottom));overflow-y:auto}
 }
+
+/* Paint the document behind the page, including iOS overscroll and safe areas. */
+html:has(.ios),body:has(.ios) {
+  background-color:#151514;
+  min-height:100%;
+}
