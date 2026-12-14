@@ -26,7 +26,26 @@ export function ProjectLink({p,en}: {p:Project;en:number}) {
 }
 
 export function Features({en}: {en:number}) {
-  return <div className="features">
+  const features=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const stacks=features.current!.querySelectorAll('.stack');
+    const warm=(stack:Element)=>{
+      for(const image of stack.querySelectorAll('img')){
+        image.loading='eager';
+        image.decode().catch(()=>{ /* Native image loading can still finish. */ });
+      }
+    };
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        observer.unobserve(entry.target);
+        warm(entry.target);
+      }
+    },{rootMargin:'100% 0px'});
+    stacks.forEach(stack=>observer.observe(stack));
+    return ()=>observer.disconnect();
+  },[]);
+  return <div className="features" ref={features}>
     {projects.slice(0,2).map(p=><article className="chapter" key={p.id} style={paint(p)}>
       <div className="sheet"><div className="sheet-inner">
         <div className="deck">

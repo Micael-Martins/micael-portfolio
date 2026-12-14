@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect, useRef, type FocusEvent, type PointerEvent } from 'react';
-import { ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, X } from 'lucide-react';
+import { Volume2, VolumeX, ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, X } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaReact, FaSwift } from 'react-icons/fa6';
+import { usePortfolioAudio } from './intro';
 import { HeaderMark } from './header-mark';
 import { Archive, Details, Features, Photo } from './gallery';
 import { projects } from './catalog';
@@ -24,23 +25,39 @@ function swap({currentTarget}:PointerEvent | FocusEvent) {
 }
 
 function Header({en,toggle}: {en:number;toggle:()=>void}) {
+  const {audible,unsupported,toggleSound,play}=usePortfolioAudio();
   const [active,setActive]=useState(0);
   const [open,setOpen]=useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(()=>{
     const sections=links.map(([id])=>document.getElementById(id)!);
+    let tops:number[]=[];
+    let last=-1;
     function update(){
-      const now=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.42).length-1;
-      setActive(Math.max(0,now));
+      const threshold=window.scrollY+innerHeight*.42;
+      let next=0;
+      while(next+1<tops.length && tops[next+1]<threshold)next++;
+      if(last!==next){last=next;setActive(next)}
     }
-    update();
+    function measure(){
+      tops=sections.map(section=>section.getBoundingClientRect().top+window.scrollY);
+      update();
+    }
+    const observer=new ResizeObserver(measure);
+    sections.forEach(section=>observer.observe(section));
+    measure();
     window.addEventListener('scroll',update,{passive:true});
-    return ()=>window.removeEventListener('scroll',update);
+    window.addEventListener('resize',measure);
+    return ()=>{
+      observer.disconnect();
+      window.removeEventListener('scroll',update);
+      window.removeEventListener('resize',measure);
+    };
   },[]);
   return <header className={'topbar '+(active?'compact ':'')+(open?'expanded':'')}
     onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);menu.current?.focus()}}}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
-    <a className="mi" href="#inicio" aria-label="Micael Martins" onClick={()=>setOpen(false)}><HeaderMark/></a>
+    <HeaderMark onActivate={()=>{setOpen(false);play('logo',0)}}/>
     <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>} Menu</button>
     <nav id="sections" aria-label={en?'Sections':'Seções'}>
       {links.map(([id,...label],i)=><a key={id} href={'#'+id} aria-current={active===i?'location':undefined}
@@ -50,6 +67,10 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
       </a>)}
     </nav>
     <div className="right">
+      <button className="sound-toggle" type="button" onClick={toggleSound} disabled={unsupported}
+        aria-pressed={audible} aria-label={en?'Sound effects':'Efeitos sonoros'}>
+        {audible?<Volume2 size={18}/>:<VolumeX size={18}/>}
+      </button>
       <button className="language" onClick={toggle} aria-label={en?'Mudar para português':'Switch to English'}><b>{en?'EN':'PT'}</b> / {en?'PT':'EN'}</button>
       <a className="talk" href="#contato">{en?'Get in touch':'Vamos conversar'} <ArrowUpRight size={17}/></a>
     </div>
@@ -57,6 +78,7 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
 }
 
 function Hero({en}:{en:number}){
+  const {play}=usePortfolioAudio();
   return <section className="scene" id="inicio">
     <div className="frame">
       <div className="sky">
@@ -73,7 +95,9 @@ function Hero({en}:{en:number}){
         <div className="icons">
           {projects.slice(0,3).map((p,i)=><div className={'satellite sat'+i} key={p.id}>
             <div data-depth={[70,48,32][i]}>
-              <a href={'#app-'+p.id} aria-label={(en?'Explore ':'Conhecer ')+p.name}>
+              <a onPointerEnter={e=>{if(e.pointerType==='mouse')play('hover',i)}}
+                onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('hover',i)}}
+                href={'#app-'+p.id} aria-label={(en?'Explore ':'Conhecer ')+p.name}>
                 <span className="tile"><Photo file={p.icon!} priority /></span>
                 <span className="tooltip">{p.name} ↗</span>
               </a>
@@ -143,17 +167,19 @@ const skills = [
 ];
 
 function TopicPanel({en,topics,label}:{en:number;topics:string[][];label:string}){
+  const {play}=usePortfolioAudio();
   const [topic,select]=useState(0);
   return <div className="frameworks" id="technology-topics">
     <div role="group" aria-label={label} style={{gridTemplateColumns:'repeat('+topics.length+',1fr)'}}>
       <span aria-hidden style={{width:'calc((100% - 8px)/'+topics.length+')',transform:'translateX('+topic*100+'%)'}}/>
-      {topics.map((item,i)=><button key={item[0]} aria-pressed={topic===i} onClick={()=>select(i)}>{item[en]}</button>)}
+      {topics.map((item,i)=><button key={item[0]} aria-pressed={topic===i} onClick={()=>{play('topic',i);select(i)}}>{item[en]}</button>)}
     </div>
     <p aria-live="polite"><span key={topic}>{topics[topic][en+2]}</span></p>
   </div>;
 }
 
 function About({en}:{en:number}) {
+  const {play}=usePortfolioAudio();
   const [selected,set]=useState(0);
   const [expanded,expand]=useState(false);
   const current=skills[selected];
@@ -168,6 +194,7 @@ function About({en}:{en:number}) {
       <h3>{en?'Technologies':'Tecnologias'}</h3>
       <div className="toolbox">
         {skills.map((s,i)=><button key={s.name} onClick={()=>{
+          play('tech',i);
           expand(Boolean(s.topics) && (selected!==i || !expanded));
           set(i);
         }} aria-expanded={s.topics?selected===i && expanded:undefined}
@@ -195,6 +222,7 @@ const events = [
 ];
 
 export default function Portfolio() {
+  const {play}=usePortfolioAudio();
   const root=useRef<HTMLElement>(null);
   const [en,setEn]=useState(0);
   useScene(root,en);
@@ -217,9 +245,11 @@ export default function Portfolio() {
       <ol>{events.map(event=><li key={event.date}>
         <small>{event.date}</small><strong>{event.title[en]}</strong><p>{event.description[en]}</p>
         {event.projectIds.length>0 && <div className="period-apps">
-          {event.projectIds.map(id=>{
+          {event.projectIds.map((id,i)=>{
             const app=projects.find(p=>p.id===id)!;
-            return <a key={id} href={'#app-'+id}>
+            return <a key={id} href={'#app-'+id}
+              onPointerEnter={e=>{if(e.pointerType==='mouse')play('journey',i)}}
+              onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('journey',i)}}>
               <span style={{background:app.color}}>{app.icon?<Photo file={app.icon}/>:<app.symbol aria-hidden size={19}/>}</span>
               {app.name}<ArrowUpRight aria-hidden size={16}/>
             </a>;

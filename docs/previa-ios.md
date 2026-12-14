@@ -25,3 +25,19 @@ A prévia local em `6790` recebeu a abertura criada em `feeb`. Ambos partem de `
 - Verificação no navegador de desktop em 1280 × 720. Conferidos nome, orbe, deslocamento do M, destino no cabeçalho, retorno na mesma sessão, botão de pular por clique e Enter. TypeScript, ESLint e o [teste automatizado](../tests/previa-orb.test.mjs) passaram. O teste usa um canvas simulado e verifica espera, conclusão e cancelamento. Em 390 × 844, conferidos o nome e o M final no cabeçalho. Os oito testes de npm test passaram. A conferência visual com movimento reduzido continua pendente.
 
 Para revisar, abrir [a sequência completa](http://127.0.0.1:3287/previa?intro=1) ou [a prévia normal](http://127.0.0.1:3287/previa).
+
+## Abertura adaptativa e navegação
+
+A prévia agora mostra “Carregando” com três pontos, transforma o texto no orbe e leva o M ao cabeçalho. O nome completo aparece na apresentação. A duração mínima nominal é de 3,66 s. A fase do orbe aguarda a fonte Manrope e a decodificação do retrato e dos ícones. Após sete segundos, a sequência pode prosseguir mesmo com recursos pendentes. O limite geral continua em 15 s. A galeria não bloqueia a entrada. O navegador reutiliza os recursos segundo o cache HTTP e prepara as capturas por proximidade.
+
+O cabeçalho calcula a posição das seções na montagem e nas mudanças de tamanho. O rastro usa uma grade menor e descarta os pontos ao sair da tela. A foto colorida mantém resolução independente da grade.
+
+## Som da prévia
+
+O áudio começa habilitado a cada carregamento. Se o navegador suspender o áudio, a primeira interação libera os efeitos. Silenciar vale até o próximo carregamento. Para ouvir a sequência, abra `/previa?intro=1` e clique em “Rever com som” se o navegador bloquear a reprodução automática. A entrada termina com três notas ascendentes. A última chega ao fechar o fundo cinza e pode soar por mais 0,7 s. Pular ou silenciar corta o áudio da abertura.
+
+Nos três ícones do início, `public/previa/audio/tap.wav` combina recortes de hi75-soft, ps5-snappy e popper-empty de [Button Sounds](https://github.com/joshwcomeau/button-sounds), com licença MIT ao lado do arquivo. O clique dura cerca de 120 ms, tem intervalo mínimo de 160 ms e volume reduzido em movimentos rápidos. Se o arquivo ainda não estiver disponível, toca uma tecla sintetizada discreta. As cinco tecnologias mantêm a progressão musical.
+
+As tecnologias usam o clique dos apps sobre notas progressivas, em qualquer ordem. Repetir um botão mantém o passo. No M, três cliques rápidos evocam o orbe e cinco tocam uma melodia curta. Uma pausa superior a 750 ms reinicia a contagem. “Pular abertura” e Escape encerram a animação sem desativar os sons de navegação.
+
+Na Trajetória, os links de apps tocam um estalo de 90 ms ao passar o mouse ou receber foco pelo teclado. O arquivo `snap.wav` é uma segunda mixagem das três gravações de Button Sounds. O volume diminui ao percorrer vários links em sequência.

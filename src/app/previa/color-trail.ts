@@ -41,7 +41,7 @@ function attach(host:HTMLElement) {
 
   function resize(){
     const {clientWidth:w,clientHeight:h}=sky;
-    const scale=Math.min(.55,850/w);
+    const scale=Math.min(.48,540/w);
     surface.width=Math.ceil(w*scale);
     surface.height=Math.ceil(h*scale);
     field=new Float32Array(surface.width*surface.height);
@@ -57,6 +57,7 @@ function attach(host:HTMLElement) {
 
   function flow(now:number){
     const w=surface.width,h=surface.height;
+    const width=sky.clientWidth,height=sky.clientHeight;
     field.fill(0);
     for(const p of points){
       const age=Math.max(0,now-p.time);
@@ -65,10 +66,10 @@ function attach(host:HTMLElement) {
       const wave=Math.sin(p.phase-age*.0026);
       const cross=Math.cos(p.phase*.57+age*.0019);
       const drift=radius*surge*(wave*.25+cross*.2);
-      const cx=p.x*w + (p.dx*surge*12-p.dy*drift)*w/sky.clientWidth;
-      const cy=p.y*h + (p.dy*surge*12+p.dx*drift+surge*age*.003)*h/sky.clientHeight;
+      const cx=p.x*w + (p.dx*surge*12-p.dy*drift)*w/width;
+      const cy=p.y*h + (p.dy*surge*12+p.dx*drift+surge*age*.003)*h/height;
       const r=p.width*(1+surge*(.19*cross-.15*wave))*Math.sqrt(remaining);
-      deposit(field,w,h,cx,cy,r*w/sky.clientWidth);
+      deposit(field,w,h,cx,cy,r*w/width);
     }
     const data=pixels.data;
     for(let i=0;i<field.length;i++){
@@ -93,11 +94,15 @@ function attach(host:HTMLElement) {
     if(!points.length)return;
     while(points.length && now-points[0].time>=hold+drain)points.shift();
     const bounds=sky.getBoundingClientRect();
-    const portrait=photo.getBoundingClientRect();
+    if(bounds.bottom<=0 || bounds.top>=innerHeight){
+      points=[];
+      last=undefined;
+    }
     bg.clearRect(0,0,wash.width,wash.height);
     fg.clearRect(0,0,reveal.width,reveal.height);
     if(!points.length)return;
     if(bounds.bottom>0){
+      const portrait=photo.getBoundingClientRect();
       flow(now);
       bg.drawImage(surface,0,0,wash.width,wash.height);
       fg.drawImage(surface,0,0,reveal.width,reveal.height);
@@ -117,6 +122,7 @@ function attach(host:HTMLElement) {
 
   function move(e:PointerEvent){
     if(e.pointerType!=='mouse' || host.inert)return;
+    if(e.target instanceof Element && e.target.closest('.mi')){hide();return}
     targetX=e.clientX;
     targetY=e.clientY;
     if(!dot.classList.contains('visible')){x=targetX;y=targetY}

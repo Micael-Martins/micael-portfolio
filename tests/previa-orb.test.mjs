@@ -16,7 +16,7 @@ test('orb waits for readiness, finishes once, and cancels all scheduled work', a
   }
   const context = () => ({
     setTransform: noop, resetTransform: noop, scale: noop, translate: noop,
-    clearRect: noop, save: noop, restore: noop, beginPath: noop, rect: noop,
+    clearRect: noop, save: noop, restore: noop, beginPath: noop, arc: noop, rect: noop,
     clip: noop, fillRect: noop, setLineDash: noop, stroke: noop, drawImage: noop,
     fill: noop, fillText: noop,
     measureText: () => ({ width: 150, actualBoundingBoxLeft: 0, actualBoundingBoxRight: 140,

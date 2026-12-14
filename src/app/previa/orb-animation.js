@@ -1,121 +1,40 @@
 /**
- * Sequência aprovada em exploracoes/previa-orbe-m/index.html.
+ * Carregamento adaptativo da prévia.
  * @param {{canvas: HTMLCanvasElement, isReady: ()=>boolean,
- * getDestination: ()=>HTMLElement|null, onTravel:(progress:number)=>void,
+ * getDestination: ()=>HTMLElement|null, onTravel:(progress:number,x:number,y:number)=>void,
+ * onCue?:(cue:import('./intro-sound').Cue)=>void, restart?:()=>boolean,
  * onComplete:()=>void, onError:(error:unknown)=>void}} options
  * @returns {()=>void}
  */
 export function startOrbIntro(options) {
 
-  const canvas = document.createElement('canvas');
-  canvas.width=2280; canvas.height=1590;
-  const ctx = canvas.getContext('2d');
-  const strokes = [];
-  // Os percursos usam coordenadas relativas à área de tinta de cada letra.
-  const glyphs = {
-    M: [['M8 100 V0 L50 96 L92 0 V100',0,1550]],
-    i: [['M50 100 V36',0,740],['M50 7 v1',860,140,1.2]],
-    c: [['M99 34 C86 -6 10 -4 10 50 S85 107 99 66',0,1160]],
-    a: [['M6 31 C12 1 89 -4 89 34 V100',0,1140],
-        ['M89 42 C66 50 11 39 11 72 C11 104 77 101 89 64',430,880]],
-    e: [['M97 73 C80 109 10 96 10 50 C10 -5 91 -6 91 49 H9',0,1330]],
-    l: [['M50 0 V100',0,960]],
-    r: [['M17 100 V0',0,870],['M17 40 Q30 4 100 10',385,610]],
-    t: [['M35 0 V77 Q35 97 100 91',0,1040],['M0 22 H100',675,440]],
-    n: [['M10 100 V0',0,865],['M10 43 C12 1 90 -7 90 40 V100',330,1040]],
-    s: [['M97 30 C89 -1 10 0 11 28 C12 55 89 41 89 72 C89 101 12 101 3 70',0,1390]]
-  };
-  const sheet=document.createElement('canvas');
-  sheet.width=canvas.width;
-  sheet.height=canvas.height;
-  const mask=sheet.getContext('2d');
-  const scale=canvas.width/760;
-  const font='600 198px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
-  const rows=[['Micael',[70,450,290,655,460,740]],['Martins',[345,625,880,560,1020,785,1250]]];
-  mask.font=font;
-  const tracking=-7;
-  function width(word) {
-    return [...word].reduce((sum,c)=>sum+mask.measureText(c).width+tracking,-tracking);
-  }
-  const fit= Math.min(680/width('Martins'), 680/width('Micael'));
-  const cap=mask.measureText('M').actualBoundingBoxAscent;
-  mask.scale(scale*fit,scale*fit);
-  function compose(word,times,baseline) {
-    let pen=(760/fit-width(word))/2;
-    [...word].forEach((letter,index)=>{
-      const m=mask.measureText(letter);
-      const x=pen-m.actualBoundingBoxLeft, y=baseline-m.actualBoundingBoxAscent;
-      const w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
-      const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
-      mask.fillText(letter,pen,baseline);
-      const paths=glyphs[letter].map(([d,delay,duration,weight=1])=>{
-        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-        path.setAttribute('d',d);
-        const line=new Path2D();
-        let length=0, prev;
-        const total=path.getTotalLength();
-        for(let i=0;i<=400;i++) {
-          const p=path.getPointAtLength(total*i/400);
-          const px=x+w*p.x/100,py=y+h*p.y/100;
-          if(i) {
-            line.lineTo(px,py);
-            length+=Math.hypot(px-prev.x,py-prev.y);
-          } else line.moveTo(px,py);
-          prev={x:px,y:py};
-        }
-        return {line,length,start:times[index]+delay,duration,weight};
-      });
-      strokes.push({x,y,w,h,paths});
-      pen+=m.width+tracking;
-    });
-  }
-  compose(...rows[0],265/fit-21);
-  compose(...rows[1],265/fit+cap+21);
-
-  function renderWriting(ms) {
-
-    ctx.setTransform(scale*fit,0,0,scale*fit,0,0);
-    ctx.clearRect(0,0,760/fit,530/fit);
-    ctx.lineCap='round';
-    ctx.lineJoin='round';
-    for(const {x,y,w,h,paths} of strokes) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x-1,y-1,w+2,h+2);
-      ctx.clip();
-      for(const [delay,color] of [[0,'#ff8351'],[92,'#fff5e4']]) {
-        ctx.strokeStyle=ctx.fillStyle=color;
-        if(paths.every(p=>ms>=p.start+p.duration+delay)) {
-          ctx.fillRect(x-1,y-1,w+2,h+2);
-          continue;
-        }
-        for(const {line,length,start,duration,weight} of paths) {
-          const t=Math.min(1,(ms-start-delay)/duration);
-          if(t<=0) continue;
-          const progress=t-.72*Math.sin(2*Math.PI*t)/(2*Math.PI);
-          ctx.setLineDash([progress*length,length+1]);
-          ctx.lineWidth=cap*.285*weight;
-          ctx.stroke(line);
-        }
-      }
-      ctx.restore();
-    }
-    ctx.resetTransform();
-    ctx.globalCompositeOperation='destination-in';
-    ctx.drawImage(sheet,0,0);
-    ctx.globalCompositeOperation='source-over';
-  }
-
-  // A imagem completa do nome fornece a origem de cada ponto de tinta.
-  renderWriting(2800);
+  // The last loading frame is also the source shape for the liquid transition.
   const textImage=document.createElement('canvas');
   textImage.width=760;
   textImage.height=530;
-  textImage.getContext('2d').drawImage(canvas,0,0,760,530);
+  const label=textImage.getContext('2d');
+  const loadingFont='600 82px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+  label.font=loadingFont;
+  const word='Carregando';
+  const left=(760-label.measureText(word).width-72)/2;
+  const dots=left+label.measureText(word).width+20;
+  function drawLoading(context,ms){
+    context.font=loadingFont;
+    context.fillStyle='#fff5e4';
+    context.fillText(word,left,286);
+    for(let i=0;i<3;i++){
+      const phase=Math.min(1,Math.max(0,(ms-120*i)/460));
+      const lift=Math.sin(Math.PI*phase);
+      context.beginPath();
+      context.arc(dots+i*23,280-14*lift,6+lift,0,2*Math.PI);
+      context.fill();
+    }
+  }
+  drawLoading(label,800);
   const target=document.createElement('canvas');
-  target.width=2280; target.height=1590;
+  target.width=760; target.height=530;
   const targetContext=target.getContext('2d');
-  targetContext.scale(3,3);
+
   targetContext.fillStyle='#fff5e4';
   targetContext.font='600 200px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
   const metric=targetContext.measureText('M');
@@ -128,8 +47,7 @@ export function startOrbIntro(options) {
 
   const clamp=v=>Math.max(0,Math.min(1,v));
   const smooth=t=>t*t*t*(t*(6*t-15)+10);
-  const ease=t=>1-(1-t)**4;
-  const timing={melt:3020,meltDuration:1450,gather:5370,gatherDuration:500,travel:6230,travelDuration:1100};
+  const timing={melt:780,meltDuration:710,gather:1980,gatherDuration:480,travel:2680,travelDuration:980};
   const grid=2, W=380*grid,H=265*grid;
   const fluid=document.createElement('canvas');
   fluid.width=W; fluid.height=H;
@@ -167,7 +85,7 @@ export function startOrbIntro(options) {
     }
     return a;
   }
-  const nameField=field(textImage), markField=field(target);
+  const loadingField=field(textImage), markField=field(target);
   const poolField=new Float32Array(W*H);
   const harmonicA=new Float32Array(W*H), harmonicB=new Float32Array(W*H);
   const harmonicC=new Float32Array(W*H), harmonicD=new Float32Array(W*H);
@@ -185,7 +103,7 @@ export function startOrbIntro(options) {
   let viewWidth,viewHeight,dpr;
   function size(){
     viewWidth=innerWidth;viewHeight=innerHeight;
-    dpr=Math.min(devicePixelRatio||1,3);
+    dpr=Math.min(devicePixelRatio||1,2);
     output.width=Math.round(viewWidth*dpr);output.height=Math.round(viewHeight*dpr);
   }
   function layout(){
@@ -200,28 +118,31 @@ export function startOrbIntro(options) {
   }
   function liquid(ms) {
     const melt=smooth(clamp((ms-timing.melt)/timing.meltDuration));
-    const gather=ease(clamp((ms-timing.gather)/timing.gatherDuration));
+    const gather=smooth(clamp((ms-timing.gather)/timing.gatherDuration));
     const alive=Math.sin(Math.PI*melt);
-    const spread=1-.08*alive;
+    const spread=1-.34*melt;
     const time=elapsed/1000;
-    const breathe=1.4*Math.sin(time*1.7);
-    const a=2.7*Math.cos(time*.8),b=2.7*Math.sin(time*.8);
-    const c=1.25*Math.cos(time*1.1),turnD=1.25*Math.sin(time*1.1);
-    for(let y=0;y<H;y++) {
+    const breathe=3.4*Math.sin(time*4.2);
+    const a=5*Math.cos(time*2.6),b=5*Math.sin(time*2.6);
+    const c=3*Math.cos(time*3.4),turnD=3*Math.sin(time*3.4);
+    // Once the name has collapsed, only the central region can contain ink.
+    const pad=melt===1 ? 96*grid : 0;
+    const top=40*grid;
+    for(let y=top;y<H-top;y++) {
       const shear=Math.sin(y/grid*.022+ms*.0008)*2*alive;
-      const drop=2*alive;
-      for(let x=0;x<W;x++){
+      const drop=5*alive;
+      for(let x=pad;x<W-pad;x++){
         const i=y*W+x;
         const ripple=a*harmonicA[i]+b*harmonicB[i]+c*harmonicC[i]+turnD*harmonicD[i]+breathe;
         const pool=poolField[i]+ripple;
-        const d=gather>0 ? pool*(1-gather)+markField[i]*gather :
-          sample(nameField,((x/grid-190)/spread+190+shear)*grid,y-drop*grid)*(1-melt)+pool*melt;
+        const d=melt===1 ? pool*(1-gather)+markField[i]*gather :
+          sample(loadingField,((x/grid-190)/spread+190+shear)*grid,y-drop*grid)*(1-melt)+pool*melt;
         surfaceField[i]=d;
       }
     }
     // Contornos vetoriais do campo, preservando a nitidez na escala da tela.
     const path=new Path2D();
-    for(let y=0;y<H-1;y++) for(let x=0;x<W-1;x++){
+    for(let y=top;y<H-top-1;y++) for(let x=pad;x<W-pad-1;x++){
       const i=y*W+x;
       const a0=surfaceField[i],a1=surfaceField[i+1],a2=surfaceField[i+W+1],a3=surfaceField[i+W];
       if(a0>=0&&a1>=0&&a2>=0&&a3>=0)continue;
@@ -252,11 +173,15 @@ export function startOrbIntro(options) {
     screen.clearRect(0,0,viewWidth,viewHeight);
     const {s,x,y}=layout();
     if(ms<timing.melt) {
-      renderWriting(Math.min(ms,2800));
-      screen.drawImage(canvas,x,y,760*s,530*s);
+      screen.save();
+      screen.translate(x,y);
+      screen.scale(s,s);
+      drawLoading(screen,ms);
+      screen.restore();
       return;
     }
-    const travel=ease(clamp((ms-timing.travel)/timing.travelDuration));
+    const flight=clamp((ms-timing.travel)/timing.travelDuration);
+    const travel=smooth(flight);
     const destination=options.getDestination();
     const box=destination?.getBoundingClientRect();
     const finalScale=Math.min(32/markHeight,36/markWidth);
@@ -266,7 +191,7 @@ export function startOrbIntro(options) {
     // Acomodação curta da tinta, concluída antes da subida.
     const settle=clamp((ms-(timing.gather+timing.gatherDuration))/360);
     const elastic=1+.035*Math.sin(Math.PI*2*settle)*Math.exp(-3*settle);
-    options.onTravel(travel);
+    options.onTravel(travel,centerX,centerY);
     screen.save();
     screen.translate(centerX,centerY);
     screen.scale(currentScale*elastic,currentScale/elastic);
@@ -287,7 +212,7 @@ export function startOrbIntro(options) {
       screen.globalAlpha=exact;
       const color=destination ? getComputedStyle(destination).color : '#fff5e4';
       const rgb=color.match(/[\d.]+/g)?.slice(0,3).map(Number) ?? [255,245,228];
-      const mix=smooth(clamp((travel-.55)/.45));
+      const mix=smooth(clamp((travel-.80)/.18));
       screen.fillStyle='rgb('+[255,245,228].map((value,i)=>
         Math.round(value+(rgb[i]-value)*mix)).join(',')+')';
       screen.font='600 200px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
@@ -295,6 +220,24 @@ export function startOrbIntro(options) {
       screen.globalAlpha=1;
     }
     screen.restore();
+    if(travel>0 && travel<1){
+      // Small droplets rise from the moving M and evaporate before it docks.
+      screen.save();
+      screen.fillStyle='#fff5e4';
+      for(let i=0;i<17;i++){
+        const phase=(i*.61803398875)%1;
+        const progress=clamp((flight-phase*.58)/.42);
+        if(progress<=0||progress>=1)continue;
+        const drift=Math.sin(i*23.71)*(34+currentScale*75);
+        const px=centerX+drift*(1+progress*.5);
+        const py=centerY+34-progress*(70+phase*82);
+        screen.globalAlpha=.78*Math.sin(Math.PI*progress)*(1-travel*.55);
+        screen.beginPath();
+        screen.arc(px,py,(1.2+(i%4)*.65)*(1-progress*.45),0,Math.PI*2);
+        screen.fill();
+      }
+      screen.restore();
+    }
   }
   let frame=0,position=0,previous=0,elapsed=0,disposed=false;
   size();
@@ -302,8 +245,14 @@ export function startOrbIntro(options) {
     try {size();render(position);} catch(error) {options.onError(error);}
   }
   addEventListener('resize',resize);
+  const cues=[[0,'dots'],[timing.melt,'melt'],[timing.melt+timing.meltDuration,'orb'],
+    [timing.gather,'mark'],[timing.travel,'rise'],[timing.travel+timing.travelDuration-245,'land']];
+  let nextCue=0;
   function tick(now) {
     if(disposed)return;
+    if(options.restart?.()){
+      position=elapsed=previous=nextCue=0;
+    }
     const delta=previous ? Math.min(50,now-previous) : 0;
     previous=now;
     elapsed+=delta;
@@ -311,6 +260,10 @@ export function startOrbIntro(options) {
     if(!options.isReady()&&position>=timing.gather)position=timing.gather-1;
     try {
       render(position);
+      while(nextCue<cues.length && position>=cues[nextCue][0]){
+        options.onCue?.(cues[nextCue][1]);
+        nextCue++;
+      }
       if(position<timing.travel+timing.travelDuration)frame=requestAnimationFrame(tick);
       else options.onComplete();
     } catch(error) { options.onError(error); }
@@ -320,7 +273,7 @@ export function startOrbIntro(options) {
     disposed=true;
     cancelAnimationFrame(frame);
     removeEventListener('resize',resize);
-    canvas.width=canvas.height=sheet.width=sheet.height=0;
+
     fluid.width=fluid.height=target.width=target.height=textImage.width=textImage.height=0;
   };
 
