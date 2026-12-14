@@ -9,6 +9,7 @@ test('orb waits for readiness, finishes once, and cancels all scheduled work', a
     'Path2D', 'requestAnimationFrame', 'cancelAnimationFrame', 'addEventListener', 'removeEventListener'];
   const original = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   let queued, time = 0, ready = false, completed = 0, failures = 0, travel = 0;
+  const cues = [];
   const listeners = new Map();
   const noop = () => {};
   class Path {
@@ -38,6 +39,7 @@ test('orb waits for readiness, finishes once, and cancels all scheduled work', a
   const options = {
     canvas: canvas(), isReady: () => ready,
     getDestination: () => ({ getBoundingClientRect: () => ({ left: 16, top: 14, width: 44, height: 44 }) }),
+    onCue: cue => cues.push(cue),
     onTravel: value => { travel = value; },
     onComplete: () => { completed++; },
     onError: () => { failures++; },
@@ -54,8 +56,12 @@ test('orb waits for readiness, finishes once, and cancels all scheduled work', a
     assert.equal(completed, 0);
     assert.equal(travel, 0);
     assert.equal(failures, 0);
+    assert.deepEqual(cues, ['dots'], 'the loading label should remain while the hero is pending');
     ready = true;
+    advance(1);
+    assert.deepEqual(cues, ['dots', 'melt']);
     while (queued) advance(1);
+    assert.deepEqual(cues, ['dots', 'melt', 'orb', 'mark', 'rise', 'land']);
     assert.equal(completed, 1);
     assert.equal(travel, 1);
     assert.equal(failures, 0);

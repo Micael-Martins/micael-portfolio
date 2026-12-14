@@ -36,7 +36,7 @@ export function createIntroSound(){
   warmth.frequency.value=490*transpose;
   warmth.Q.value=-3;
   const output=context.createGain();
-  output.gain.value=.22;
+  output.gain.value=.36;
   output.connect(context.destination);
 
   master.connect(warmth).connect(output);

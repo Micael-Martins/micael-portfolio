@@ -25,7 +25,7 @@ function swap({currentTarget}:PointerEvent | FocusEvent) {
 }
 
 function Header({en,toggle}: {en:number;toggle:()=>void}) {
-  const {audible,unsupported,toggleSound,play}=usePortfolioAudio();
+  const {audible,unsupported,toggleSound,play,opening}=usePortfolioAudio();
   const [active,setActive]=useState(0);
   const [open,setOpen]=useState(false);
   const menu = useRef<HTMLButtonElement>(null);
@@ -55,8 +55,9 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
     };
   },[]);
   return <header className={'topbar '+(active?'compact ':'')+(open?'expanded':'')}
-    onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);menu.current?.focus()}}}
+    onKeyDown={e=>{if(!opening && e.key==='Escape'){setOpen(false);menu.current?.focus()}}}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
+    {opening}
     <HeaderMark onActivate={()=>{setOpen(false);play('logo',0)}}/>
     <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>} Menu</button>
     <nav id="sections" aria-label={en?'Sections':'Seções'}>
@@ -69,6 +70,7 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
     <div className="right">
       <button className="sound-toggle" type="button" onClick={toggleSound} disabled={unsupported}
         aria-pressed={audible} aria-label={en?'Sound effects':'Efeitos sonoros'}>
+        {opening && !unsupported && <span className="sound-hint" aria-hidden><i/><i/><i/><i/><i/></span>}
         {audible?<Volume2 size={18}/>:<VolumeX size={18}/>}
       </button>
       <button className="language" onClick={toggle} aria-label={en?'Mudar para português':'Switch to English'}><b>{en?'EN':'PT'}</b> / {en?'PT':'EN'}</button>
@@ -83,10 +85,10 @@ function Hero({en}:{en:number}){
     <div className="frame">
       <div className="sky">
         <canvas className="color-wash" aria-hidden/>
-        <canvas className="color-photo" aria-hidden/>
-        <h1 className="name"><span>Micael</span> <span>Martins</span></h1>
+        <h1 className="name"><span>Micael</span><i aria-hidden/> <span>Martins</span></h1>
         <div className="hero-photo"><div data-depth="15">
-          <Photo file="retrato-barba.png" priority alt={en?'Studio interpretation of Micael Martins’ portrait':'Releitura de estúdio do retrato de Micael Martins'}/>
+          <Photo file="retrato-barba.png" priority alt={en?'Studio interpretation of Micael Martins’ portrait' :'Releitura de estúdio do retrato de Micael Martins'}/>
+          <canvas className="color-photo" aria-hidden/>
         </div></div>
         <svg aria-hidden className="orbit" viewBox="0 0 1440 850" preserveAspectRatio="none">
           <defs><linearGradient id="wire"><stop stopColor="#878782"/><stop offset=".25" stopColor="#999994"/><stop offset=".5" stopColor="#fff"/><stop offset=".8" stopColor="#858582"/><stop offset="1" stopColor="#999994"/></linearGradient></defs>
@@ -218,9 +220,10 @@ export default function Portfolio() {
   const [en,setEn]=useState(0);
   useScene(root,en);
   useColorTrail(root);
-  return <main id="preview-content" className="ios" ref={root} lang={en?'en':'pt-BR'}>
-    <span className="pointer-dot" aria-hidden/>
+  return <div className="ios" lang={en?'en':'pt-BR'}>
     <Header en={en} toggle={()=>setEn(1-en)}/>
+    <main id="preview-content" ref={root}>
+    <span className="pointer-dot" aria-hidden/>
     <Hero en={en}/>
     <About en={en}/>
     <section className="work" id="projetos">
@@ -262,5 +265,6 @@ export default function Portfolio() {
       </div>
     </footer>
     <Details en={en}/>
-  </main>;
+    </main>
+  </div>;
 }
