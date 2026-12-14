@@ -45,3 +45,7 @@ Na Trajetória, os links de apps tocam um estalo de 90 ms ao passar o mouse ou r
 ## Correção do retrato colorido
 
 A camada de cor do rastro deve seguir `object-fit: contain` e `object-position: center bottom` da foto em preto e branco. A caixa HTML pode ser mais larga que o retrato. O cálculo está em `portrait-fit.js` e tem teste para caixas largas e altas. Desenhar a imagem diretamente em todo o retângulo HTML estica e desloca o retrato colorido.
+
+## Áreas seguras no celular
+
+O viewport usa `viewport-fit=cover`. Cabeçalho, controles da Hero, rodapé, fechamento e conteúdo da galeria e o botão de pular abertura consideram os quatro insets do dispositivo. O menu móvel tem altura máxima para continuar rolável em telas curtas ou em modo paisagem. Conferência física em iPhone com recorte permanece pendente.

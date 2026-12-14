@@ -333,3 +333,40 @@ html[data-intro-active] [data-intro-brand] { visibility: hidden; }
 .ios .right{gap:clamp(4px,1vw,18px)}
 @media(max-width:1030px){.ios .talk{display:none}}
 @media(max-width:380px){.ios .language{font-size:10px}.ios .menu{padding-inline:10px}}
+
+/* Keep controls inside the usable display, including landscape iPhone insets. */
+.ios {
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+}
+.ios .inset {
+  padding-left:max(var(--pad),var(--safe-left));
+  padding-right:max(var(--pad),var(--safe-right));
+}
+.ios .topbar {
+  padding-top:calc(clamp(18px,3.3svh,44px) + var(--safe-top));
+  padding-left:max(var(--pad),var(--safe-left));
+  padding-right:max(var(--pad),var(--safe-right));
+}
+.ios .topbar.compact {padding-top:calc(12px + var(--safe-top))}
+.ios .bio-line,.ios .show-work {bottom:max(5.8svh,calc(16px + var(--safe-bottom)))}
+.ios .drop {bottom:max(5.8svh,calc(12px + var(--safe-bottom)))}
+.ios footer {padding-bottom:calc(5svh + var(--safe-bottom))}
+.ios .close {top:calc(22px + var(--safe-top));right:max(var(--pad),var(--safe-right))}
+.ios .case-inner {
+  padding-top:calc(95px + var(--safe-top));
+  padding-bottom:calc(56px + var(--safe-bottom));
+  padding-left:max(var(--pad),var(--safe-left));
+  padding-right:max(var(--pad),var(--safe-right));
+}
+.intro-skip {
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  right:calc(24px + env(safe-area-inset-right,0px));
+}
+@media(max-width:700px){
+  .ios .topbar,.ios .topbar.compact {padding-top:calc(16px + var(--safe-top))}
+  .ios .bio-line,.ios .show-work {bottom:max(5%,calc(16px + var(--safe-bottom)))}
+  .ios .topbar nav {max-height:calc(100dvh - 110px - var(--safe-top) - var(--safe-bottom));overflow-y:auto}
+}
