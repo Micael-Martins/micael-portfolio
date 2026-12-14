@@ -1,0 +1,79 @@
+# Conteúdo da prévia iOS
+
+Rodada de 14/12/2026. Sol 6.1, esforço médio solicitado. Escopo autorizado apenas para conteúdo. Os seis apps permanecem na ordem Flipp!, YADDA, Choice Chamber, Game Stack, Amparo e TaskFlow.
+
+## Sobre mim
+
+Português aprovado para teste de conteúdo
+
+> Desenvolvo apps para iOS em Brasília. Sou formado em Engenharia de Software pela UCB e ex-participante da Apple Developer Academy. Busco alinhar meu trabalho às práticas de design e engenharia da Apple. Gosto de cuidar dos detalhes que você sente a cada toque.
+
+Inglês
+
+> I build iOS apps in Brasília. I am a Software Engineering graduate from UCB and an Apple Developer Academy alumnus. My work is guided by Apple’s design and engineering practices. I like working on the details you feel with each touch.
+
+A frase final foi preservada literalmente nos dois idiomas. Formação concluída e saída da Academy seguem informação direta de Micael nesta rodada, que substitui o estado anterior do Notion. Não foi atribuída certificação ou aprovação da Apple.
+
+## Tecnologias e nível de evidência
+
+A estrutura existente continua com cinco seletores, agora Swift, Arquiteturas, React Native, Python e Java. Os frameworks ficam no texto de Swift, sem nova interação de expansão nesta rodada.
+
+- Swift é a linguagem principal. SwiftUI, UIKit e SwiftData são descritos por suas aplicações.
+- Foundation está como aprofundamento. A página Frameworks do Notion lista objetivos de aprendizado de dados, arquivos e URLs, não comprovação de domínio.
+- XCTest e Swift Testing estão como estudo. XCTest aparece explicitamente nos planos de testes do Notion. Swift Testing foi pedido pelo usuário nesta rodada, mas não apareceu explicitamente nos documentos de estudo retornados. Não atribuir uso comprovado a ele. XCTesting foi normalizado para XCTest.
+- Core Data, Core ML, Vision, HealthKit e App Intents aparecem como contato em projetos/experimentos, de acordo com a base profissional.
+- Arquiteturas incluem MVVM e repositórios, Clean Architecture, MVC, MVVM-C e VIPER, com diferentes níveis de uso e estudo.
+- React Native inclui TypeScript, Expo, interfaces, navegação, dados e serviços.
+- Python e Java estão explicitamente como retomada de estudos. Python menciona a prática acadêmica com CustomTkinter, SQLite e contato com pytest. Java permanece acadêmico.
+- Nenhuma circunstância pessoal de emprego foi colocada na página.
+
+## Cronologia
+
+O perfil [LinkedIn](https://www.linkedin.com/in/micaelmoura/) está no projeto, mas a consulta web não conseguiu abri-lo. Não foi possível conferir seu cronograma completo. A trajetória usa somente os períodos documentados no Notion e os projetos já comprovados.
+
+- Fevereiro de 2023 corresponde ao início da UCB. A conclusão é informação direta atual, sem inventar mês/ano do diploma.
+- Meados de 2024 corresponde ao início dos estudos iOS informado em novembro de 2026.
+- 2025–2026 corresponde à Academy e à atuação no programa. Não preencher meses de entrada e saída sem fonte.
+- 2026 reúne YADDA, Choice Chamber, Game Stack, Amparo e TaskFlow. A associação é por ano de projeto, não data de início/fim de emprego.
+- Flipp! está associado a 2025 e à Academy.
+- IDs preparados nos dados de cada período para a próxima UI. O componente atual mantém um único destino por linha, para o primeiro projeto associado. A nova apresentação com todos os projetos em cada timestamp está adiada.
+
+Pendências para completar o cronograma do LinkedIn são os meses da Academy, a data exata da conclusão da UCB e eventuais experiências adicionais. Nenhuma experiência de emprego foi inferida.
+
+## Fontes consultadas
+
+Consulta somente de leitura no Notion, iniciada por get_context. Nenhuma escrita externa.
+
+- [Informações profissionais](https://app.notion.com/p/407d0be8b17280febda2eda748243f0e).
+- [Inventário GitHub](https://app.notion.com/p/422d0be8b172818fb60bece37a3ab976).
+- [Frameworks](https://app.notion.com/p/311d0be8b172812bbbc2eddf0ade8c8c).
+- [iOS com Swift e SwiftUI](https://app.notion.com/p/42ad0be8b172817bb7e5eba5c3b57870).
+- [Testes e qualidade de entrega mobile](https://app.notion.com/p/42ad0be8b172816782d6c4ad1c07d675).
+- [Guia único de estudos](https://app.notion.com/p/42ad0be8b172814fb91be9c2d51de87f).
+- [Swift Packages](https://app.notion.com/p/3f1d0be8b172800dbf77d61fdf9982cb).
+
+## Próxima rodada visual, ainda não implementada
+
+Usar Astra antes de qualquer implementação de UI, conforme pedido explícito de Micael.
+
+1. Testar no início a fotografia original [IMG_2867.JPG](/Users/micaelmartins/Downloads/IMG_2867.JPG). O arquivo existe e foi apenas identificado. Não foi editado, copiado, apagado ou aplicado. O retrato da prévia continua igual.
+2. Prototipar seleção/expansão de Swift revelando os frameworks animados com o comportamento visual de tab bar. Distinguir linguagem, frameworks e bibliotecas de testes.
+3. Prototipar a linha do tempo com os projetos clicáveis dentro de cada período. Manter a associação por IDs e completar as datas pendentes somente com fonte.
+4. Reavaliar a extensão dos textos de tecnologia no layout aprovado. Esta rodada não alterou CSS, movimento, assinatura, fotos ou a vitrine.
+
+## Verificação
+
+TypeScript e lint passaram. Diff revisado contra cópia anterior. CSS, motion, assinatura e retrato têm os mesmos hashes anteriores à rodada. A verificação local de resposta está registrada na entrega.
+
+## Conferência no LinkedIn autenticado
+
+Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [perfil](https://www.linkedin.com/in/micaelmoura/). Apenas leitura.
+
+- iOS App Developer na Academy de fevereiro de 2025 a fevereiro de 2026.
+- Junior iOS Developer na Academy de março de 2026 até o momento, conforme o perfil. O término continua pendente. Prevalece a informação direta de que é ex-participante, sem publicar “atual”.
+- Embaixador de março de 2025 a março de 2026. Período e descrição incorporados à trajetória existente.
+- Desenvolvedor trainee na Advancyn de maio a junho de 2023, com WordPress e Figma. Incorporado à trajetória.
+- UCB exibe janeiro de 2023–janeiro de 2027. Corrigido o início para janeiro de 2023, mantendo a declaração direta de graduação concluída. Não inserir janeiro de 2027 como conclusão efetiva.
+- [Publicação sobre testes](https://www.linkedin.com/feed/update/urn:li:activity:7439333479441592320/) confirma vídeo produzido por Micael sobre XCTest, Swift Testing e testes unitários. A descrição de Swift agora menciona compartilhamento de aprendizados, sem afirmar cobertura robusta dos apps. Essa evidência substitui a pendência anterior de Swift Testing.
+- Publicação em destaque informa início do YADDA em 8 de setembro de 2026. A vitrine permanece com os seis apps escolhidos. Orbeat e Moody citados no perfil não foram reinseridos.
+- Nenhuma mudança de UI, foto ou movimento nesta conferência.

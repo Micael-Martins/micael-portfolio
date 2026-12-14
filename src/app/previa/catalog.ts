@@ -1,0 +1,67 @@
+import { BookOpen, Gamepad2, HandHeart, ListChecks, MessagesSquare, Shapes, type LucideIcon } from 'lucide-react';
+
+export type Copy = [string, string];
+export type Project = {
+  id: string;
+  name: string;
+  year: number;
+  groups: ReadonlyArray<'iOS' | 'iPadOS' | 'React Native'>;
+  tech: string;
+  techEn?: string;
+  url?: string;
+  color: string;
+  symbol: LucideIcon;
+  icon?: string;
+  screens?: string[];
+  wide?: boolean;
+  summary: Copy;
+  contribution: Copy;
+  team?: string;
+};
+
+const github = (path: string) => 'https://github.com/' + (path.includes('/') ? path : 'Micael-Martins/' + path);
+const gallery = (prefix: string, count: number) => Array.from({length: count}, (_, i) => prefix + (i+1) + '.jpg');
+
+export const projects: Project[] = [
+  {
+    id: 'flipp', name: 'Flipp!', year: 2025, groups: ['iOS'], tech: 'iPhone · iOS',
+    url: 'https://apps.apple.com/br/app/flipp/id6746952518', color: '#ffdc84', symbol: BookOpen,
+    icon: 'flipp0.jpg', screens: gallery('flipp', 5),
+    summary: ['Um app para criar o hábito de ler. Organize livros em coleções e escolha entre ler livremente ou marcar o tempo da sessão.', 'A reading habit app. Group your books into collections and choose between a timed session and reading at your own pace.'],
+    contribution: ['Desenvolvi o app na Apple Developer Academy da UCB, com orientação de Julio Santos. As sessões funcionam offline e terminam com uma resposta sonora e visual.', 'I developed the app at Apple Developer Academy UCB with guidance from Julio Santos. Reading sessions work offline and end with sound and animation.'],
+  },
+  {
+    id: 'yadda', name: 'YADDA', year: 2026, groups: ['iPadOS'], tech: 'iPadOS · CAA', techEn: 'iPadOS · AAC',
+    url: 'https://apps.apple.com/br/app/yadda-caa-inteligente/id6828025204', color: '#ffa47a', symbol: MessagesSquare,
+    icon: 'yadda0.jpg', screens: gallery('yadda', 8), wide: true,
+    summary: ['Uma prancha de comunicação para iPad. Com poucos toques em cartões, a pessoa forma uma frase e pode ouvi-la em voz alta.', 'A communication board for iPad. Tap a few tiles to build a complete sentence and hear it spoken aloud.'],
+    contribution: ['Participei do desenvolvimento na Apple Developer Academy da UCB. No Modo Escuta, o app usa o contexto da conversa para sugerir palavras de resposta.', 'I helped develop YADDA at Apple Developer Academy UCB. In Listening Mode, the app uses the conversation to suggest words for a reply.'],
+    team: 'Dara Cirielli, Linda Marie, Manoel Pedro, Marcos Albuquerque',
+  },
+  {
+    id: 'choice', name: 'Choice Chamber', year: 2026, groups: ['iOS', 'iPadOS'], tech: 'SwiftUI · Swift Playgrounds',
+    url: github('Choice-Chamber-SSC2026'), color: '#a8dcff', symbol: Shapes, icon: 'choice.png',
+    summary: ['Uma narrativa interativa sobre o peso das decisões. Arrastar formas geométricas muda o rumo da experiência.', 'An interactive story about the weight of decisions. Dragging geometric shapes changes how the experience unfolds.'],
+    contribution: ['Criei a narrativa para o Swift Student Challenge 2026. Separei a lógica de escolhas, o som e a navegação entre cenas.', 'I built this story for the 2026 Swift Student Challenge, separating the choice logic, sound and scene navigation.'],
+  },
+  {
+    id: 'gamestack', name: 'Game Stack', year: 2026, groups: ['React Native'], tech: 'React Native · Expo',
+    url: github('GameStack'), color: '#d5c3ff', symbol: Gamepad2, screens: [2,4,0,1,3].map(n => 'GameStack'+n+'.png'),
+    summary: ['Uma biblioteca de jogos para organizar a fila, registrar horas e descobrir novos títulos.', 'A game library to manage your backlog, log playtime and discover new titles.'],
+    contribution: ['Implementei o registro de horas, a persistência das preferências e parte da integração com a API RAWG.', 'I implemented time tracking, saved preferences and part of the RAWG API integration.'],
+    team: 'Agatha Karenne, BrunnoCC, Débora Cristina',
+  },
+  {
+    id: 'amparo', name: 'Amparo', year: 2026, groups: ['iOS'], tech: 'SwiftUI · MVVM',
+    color: '#afe2d4', symbol: HandHeart,
+    summary: ['Familiares e cuidadores acompanham a rotina de uma pessoa idosa, organizam tarefas e compartilham observações sobre os cuidados do dia.', 'Family members and caregivers coordinate daily care for an older adult, organize tasks and share notes.'],
+    contribution: ['Implementei as telas, os componentes e a navegação em SwiftUI. Trabalhei nos estados de interação e nas animações e colaborei com o design das telas no Figma.', 'I built the screens, components and navigation in SwiftUI. I worked on interaction states and animations and helped design the screens in Figma.'],
+  },
+  {
+    id: 'taskflow', name: 'TaskFlow', year: 2026, groups: ['React Native'], tech: 'React Native · TypeScript',
+    url: github('MuriloRibeiro01/TaskFlow'), color: '#ffc9aa', symbol: ListChecks, screens: ['TaskFlow3.png','TaskFlow4.png','TaskFlow5.png'],
+    summary: ['Tarefas organizadas por prioridade, com sessões de foco pelo método Pomodoro.', 'Tasks organized by priority, with focused Pomodoro sessions.'],
+    contribution: ['Trabalhei nas telas de login, criação de tarefa e Pomodoro, além dos filtros e do progresso na tela inicial.', 'I worked on login, task creation, the Pomodoro timer, and home screen filters and progress.'],
+    team: 'Ph-Alves, MuriloRibeiro01, PedroRodriguesTeixeira',
+  },
+];

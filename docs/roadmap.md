@@ -1,5 +1,7 @@
 # Próxima rodada do portfólio
 
+**Atualização de 14 de dezembro de 2026:** a próxima execução visual prioriza microinterações e motion. O percurso principal do iPhone foi adiado enquanto Micael avalia um modelo 3D. Consultar [a especificação da próxima rodada](plano-motion-proxima-rodada.md). A lista abaixo registra o plano anterior e não define sozinha o escopo imediato.
+
 Atualizado em 5 de dezembro de 2026.
 
 O protótipo atual recebeu avaliação aproximada de 2/10. A próxima rodada exige revisão visual e das interações para alcançar a intenção do usuário.
