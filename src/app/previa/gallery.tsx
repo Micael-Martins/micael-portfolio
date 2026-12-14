@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from 'lucide-react';
-import { projects, type Project } from './catalog';
+import { featuredProjects, projects, type Project } from './catalog';
 
 export const paint = (project:Project) => ({'--paint':project.color} as CSSProperties);
 export function Photo({file, alt='', priority=false}: { file:string; alt?:string; priority?:boolean }) {
@@ -19,9 +19,11 @@ const source = (p:Project, en:number) => p.screens
 
 export function ProjectLink({p,en}: {p:Project;en:number}) {
   if (!p.url) return null;
-  const store = p.url.startsWith('https://apps.');
+  const host = new URL(p.url).hostname;
+  const label = host === 'apps.apple.com' ? ['Ver na App Store','View on the App Store']
+    : host === 'github.com' ? ['Ver no GitHub','View on GitHub'] : ['Visitar site','Visit website'];
   return <a className="outbound" target="_blank" rel="noreferrer" href={p.url}>
-    {store ? (en?'View on the App Store':'Ver na App Store') : (en?'View on GitHub':'Ver no GitHub')} <ArrowUpRight size={19}/>
+    {label[en]} <ArrowUpRight size={19}/>
   </a>;
 }
 
@@ -46,10 +48,10 @@ export function Features({en}: {en:number}) {
     return ()=>observer.disconnect();
   },[]);
   return <div className="features" ref={features}>
-    {projects.slice(0,2).map(p=><article className="chapter" key={p.id} style={paint(p)}>
+    {featuredProjects.map(p=><article className="chapter" key={p.id} style={paint(p)}>
       <div className="sheet"><div className="sheet-inner">
         <div className="deck">
-          <div className="eyebrow"><Photo file={p.icon!}/>{en && p.techEn ? p.techEn : p.tech} <span> / </span> {p.year}</div>
+          <div className="eyebrow"><Photo file={p.icon}/>{en && p.techEn ? p.techEn : p.tech} <span> / </span> {p.year}</div>
           <h3>{p.name}</h3>
           <p>{p.summary[en]}</p>
           <div className="actions">

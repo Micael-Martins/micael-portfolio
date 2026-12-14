@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin, FaReact, FaSwift } from 'react-icons/fa6';
 import { usePortfolioAudio } from './intro';
 import { HeaderMark } from './header-mark';
 import { Archive, Details, Features, Photo } from './gallery';
-import { projects } from './catalog';
+import { events, heroProjects, projects, projectById } from './catalog';
 import { useColorTrail } from './color-trail';
 import { useScene } from './motion';
 
@@ -93,12 +93,12 @@ function Hero({en}:{en:number}){
           <path d="M-50 478 C50 840 1260 718 1490 152" fill="none" stroke="url(#wire)" strokeWidth="1.15"/>
         </svg>
         <div className="icons">
-          {projects.slice(0,3).map((p,i)=><div className={'satellite sat'+i} key={p.id}>
+          {heroProjects.map((p,i)=><div className={'satellite sat'+i} key={p.id}>
             <div data-depth={[70,48,32][i]}>
               <a onPointerEnter={e=>{if(e.pointerType==='mouse')play('hover',i)}}
                 onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('hover',i)}}
                 href={'#app-'+p.id} aria-label={(en?'Explore ':'Conhecer ')+p.name}>
-                <span className="tile"><Photo file={p.icon!} priority /></span>
+                <span className="tile"><Photo file={p.icon} priority /></span>
                 <span className="tooltip">{p.name} ↗</span>
               </a>
             </div>
@@ -212,15 +212,6 @@ function About({en}:{en:number}) {
   </section>;
 }
 
-const events = [
-  {date:'2026',title:['Projetos em equipe','Team projects'],description:['Trabalhei em equipe no desenvolvimento de interfaces e na lógica de cinco apps.','I worked with teammates on interfaces and application logic across five apps.'],projectIds:['yadda','choice','gamestack','amparo','taskflow']},
-  {date:'02.2025–2026',title:['Apple Developer Academy · UCB','Apple Developer Academy · UCB'],description:['Formação prática em criação de produtos, desenvolvimento Apple e trabalho em equipe. Em 2025, publiquei o Flipp! para iPhone.','Practical training in product creation, Apple development and teamwork. In 2025, I released Flipp! for iPhone.'],projectIds:['flipp']},
-  {date:'03.2025–03.2026',title:['Embaixador · Apple Developer Academy','Ambassador · Apple Developer Academy'],description:['Representei a turma, facilitei a comunicação entre participantes e facilitadores e organizei iniciativas como o Tech Day.','I represented the cohort, helped communication between participants and facilitators and organized initiatives such as Tech Day.'],projectIds:[]},
-  {date:'2024',title:['Primeiros passos no iOS','First steps in iOS'],description:['Comecei a estudar desenvolvimento iOS em meados de 2024.','I began studying iOS development in mid-2024.'],projectIds:[]},
-  {date:'05–06.2023',title:['Desenvolvedor trainee · Advancyn','Trainee developer · Advancyn'],description:['Criação e customização de sites com WordPress, colaboração em equipe e prototipagem de interfaces no Figma.','Website creation and customization with WordPress, team collaboration and interface prototyping in Figma.'],projectIds:[]},
-  {date:'01.2023',title:['Engenharia de Software · UCB','Software Engineering · UCB'],description:['Iniciei a graduação na Universidade Católica de Brasília. Hoje sou formado em Engenharia de Software.','I began my degree at Universidade Católica de Brasília. I am now a Software Engineering graduate.'],projectIds:[]},
-];
-
 export default function Portfolio() {
   const {play}=usePortfolioAudio();
   const root=useRef<HTMLElement>(null);
@@ -246,7 +237,7 @@ export default function Portfolio() {
         <small>{event.date}</small><strong>{event.title[en]}</strong><p>{event.description[en]}</p>
         {event.projectIds.length>0 && <div className="period-apps">
           {event.projectIds.map((id,i)=>{
-            const app=projects.find(p=>p.id===id)!;
+            const app=projectById(id);
             return <a key={id} href={'#app-'+id}
               onPointerEnter={e=>{if(e.pointerType==='mouse')play('journey',i)}}
               onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('journey',i)}}>

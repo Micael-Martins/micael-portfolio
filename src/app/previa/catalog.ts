@@ -22,7 +22,11 @@ export type Project = {
 const github = (path: string) => 'https://github.com/' + (path.includes('/') ? path : 'Micael-Martins/' + path);
 const gallery = (prefix: string, count: number) => Array.from({length: count}, (_, i) => prefix + (i+1) + '.jpg');
 
-export const projects: Project[] = [
+function defineProjects<const Id extends string>(items: (Project & { id: Id })[]) {
+  return items;
+}
+
+const entries = defineProjects([
   {
     id: 'flipp', name: 'Flipp!', year: 2025, groups: ['iOS'], tech: 'iPhone · iOS',
     url: 'https://apps.apple.com/br/app/flipp/id6746952518', color: '#ffdc84', symbol: BookOpen,
@@ -64,4 +68,32 @@ export const projects: Project[] = [
     contribution: ['Trabalhei nas telas de login, criação de tarefa e Pomodoro, além dos filtros e do progresso na tela inicial.', 'I worked on login, task creation, the Pomodoro timer, and home screen filters and progress.'],
     team: 'Ph-Alves, MuriloRibeiro01, PedroRodriguesTeixeira',
   },
-];
+]);
+
+export type ProjectId = typeof entries[number]['id'];
+export const projects: Project[] = entries;
+
+export function projectById(id: ProjectId) {
+  const project = entries.find(p => p.id === id);
+  if (!project) throw new Error('Projeto ausente: ' + id);
+  return project;
+}
+
+function withIcon(id: ProjectId) {
+  const project = projectById(id);
+  if (!project.icon) throw new Error('Destaque sem ícone: ' + id);
+  return { ...project, icon: project.icon };
+}
+
+export const heroProjects = [withIcon('flipp'), withIcon('yadda'), withIcon('choice')];
+export const featuredProjects = [withIcon('flipp'), withIcon('yadda')];
+
+export const events = [
+  {date:'2026',title:['Projetos em equipe','Team projects'],description:['Trabalhei em equipe no desenvolvimento de interfaces e na lógica de apps.','I worked with teammates on interfaces and application logic across multiple apps.'],projectIds:['yadda','choice','gamestack','amparo','taskflow']},
+  {date:'02.2025–2026',title:['Apple Developer Academy · UCB','Apple Developer Academy · UCB'],description:['Formação prática em criação de produtos, desenvolvimento Apple e trabalho em equipe. Em 2025, publiquei o Flipp! para iPhone.','Practical training in product creation, Apple development and teamwork. In 2025, I released Flipp! for iPhone.'],projectIds:['flipp']},
+  {date:'03.2025–03.2026',title:['Embaixador · Apple Developer Academy','Ambassador · Apple Developer Academy'],description:['Representei a turma, facilitei a comunicação entre participantes e facilitadores e organizei iniciativas como o Tech Day.','I represented the cohort, helped communication between participants and facilitators and organized initiatives such as Tech Day.'],projectIds:[]},
+  {date:'2024',title:['Primeiros passos no iOS','First steps in iOS'],description:['Comecei a estudar desenvolvimento iOS em meados de 2024.','I began studying iOS development in mid-2024.'],projectIds:[]},
+  {date:'05–06.2023',title:['Desenvolvedor trainee · Advancyn','Trainee developer · Advancyn'],description:['Criação e customização de sites com WordPress, colaboração em equipe e prototipagem de interfaces no Figma.','Website creation and customization with WordPress, team collaboration and interface prototyping in Figma.'],projectIds:[]},
+  {date:'01.2023',title:['Engenharia de Software · UCB','Software Engineering · UCB'],description:['Iniciei a graduação na Universidade Católica de Brasília. Hoje sou formado em Engenharia de Software.','I began my degree at Universidade Católica de Brasília. I am now a Software Engineering graduate.'],projectIds:[]},
+] satisfies Array<{date:string; title:Copy; description:Copy; projectIds:ProjectId[]}>;
+
