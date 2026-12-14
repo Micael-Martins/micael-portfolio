@@ -376,3 +376,29 @@ html:has(.ios),body:has(.ios) {
   background-color:#151514;
   min-height:100%;
 }
+
+.safari-glass-edge {display:none}
+@supports (-webkit-touch-callout:none) {
+  /* Transparent edge sampler for Safari's opaque-toolbar heuristic. */
+  .safari-glass-edge {
+    display:block;position:sticky;bottom:-2px;left:0;
+    width:100%;height:6px;margin-top:-6px;
+    background-color:transparent;pointer-events:none;z-index:101;
+  }
+}
+@media(max-width:700px) {
+  .ios .topbar nav,.ios .menu,.ios .sound-toggle,.ios .language {
+    background:rgba(249,249,246,.55);
+    -webkit-backdrop-filter:blur(22px) saturate(155%);
+    backdrop-filter:blur(22px) saturate(155%);
+    border:1px solid rgba(255,255,255,.65);
+    box-shadow:inset 0 1px 0 #fff9,0 5px 18px #15151412;
+  }
+  .ios .language {border-radius:24px;padding-inline:9px}
+  .ios .sound-toggle {width:44px;height:44px}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .ios .topbar nav,.ios .menu,.ios .sound-toggle,.ios .language {
+    background:#f4f4f1;-webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+}
