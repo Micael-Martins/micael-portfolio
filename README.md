@@ -2,6 +2,8 @@
 
 [Ver o portfólio](https://micael-martins.github.io/micael-portfolio/) · [Rever a abertura](https://micael-martins.github.io/micael-portfolio/?intro=1) · [Abrir o acervo](https://micael-martins.github.io/micael-portfolio/#acervo) · [Acompanhar publicações](https://github.com/Micael-Martins/micael-portfolio/actions/workflows/pages.yml)
 
+A branch padrão `main` guarda a versão publicada. A branch `develop` integra as próximas alterações.
+
 Portfólio bilíngue de aplicativos para iPhone, iPad e outras plataformas. O acervo reúne Flipp!, YADDA, Choice Chamber, Game Stack, Amparo e TaskFlow. Cada app tem um link direto, uma descrição e o relato da contribuição de Micael. A galeria usa capturas quando disponíveis. Amparo usa uma ilustração e aguarda material público confirmado.
 
 ## Começar em uma cópia nova
@@ -83,6 +85,6 @@ PAGES_BASE_PATH='' npm run build:pages
 python3 -m http.server 8080 --bind 127.0.0.1 --directory out/pages
 ```
 
-**Cada push em `develop` inicia uma publicação pública.** Trabalhe em uma branch separada enquanto o conteúdo estiver em revisão. Ao integrar em `develop`, o [workflow](.github/workflows/pages.yml) instala as dependências do lockfile, executa lint e testes, exporta o site e publica o artefato pelo GitHub Pages. Em caso de falha, consulte o primeiro passo com erro em Actions. Para desfazer uma mudança publicada, reverta o commit em uma nova alteração e integre em `develop`.
+**A publicação pública acompanha a branch `main`.** Use branches `codex/nome-da-alteracao` para cada mudança, integre o trabalho em `develop` e promova a versão revisada para `main` por pull request. A `develop` reúne o trabalho em andamento e executa verificações sem publicar. Pull requests para ambas as branches também executam verificações. Ao integrar em `main`, o [workflow](.github/workflows/pages.yml) instala as dependências do lockfile, executa lint e testes, exporta o site e publica o artefato pelo GitHub Pages. Em caso de falha, consulte o primeiro passo com erro em Actions. Para desfazer uma mudança publicada, reverta o commit em uma nova alteração e integre em `main`.
 
 O caminho público padrão é `/micael-portfolio`. Em Actions ele acompanha o nome do repositório. Para novos arquivos estáticos fora do catálogo, atualize a lista de recursos em `scripts/build-pages.mjs` e use [asset](src/app/previa/asset.ts) para construir a URL. A hospedagem é estática e não executa APIs ou código de servidor em tempo de requisição.
