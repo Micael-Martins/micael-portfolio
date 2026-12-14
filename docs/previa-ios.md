@@ -41,3 +41,7 @@ Nos três ícones do início, `public/previa/audio/tap.wav` combina recortes de 
 As tecnologias usam o clique dos apps sobre notas progressivas, em qualquer ordem. Repetir um botão mantém o passo. No M, três cliques rápidos evocam o orbe e cinco tocam uma melodia curta. Uma pausa superior a 750 ms reinicia a contagem. “Pular abertura” e Escape encerram a animação sem desativar os sons de navegação.
 
 Na Trajetória, os links de apps tocam um estalo de 90 ms ao passar o mouse ou receber foco pelo teclado. O arquivo `snap.wav` é uma segunda mixagem das três gravações de Button Sounds. O volume diminui ao percorrer vários links em sequência.
+
+## Correção do retrato colorido
+
+A camada de cor do rastro deve seguir `object-fit: contain` e `object-position: center bottom` da foto em preto e branco. A caixa HTML pode ser mais larga que o retrato. O cálculo está em `portrait-fit.js` e tem teste para caixas largas e altas. Desenhar a imagem diretamente em todo o retângulo HTML estica e desloca o retrato colorido.

@@ -1,3 +1,4 @@
+import { portraitFit } from './portrait-fit';
 import { useEffect, type RefObject } from 'react';
 
 type Point = { x:number; y:number; time:number };
@@ -108,8 +109,12 @@ function attach(host:HTMLElement) {
       fg.drawImage(surface,0,0,reveal.width,reveal.height);
       const sx=reveal.width/bounds.width, sy=reveal.height/bounds.height;
       fg.globalCompositeOperation='source-in';
-      if(photo.naturalWidth)fg.drawImage(photo,(portrait.left-bounds.left)*sx,
-        (portrait.top-bounds.top)*sy,portrait.width*sx,portrait.height*sy);
+      if(photo.naturalWidth){
+        const fit=portraitFit(photo.clientWidth,photo.clientHeight,photo.naturalWidth,photo.naturalHeight);
+        const scaleX=portrait.width/photo.clientWidth,scaleY=portrait.height/photo.clientHeight;
+        fg.drawImage(photo,(portrait.left-bounds.left+fit.x*scaleX)*sx,
+          (portrait.top-bounds.top+fit.y*scaleY)*sy,fit.width*scaleX*sx,fit.height*scaleY*sy);
+      }
       else fg.clearRect(0,0,reveal.width,reveal.height);
       fg.globalCompositeOperation='source-over';
     }
