@@ -46,3 +46,14 @@ Atualizada em 14 de dezembro de 2026 após recuperação do repositório `Micael
 - Alguns MDs do repositório já estavam vazios: `docs/architecture.md`, `docs/professional-profile.md`, `docs/requirements.md` e o antigo `AGENTS.md`. Em 14 de dezembro de 2026, `docs/requirements.md` e `docs/architecture.md` foram preenchidos a partir dos documentos completos em `instrucoesProjeto/`; `AGENTS.md` recebeu as instruções permanentes. Apenas `docs/professional-profile.md` continua vazio por enquanto, de acordo com a prioridade de validar o visual antes do conteúdo pessoal.
 - Os registros prioritários para a próxima revisão são `instrucoesProjeto/melhorias-do-prototipo.md`, `instrucoesProjeto/esqueleto-inicial-do-site.md`, `instrucoesProjeto/referencias-visuais.md`, `instrucoesProjeto/direcao-criativa-inicial.md` e `docs/acceptance-criteria.md`.
 - As conversas consultadas ajudam a contextualizar objetivos e processo, mas o usuário indicou que os MDs e referências entregues ao projeto têm prioridade.
+
+
+## Atualização aprovada em 14/12/2026 — performance e correções
+
+- **Avaliação atual:** Micael descreveu o site como “muito legal”. A avaliação de 2/10 acima é histórica, da primeira versão. Preservar a composição e os efeitos atuais.
+- **Fluxo permanente:** nova branch por funcionalidade e recomendação de nova conversa ao iniciar cada uma; trabalho já autorizado pode continuar na conversa atual.
+- **Rodada autorizada:** elevar volume; vincular abertura ao carregamento real de recursos essenciais; disponibilizar o botão de som em sua posição habitual durante a abertura, com partículas simples discretas; otimizar fluidez preservando efeitos e qualidade visual.
+- **Correções autorizadas da hero:** impedir retrato duplicado ao rolar (imagem enviada); fade de saída e retorno do M; reduzir aproximadamente 10% do espaço entre Micael e Martins.
+- **Pendência explícita:** atualizar informações da Trajetória depois, em etapa própria. Não alterar textos ou datas agora.
+- **Base:** origin/develop 36bb51f; checkout local 2d487a5 estava atrás da versão com áudio e retrato sentado. Ajustes em feature/performance-abertura, sem merge ou publicação automática.
+- **Validação pendente:** aprovação da direção atual não constitui aceite antecipado destes ajustes de som, loading e movimento.
