@@ -34,7 +34,7 @@ O cabeçalho calcula a posição das seções na montagem e nas mudanças de tam
 
 ## Som da prévia
 
-O áudio começa habilitado a cada carregamento. Se o navegador suspender o áudio, a primeira interação libera os efeitos. Silenciar vale até o próximo carregamento. Para ouvir a sequência, abra `/previa?intro=1` e clique em “Rever com som” se o navegador bloquear a reprodução automática. A entrada termina com três notas ascendentes. A última chega ao fechar o fundo cinza e pode soar por mais 0,7 s. Pular ou silenciar corta o áudio da abertura.
+O áudio começa habilitado a cada carregamento. Se o navegador suspender o áudio, a primeira interação libera os efeitos. Silenciar vale até o próximo carregamento. Para ouvir a sequência, abra `/previa?intro=1` e interaja com a página se o navegador bloquear a reprodução automática. A abertura oferece somente “Pular abertura”. Silenciar fica disponível no cabeçalho após entrar no site. A entrada termina com três notas ascendentes. A última chega ao fechar o fundo cinza e pode soar por mais 0,7 s. Pular ou silenciar corta o áudio da abertura.
 
 Nos três ícones do início, `public/previa/audio/tap.wav` combina recortes de hi75-soft, ps5-snappy e popper-empty de [Button Sounds](https://github.com/joshwcomeau/button-sounds), com licença MIT ao lado do arquivo. O clique dura cerca de 120 ms, tem intervalo mínimo de 160 ms e volume reduzido em movimentos rápidos. Se o arquivo ainda não estiver disponível, toca uma tecla sintetizada discreta. As cinco tecnologias mantêm a progressão musical.
 

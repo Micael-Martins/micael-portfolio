@@ -2,7 +2,6 @@
 
 import { createContext, useContext, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
-import { Volume2, VolumeX } from 'lucide-react';
 import { createIntroSound } from './intro-sound';
 
 const AudioControls=createContext<{
@@ -51,7 +50,7 @@ export function Intro({children}:{children:ReactNode}) {
     function unlock(event:Event){
       const track=sound.current;
       if(!track || track.context.state!=='suspended')return;
-      if(event.target instanceof Element && event.target.closest('.intro-audio,.sound-toggle'))return;
+      if(event.target instanceof Element && event.target.closest('.sound-toggle'))return;
       void track.context.resume().then(()=>{
         if(track===sound.current && track.context.state==='running')setAudible(true);
       }).catch(()=>{});
@@ -178,11 +177,6 @@ export function Intro({children}:{children:ReactNode}) {
       <div className="intro-backdrop" ref={backdrop} />
       <canvas ref={canvas} className="intro-canvas" aria-hidden="true" />
       <span className="sr-only" role="status">Carregando o portfólio de Micael Martins</span>
-      <button type="button" className="intro-audio" aria-pressed={audible}
-        onClick={toggleSound} disabled={unsupported}>
-        {audible?<Volume2 size={17}/>:<VolumeX size={17}/>}
-        {unsupported?'Som indisponível':audible?'Silenciar':'Rever com som'}
-      </button>
       <button className="intro-skip" type="button"
         onClick={() => {skipRequested.current=true;window.dispatchEvent(new Event('mi-skip-intro'))}}>
         Pular abertura

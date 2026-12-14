@@ -64,7 +64,7 @@ O [catálogo](src/app/previa/catalog.ts) controla os dados, a ordem do acervo, a
 | [motion.ts](src/app/previa/motion.ts), [color-trail.ts](src/app/previa/color-trail.ts) e [preview.css](src/app/previa/preview.css) | Rolagem, rastro líquido, estilos e responsividade |
 | [Decisões](docs/previa-ios.md) e [fontes do conteúdo](docs/conteudo-previa-ios.md) | Histórico de design, materiais disponíveis e pendências |
 
-A abertura toca uma vez por sessão. Use `?intro=1` para repetir, ou “Pular abertura” e Esc para entrar direto. Links internos e movimento reduzido pulam a introdução. O site tenta iniciar com som e respeita o bloqueio de reprodução do navegador. Use “Rever com som” se necessário. O botão de áudio silencia a página até a recarga.
+A abertura toca uma vez por sessão. Use `?intro=1` para repetir, ou “Pular abertura” e Esc para entrar direto. Links internos e movimento reduzido pulam a introdução. O site tenta iniciar com som e respeita o bloqueio de reprodução do navegador. Se o navegador bloquear o áudio automático, a primeira interação libera o som. A abertura oferece apenas “Pular abertura”. O controle de áudio fica no cabeçalho, disponível após entrar no site, e silencia a página até a recarga.
 
 Para testar os detalhes sonoros, pressione as cinco tecnologias diferentes em qualquer ordem e experimente três ou cinco cliques rápidos no M. Os links de apps da trajetória também respondem ao foco do teclado. As gravações adaptadas de Button Sounds têm [licença MIT](public/previa/audio/LICENSE.txt). A fonte Manrope acompanha a [licença OFL](public/previa/OFL.txt).
 
