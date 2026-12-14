@@ -1,3 +1,4 @@
+import { asset } from './asset';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from 'lucide-react';
@@ -5,7 +6,7 @@ import { featuredProjects, projects, type Project } from './catalog';
 
 export const paint = (project:Project) => ({'--paint':project.color} as CSSProperties);
 export function Photo({file, alt='', priority=false}: { file:string; alt?:string; priority?:boolean }) {
-  return <Image src={'/previa/'+file} alt={alt} width={640} height={640} priority={priority} unoptimized draggable={false} />;
+  return <Image src={asset(file)} alt={alt} width={640} height={640} priority={priority} unoptimized draggable={false} />;
 }
 
 function Art({project:p, screen=0}: {project:Project; screen?:number}) {

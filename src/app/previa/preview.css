@@ -1,6 +1,6 @@
 @font-face {
   font-family: ManropeMI;
-  src: url('/previa/manrope.woff2') format('woff2');
+  src: url('../../../public/previa/manrope.woff2') format('woff2');
   font-weight: 400 800;
   font-display: swap;
 }

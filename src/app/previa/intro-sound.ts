@@ -1,3 +1,4 @@
+import { asset } from './asset';
 export type Cue = 'dots' | 'melt' | 'orb' | 'mark' | 'rise' | 'land';
 
 // Two whole tones, shared by the opening and every interactive note.
@@ -45,7 +46,7 @@ export function createIntroSound(){
   const request=new AbortController();
   // A missed download must never delay the opening or replay a stale hover.
   for(const name of ['tap','snap'] as const){
-    void fetch('/previa/audio/'+name+'.wav',{signal:request.signal})
+    void fetch(asset('audio/'+name+'.wav'),{signal:request.signal})
     .then(response=>{
       if(!response.ok)throw new Error('Sample unavailable');
       return response.arrayBuffer();
