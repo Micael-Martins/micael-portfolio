@@ -37,7 +37,7 @@ function Handset({children, progress, redraw, onReady, onFail}: PhoneSceneProps)
     0,0,0,1
   ),[]);
   // Native dimensions are in metres. The active OLED is 66.81 by 144.91 mm.
-  const scale = viewport.height * .94 / .15;
+  const scale = viewport.height * .78 / .15;
 
   useLayoutEffect(()=>{
     redraw.current = invalidate;
@@ -63,7 +63,7 @@ function Handset({children, progress, redraw, onReady, onFail}: PhoneSceneProps)
     const t = progress.current;
     const angle = Math.PI * 2 * (t - 1);
     rig.current.rotation.set(-.14 * (1-t), angle, -.08 * (1-t));
-    rig.current.position.y = viewport.height * .14 * (1-t);
+    rig.current.position.y = viewport.height * .08 * (1-t);
     rig.current.scale.setScalar(scale * (1-.14*(1-t)));
     if (screen.current) {
       const facesViewer = Math.cos(angle) > .07;

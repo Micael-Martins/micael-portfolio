@@ -84,3 +84,8 @@
   .launch-icon {max-width:60px}
   .ios .launch-copy h2 {font-size:48px}
 }
+
+@media(min-width:768px) {
+  .phone-dialog {clip-path:inset(72px 0 0)}
+  .phone-canvas .phone-home {clip-path:inset(2px round 13.8% / 6.36%)}
+}
