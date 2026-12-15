@@ -44,7 +44,7 @@ export default function PhoneLaunch({en,section,busy}: {
       const screen = button?.closest('.phone-home')?.getBoundingClientRect();
       const icon = button?.querySelector('.app-face')?.getBoundingClientRect();
       if (!screen || !icon || screen.bottom<=0 || screen.top>=innerHeight) return null;
-      return { screen:frame(screen, Math.min(screen.width*.138,screen.height*.0636)), icon:frame(icon,icon.width*.23) };
+      return { screen:frame(screen, Math.min(screen.width*.17,screen.height*.077)), icon:frame(icon,icon.width*.23) };
     }
     function setFrame(box:ReturnType<typeof frame>) {
       for(const [key,value] of Object.entries(box)) panel.style.setProperty(
