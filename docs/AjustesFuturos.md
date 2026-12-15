@@ -21,6 +21,7 @@ Feedback de Micael em 15 de dezembro de 2026.
 
 - Fazer o iPhone surgir de outro ponto na entrada da seção. Micael aprovou o ritmo atual do giro e sugeriu explorar uma origem espacial diferente.
 - Experimentar efeitos visuais discretos atrás do aparelho para dar profundidade ao fundo claro. Comparar alternativas em prévias pequenas.
-- No mobile, experimentar uma sequência curta de tela ligando ao entrar na seção, com bloqueio temporário da rolagem. Definir duração e momento com Micael e garantir o acesso à home após a sequência.
+- No mobile, expandir a home para cobrir toda a janela, incluindo as áreas seguras superior e inferior. Evitar que as faixas dessas áreas fiquem cinza e manter os elementos da interface respeitando os insets.
+- Somente no layout mobile, vincular à rolagem uma animação que dê a impressão de o iPhone ligando. A sequência deve avançar conforme a pessoa desce e revelar a home dos projetos quando chega à seção. Preservar a rolagem natural e testar orientação e movimento reduzido.
 
 Os demais aplicativos serão integrados depois da aprovação visual da entrada, home, abertura e retorno do Flipp!.
