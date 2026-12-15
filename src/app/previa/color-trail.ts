@@ -1,4 +1,5 @@
-import { portraitFit } from './portrait-fit';
+import gsap from 'gsap';
+import { portraitFit, portraitMask } from './portrait-fit';
 import { useEffect, type RefObject } from 'react';
 
 type Point = { x:number; y:number; time:number };
@@ -27,9 +28,11 @@ function deposit(field:Float32Array, w:number, h:number, x:number, y:number, r:n
 function attach(host:HTMLElement) {
   const sky=host.querySelector<HTMLElement>('.sky')!;
   const dot=host.querySelector<HTMLElement>('.pointer-dot')!;
-  const photo=sky.querySelector<HTMLImageElement>('.hero-photo img')!;
+  const frameBox=sky.querySelector<HTMLElement>('.hero-photo')!;
+  const layer=frameBox.querySelector<HTMLElement>('[data-depth]')!;
+  const photo=layer.querySelector('img')!;
   const wash=sky.querySelector<HTMLCanvasElement>('.color-wash')!;
-  const reveal=sky.querySelector<HTMLCanvasElement>('.color-photo')!;
+  const reveal=layer.querySelector<HTMLCanvasElement>('.color-photo')!;
   const bg=wash.getContext('2d')!;
   const fg=reveal.getContext('2d')!;
   const surface=document.createElement('canvas');
@@ -40,6 +43,20 @@ function attach(host:HTMLElement) {
   let frame=0, radius=0, path=0, speed=0;
   let targetX=0,targetY=0,x=0,y=0;
 
+  let portrait:ReturnType<typeof portraitFit> | undefined;
+  let centerX=0,centerY=0;
+  function measurePortrait(){
+    if(!photo.naturalWidth)return;
+    // Same bitmap dimensions and CSS object-fit as the original image. The
+    // browser projects both together, including tilt, scroll and parallax.
+    reveal.width=photo.naturalWidth;
+    reveal.height=photo.naturalHeight;
+    const w=frameBox.clientWidth,h=frameBox.clientHeight;
+    portrait=portraitFit(w,h,reveal.width,reveal.height);
+    centerX=frameBox.offsetLeft+w/2;
+    centerY=frameBox.offsetTop+h/2;
+  }
+
   function resize(){
     const {clientWidth:w,clientHeight:h}=sky;
     const scale=Math.min(.48,540/w);
@@ -49,8 +66,7 @@ function attach(host:HTMLElement) {
     pixels=ink.createImageData(surface.width,surface.height);
     wash.width=w;
     wash.height=h;
-    reveal.width=Math.round(w*Math.min(devicePixelRatio,1.5));
-    reveal.height=Math.round(h*Math.min(devicePixelRatio,1.5));
+    measurePortrait();
     radius=1.4*Math.min(86,Math.max(49,w*.052));
     points=[];
     last=undefined;
@@ -58,7 +74,8 @@ function attach(host:HTMLElement) {
 
   function flow(now:number){
     const w=surface.width,h=surface.height;
-    const width=sky.clientWidth,height=sky.clientHeight;
+    const width=wash.width,height=wash.height;
+    let left=w,top=h,right=0,bottom=0;
     field.fill(0);
     for(const p of points){
       const age=Math.max(0,now-p.time);
@@ -70,10 +87,19 @@ function attach(host:HTMLElement) {
       const cx=p.x*w + (p.dx*surge*12-p.dy*drift)*w/width;
       const cy=p.y*h + (p.dy*surge*12+p.dx*drift+surge*age*.003)*h/height;
       const r=p.width*(1+surge*(.19*cross-.15*wave))*Math.sqrt(remaining);
-      deposit(field,w,h,cx,cy,r*w/width);
+      const size=r*w/width;
+      deposit(field,w,h,cx,cy,size);
+      left=Math.min(left,Math.floor(cx-size));
+      right=Math.max(right,Math.ceil(cx+size));
+      top=Math.min(top,Math.floor(cy-size));
+      bottom=Math.max(bottom,Math.ceil(cy+size));
     }
+    left=Math.max(0,left);
+    right=Math.min(w,right+1);
+    top=Math.max(0,top);
+    bottom=Math.min(h,bottom+1);
     const data=pixels.data;
-    for(let i=0;i<field.length;i++){
+    for(let row=top;row<bottom;row++)for(let i=row*w+left;i<row*w+right;i++){
       const density=field[i];
       const j=i*4;
       // A narrow anti-aliased edge, with solid colour inside the stream.
@@ -83,7 +109,30 @@ function attach(host:HTMLElement) {
       data[j+1]=106+18/(1+density);
       data[j+2]=47+22/(1+density);
     }
-    ink.putImageData(pixels,0,0);
+    ink.clearRect(0,0,w,h);
+    if(right<=left || bottom<=top)return;
+    ink.putImageData(pixels,0,0,left,top,right-left,bottom-top);
+    bg.drawImage(surface,0,0,width,height);
+    if(!portrait)return;
+    // Only the brush moves in portrait space. Never reconstruct a transformed
+    // photograph from a viewport bounding rectangle.
+    const scale=Number(gsap.getProperty(frameBox,'scaleX'));
+    const x=Number(gsap.getProperty(layer,'x'));
+    const y=Number(gsap.getProperty(layer,'y'));
+    const scrollY=Number(gsap.getProperty(frameBox,'yPercent'))/100;
+    const mask=portraitMask(portrait,centerX,centerY,scale,x,y,scrollY);
+    const sx=reveal.width/mask.width,sy=reveal.height/mask.height;
+    const x0=(left*width/w-mask.x)*sx, y0=(top*height/h-mask.y)*sy;
+    const dw=(right-left)*width/w*sx,dh=(bottom-top)*height/h*sy;
+    if(x0>=reveal.width || y0>=reveal.height || x0+dw<=0 || y0+dh<=0)return;
+    fg.save();
+    fg.beginPath();
+    fg.rect(x0,y0,dw,dh);
+    fg.clip();
+    fg.drawImage(surface,-mask.x*sx,-mask.y*sy,width*sx,height*sy);
+    fg.globalCompositeOperation='source-in';
+    fg.drawImage(photo,0,0);
+    fg.restore();
   }
 
   function render(now:number){
@@ -102,22 +151,7 @@ function attach(host:HTMLElement) {
     bg.clearRect(0,0,wash.width,wash.height);
     fg.clearRect(0,0,reveal.width,reveal.height);
     if(!points.length)return;
-    if(bounds.bottom>0){
-      const portrait=photo.getBoundingClientRect();
-      flow(now);
-      bg.drawImage(surface,0,0,wash.width,wash.height);
-      fg.drawImage(surface,0,0,reveal.width,reveal.height);
-      const sx=reveal.width/bounds.width, sy=reveal.height/bounds.height;
-      fg.globalCompositeOperation='source-in';
-      if(photo.naturalWidth){
-        const fit=portraitFit(photo.clientWidth,photo.clientHeight,photo.naturalWidth,photo.naturalHeight);
-        const scaleX=portrait.width/photo.clientWidth,scaleY=portrait.height/photo.clientHeight;
-        fg.drawImage(photo,(portrait.left-bounds.left+fit.x*scaleX)*sx,
-          (portrait.top-bounds.top+fit.y*scaleY)*sy,fit.width*scaleX*sx,fit.height*scaleY*sy);
-      }
-      else fg.clearRect(0,0,reveal.width,reveal.height);
-      fg.globalCompositeOperation='source-over';
-    }
+    flow(now);
     requestFrame();
   }
 
@@ -159,12 +193,14 @@ function attach(host:HTMLElement) {
   }
   function hide(){dot.classList.remove('visible');last=undefined}
   resize();
+  photo.addEventListener('load',measurePortrait);
   window.addEventListener('pointermove',move,{passive:true});
   document.documentElement.addEventListener('pointerleave',hide);
   window.addEventListener('blur',hide);
   window.addEventListener('resize',resize);
   return ()=>{
     hide();
+    photo.removeEventListener('load',measurePortrait);
     cancelAnimationFrame(frame);
     window.removeEventListener('pointermove',move);
     document.documentElement.removeEventListener('pointerleave',hide);

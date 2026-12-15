@@ -33,7 +33,7 @@
   transition:padding .6s var(--glide);font-size:14px;font-weight:700;
 }
 .ios .topbar :is(a,button,nav){pointer-events:auto}
-.ios .mi {width:46px;height:48px;display:grid;align-items:center;transition:transform .45s var(--glide)}
+.ios .mi {width:46px;height:48px;display:grid;align-items:center;transition:opacity .38s ease,visibility 0s}
 .ios .mi svg{width:100%}
 .ios .topbar nav,.ios .right,.ios .talk,.ios .pill,.ios .outbound,.ios .show-work,.ios .actions,.ios .socials,.ios .filters {display:flex;align-items:center}
 .ios .topbar nav {border-radius:60px;background:#fff9;border:1px solid #fffc;padding:5px;backdrop-filter:blur(22px);box-shadow:0 3px 16px #16151307}
@@ -51,19 +51,23 @@
 .ios .talk svg{color:#ff824c}
 .ios .topbar.compact {padding-block:12px}
 .ios .compact .right>:not(.sound-toggle){display:none}
-.ios .compact .mi{visibility:hidden;opacity:0}
+.ios .topbar.compact .mi{visibility:hidden;opacity:0;pointer-events:none;transition-delay:0s,.38s}
 .ios .compact nav{background:#fafaf9ee;box-shadow:0 3px 24px #10101012}
 .ios .menu {display:none}
 .ios .scene{height:127svh;min-height:680px;position:relative}
 .ios .frame{height:100svh;min-height:535px;perspective:1500px;position:sticky;top:0}
 .ios .sky{height:100%;overflow:hidden;position:relative;isolation:isolate;color:var(--coal);background:radial-gradient(ellipse at 50% 96%,#d1cfca,transparent 64%),linear-gradient(165deg,#f9f9f6 4%,#ebece9 74%,#efefec);transform-origin:50% 75%}
 .ios .name{position:absolute;display:flex;justify-content:space-between;align-items:center;top:40.5%;transform:translateY(-50%);left:3.6%;width:92.6%;font-size:11.15vw;letter-spacing:-.088em;line-height:1;white-space:nowrap;font-weight:800}
-.ios .name span{display:block}
+/* 1 : 18 : 1 shares the original free space, leaving 90% between the words. */
+.ios .name::before,.ios .name::after{content:'';flex:1}
+.ios .name i{flex:18}
+.ios .name span{display:block;flex:none}
 .ios .hero-photo{position:absolute;top:-3%;height:min(164%,108vw);aspect-ratio:941/1672;left:1%;right:0;margin-inline:auto;z-index:1;pointer-events:none;perspective:1600px}
 .ios .hero-photo>div,.ios .hero-photo img{height:100%;width:100%}
-.ios .hero-photo img{filter:grayscale(1) contrast(1.14) brightness(1.035);object-fit:contain;object-position:center bottom}
+.ios .hero-photo img,.ios .color-photo{object-fit:contain;object-position:center bottom}
+.ios .hero-photo img{filter:grayscale(1) contrast(1.14) brightness(1.035) drop-shadow(12px 16px 24px #241d151a)}
 .ios .sky:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 34% 55% at 47% 37%,#fff9,transparent 90%),radial-gradient(ellipse 38% 50% at 53% 95%,#27251f33,transparent)}
-.ios .hero-photo>div{filter:drop-shadow(12px 16px 24px #241d151a)}
+.ios .hero-photo>div{position:relative}
 .ios .orbit{position:absolute;width:100%;height:100%;pointer-events:none;inset:0;opacity:.72}
 .ios .satellite{position:absolute;perspective:800px;width:var(--size);aspect-ratio:1}
 .ios .sat0 {--size:clamp(78px,8.1vw,162px);left:19%;top:70%;--angle:-14deg;--side:19deg;--back:#bc7920}
@@ -290,7 +294,7 @@
 .ios .sky :is(.satellite,.drop,.bio-line,.show-work){z-index:3}
 .ios .pointer-dot{position:fixed;top:-6px;left:-6px;width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 1px #fff9,0 1px 6px #411b0d33;pointer-events:none;z-index:40;opacity:0;transition:opacity .2s}
 .ios .pointer-dot.visible{opacity:1}
-.preview-opening { position: fixed; inset: 0; z-index: 100; isolation: isolate; }
+.preview-opening { position: fixed; inset: 0; z-index: 100; isolation: isolate; pointer-events:auto; }
 .intro-backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at 48% 46%, #29272a, #19191d 74%); }
 .intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .intro-skip { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); right: max(24px, env(safe-area-inset-right)); min-height: 44px; padding: 0 12px; font: 500 13px system-ui, sans-serif; color: #fff5e4; background: #19191dcc; border: 0; border-radius: 24px; }
@@ -327,45 +331,72 @@ html[data-intro-active] [data-intro-brand] { visibility: hidden; }
 .intro-skip:hover{background:#36353a}
 @media(max-width:370px){.intro-skip{font-size:12px;padding-inline:7px}.intro-skip{right:8px}}
 
-.ios .sound-toggle{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:50%;transition:background .2s}
+.ios .sound-toggle{position:relative;display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:50%;transition:background .2s}
 .ios .sound-toggle:hover,.ios .compact .sound-toggle{background:#fafaf9ed}
 .ios .sound-toggle:active{scale:.9}
+html[data-intro-active] .ios .sound-toggle{z-index:101;background:#fff5e4;color:var(--coal)}
+html[data-intro-active] .ios .sound-toggle:hover{background:white}
+.sound-hint{position:absolute;inset:0;pointer-events:none}
+.sound-hint i{position:absolute;inset:0;margin:auto;width:3px;height:3px;border-radius:50%;background:#fff5e4;opacity:0;animation:sound-hint 1.65s ease-out infinite}
+.sound-hint i:nth-child(2){rotate:72deg;animation-delay:-.9s}
+.sound-hint i:nth-child(3){rotate:144deg;animation-delay:-.35s}
+.sound-hint i:nth-child(4){rotate:216deg;animation-delay:-1.2s}
+.sound-hint i:nth-child(5){rotate:288deg;animation-delay:-.65s}
+@keyframes sound-hint{
+  from{transform:translateY(-21px) scale(.55)}
+  24%{opacity:.85}
+  75%,to{transform:translateY(-36px) scale(.4);opacity:0}
+}
 .ios .right{gap:clamp(4px,1vw,18px)}
 @media(max-width:1030px){.ios .talk{display:none}}
 @media(max-width:380px){.ios .language{font-size:10px}.ios .menu{padding-inline:10px}}
 
 /* Keep controls inside the usable display, including landscape iPhone insets. */
 .ios {
-  --safe-top:env(safe-area-inset-top,0px);
-  --safe-bottom:env(safe-area-inset-bottom,0px);
-  --safe-left:env(safe-area-inset-left,0px);
-  --safe-right:env(safe-area-inset-right,0px);
+  --edge-left:max(var(--pad),calc(12px + var(--safe-left)));
+  --edge-right:max(var(--pad),calc(12px + var(--safe-right)));
 }
 .ios .inset {
-  padding-left:max(var(--pad),var(--safe-left));
-  padding-right:max(var(--pad),var(--safe-right));
+  padding-left:var(--edge-left);
+  padding-right:var(--edge-right);
 }
 .ios .topbar {
   padding-top:calc(clamp(18px,3.3svh,44px) + var(--safe-top));
-  padding-left:max(var(--pad),var(--safe-left));
-  padding-right:max(var(--pad),var(--safe-right));
+  padding-left:var(--edge-left);
+  padding-right:var(--edge-right);
 }
 .ios .topbar.compact {padding-top:calc(12px + var(--safe-top))}
+.ios .name {
+  left:max(3.6%,calc(12px + var(--safe-left)));
+  right:max(3.8%,calc(12px + var(--safe-right)));
+  width:auto;
+  font-size:calc((100vw - var(--safe-left) - var(--safe-right)) * .1115);
+}
+.ios .bio-line {left:var(--edge-left)}
+.ios .show-work {right:var(--edge-right)}
 .ios .bio-line,.ios .show-work {bottom:max(5.8svh,calc(16px + var(--safe-bottom)))}
 .ios .drop {bottom:max(5.8svh,calc(12px + var(--safe-bottom)))}
 .ios footer {padding-bottom:calc(5svh + var(--safe-bottom))}
-.ios .close {top:calc(22px + var(--safe-top));right:max(var(--pad),var(--safe-right))}
+.ios .close {top:calc(22px + var(--safe-top));right:var(--edge-right)}
+.ios .sheet-inner {
+  padding-top:calc(85px + var(--safe-top));
+  padding-bottom:calc(50px + var(--safe-bottom));
+  padding-left:var(--edge-left);
+  padding-right:var(--edge-right);
+}
 .ios .case-inner {
   padding-top:calc(95px + var(--safe-top));
   padding-bottom:calc(56px + var(--safe-bottom));
-  padding-left:max(var(--pad),var(--safe-left));
-  padding-right:max(var(--pad),var(--safe-right));
+  padding-left:var(--edge-left);
+  padding-right:var(--edge-right);
 }
 .intro-skip {
   bottom:calc(20px + env(safe-area-inset-bottom,0px));
   right:calc(24px + env(safe-area-inset-right,0px));
 }
 @media(max-width:700px){
+  .ios .name {font-size:calc((100vw - var(--safe-left) - var(--safe-right)) * .142)}
+  .ios .sheet-inner {padding-bottom:calc(80px + var(--safe-bottom))}
   .ios .topbar,.ios .topbar.compact {padding-top:calc(16px + var(--safe-top))}
   .ios .bio-line,.ios .show-work {bottom:max(5%,calc(16px + var(--safe-bottom)))}
   .ios .topbar nav {max-height:calc(100dvh - 110px - var(--safe-top) - var(--safe-bottom));overflow-y:auto}
@@ -401,4 +432,14 @@ html:has(.ios),body:has(.ios) {
   .ios .topbar nav,.ios .menu,.ios .sound-toggle,.ios .language {
     background:#f4f4f1;-webkit-backdrop-filter:none;backdrop-filter:none;
   }
+}
+
+/* Anchor destinations must clear the fixed navigation, including the notch. */
+.ios :is(#sobre,#projetos,#acervo,#trajetoria,#contato) {
+  scroll-margin-top:calc(88px + var(--safe-top));
+}
+/* In landscape, the former 535px minimum put the hero actions below the screen. */
+@media (max-height:535px) and (hover:none) and (pointer:coarse) {
+  .ios .scene {min-height:0}
+  .ios .frame {min-height:0}
 }

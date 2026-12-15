@@ -5,7 +5,7 @@ import { createContext, useContext, type ReactNode, useCallback, useEffect, useR
 import { createIntroSound } from './intro-sound';
 
 const AudioControls=createContext<{
-  audible:boolean; unsupported:boolean; toggleSound:()=>void;
+  opening:ReactNode; audible:boolean; unsupported:boolean; toggleSound:()=>void;
   play:ReturnType<typeof createIntroSound>['interaction'];
 } | null>(null);
 
@@ -15,7 +15,6 @@ export function usePortfolioAudio(){
 
 export function Intro({children}:{children:ReactNode}) {
   const sound=useRef<ReturnType<typeof createIntroSound>|null>(null);
-  const restart=useRef(false);
   const skipRequested=useRef(false);
   const [audible,setAudible]=useState(false);
   const [unsupported,setUnsupported]=useState(false);
@@ -25,13 +24,11 @@ export function Intro({children}:{children:ReactNode}) {
   }
   const enableSound=useCallback((manual:boolean)=>{
     try {
-      silence();
-      const track=createIntroSound();
+      const track=sound.current ?? createIntroSound();
       sound.current=track;
       const activate=()=>{
         if(sound.current!==track || track.context.state!=='running')return;
         setAudible(true);
-        if(manual)restart.current=true;
       };
       if(track.context.state==='running')activate();
       else void track.context.resume().then(activate).catch(()=>{
@@ -66,13 +63,17 @@ export function Intro({children}:{children:ReactNode}) {
   const backdrop = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = document.getElementById('preview-content');
+    // The real header button stays interactive and keeps its layout during the reveal.
+    const locked = document.querySelectorAll<HTMLElement>(
+      '#preview-content, .ios .topbar > :is(.mi,.menu,nav), .ios .right > :not(.sound-toggle)'
+    );
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let disposed = false, finished = false, ready = false;
     let stopAnimation: (() => void) | undefined;
     const abort = new AbortController();
     const overflow = document.body.style.overflow;
     const release = () => {
-      if (root) root.inert = false;
+      locked.forEach(element => { element.inert = false; });
       delete document.documentElement.dataset.introActive;
       document.body.style.overflow = overflow;
     };
@@ -99,7 +100,7 @@ export function Intro({children}:{children:ReactNode}) {
     }
 
     window.scrollTo({top:0,behavior:'instant'});
-    if (root) root.inert = true;
+    locked.forEach(element => { element.inert = true; });
     document.documentElement.dataset.introActive = 'true';
     document.body.style.overflow = 'hidden';
     const onPreference = () => { if (reduced.matches) finish(); };
@@ -110,11 +111,11 @@ export function Intro({children}:{children:ReactNode}) {
     }, { signal: abort.signal });
     window.addEventListener('mi-skip-intro', onSkip, { signal: abort.signal });
 
-    // Only first-screen resources can extend the orb phase.
+    // Only the font and images drawn in the first scene gate the loading text.
     const images = root?.querySelectorAll<HTMLImageElement>('.sky img') ?? [];
     const essential = [
-      document.fonts.load('800 48px ManropeMI'),
-      ...Array.from(images, image => image.decode()),
+      Promise.resolve().then(() => document.fonts?.load('800 48px ManropeMI')),
+      ...Array.from(images, async image => image.decode()),
     ];
     // Reserve time for the M and its flight even on a stalled connection.
     const timeout = window.setTimeout(() => { ready = true; }, 7000);
@@ -135,12 +136,6 @@ export function Intro({children}:{children:ReactNode}) {
         canvas: canvas.current,
         isReady: () => ready,
         onCue: cue => sound.current?.play(cue),
-        restart: () => {
-          if(!restart.current)return false;
-          restart.current=false;
-          if(backdrop.current)backdrop.current.style.clipPath='';
-          return true;
-        },
         getDestination: () => document.querySelector<HTMLElement>('[data-intro-brand]'),
         onTravel: (progress,x,y) => {
           const layer=backdrop.current;
@@ -171,9 +166,7 @@ export function Intro({children}:{children:ReactNode}) {
     };
   }, [enableSound]);
 
-  return <AudioControls.Provider value={{audible,unsupported,toggleSound,
-    play:(kind,index)=>sound.current?.interaction(kind,index)}}>
-    {show && <div className="preview-opening">
+  const opening = show && <div className="preview-opening">
       <div className="intro-backdrop" ref={backdrop} />
       <canvas ref={canvas} className="intro-canvas" aria-hidden="true" />
       <span className="sr-only" role="status">Carregando o portfólio de Micael Martins</span>
@@ -182,7 +175,9 @@ export function Intro({children}:{children:ReactNode}) {
         Pular abertura
       </button>
       <noscript><style>{'.preview-opening{display:none}'}</style></noscript>
-    </div>}
+    </div>;
+  return <AudioControls.Provider value={{opening,audible,unsupported,toggleSound,
+    play:(kind,index)=>sound.current?.interaction(kind,index)}}>
     {children}
   </AudioControls.Provider>;
 }

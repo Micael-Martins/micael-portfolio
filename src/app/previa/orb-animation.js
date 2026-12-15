@@ -2,7 +2,7 @@
  * Carregamento adaptativo da prévia.
  * @param {{canvas: HTMLCanvasElement, isReady: ()=>boolean,
  * getDestination: ()=>HTMLElement|null, onTravel:(progress:number,x:number,y:number)=>void,
- * onCue?:(cue:import('./intro-sound').Cue)=>void, restart?:()=>boolean,
+ * onCue?:(cue:import('./intro-sound').Cue)=>void,
  * onComplete:()=>void, onError:(error:unknown)=>void}} options
  * @returns {()=>void}
  */
@@ -125,7 +125,7 @@ export function startOrbIntro(options) {
     const breathe=3.4*Math.sin(time*4.2);
     const a=5*Math.cos(time*2.6),b=5*Math.sin(time*2.6);
     const c=3*Math.cos(time*3.4),turnD=3*Math.sin(time*3.4);
-    // Once the name has collapsed, only the central region can contain ink.
+    // Once the loading label has collapsed, only the central region can contain ink.
     const pad=melt===1 ? 96*grid : 0;
     const top=40*grid;
     for(let y=top;y<H-top;y++) {
@@ -151,19 +151,24 @@ export function startOrbIntro(options) {
         while(x<W-2&&surfaceField[y*W+x+2]<0&&surfaceField[(y+1)*W+x+2]<0)x++;
         path.rect(start,y,x-start+1,1);continue;
       }
-      const values=[a0,a1,a2,a3];
-      const corners=[[x,y],[x+1,y],[x+1,y+1],[x,y+1]];
-      let first=true;
-      const point=(px,py)=>{if(first){path.moveTo(px,py);first=false;}else path.lineTo(px,py);};
-      for(let j=0;j<4;j++){
-        const k=(j+1)%4, a=values[j],b=values[k];
-        if(a<0)point(...corners[j]);
-        if((a<0)!==(b<0)){
-          const t=a/(a-b);
-          point(corners[j][0]+t*(corners[k][0]-corners[j][0]),
-            corners[j][1]+t*(corners[k][1]-corners[j][1]));
-        }
+      // Trace the same four edges without allocating arrays and a closure per cell.
+      if(a0<0)path.moveTo(x,y);
+      if((a0<0)!==(a1<0)){
+        const edge=x+a0/(a0-a1);
+        if(a0<0)path.lineTo(edge,y);else path.moveTo(edge,y);
       }
+      if(a1<0)path.lineTo(x+1,y);
+      if((a1<0)!==(a2<0)){
+        const edge=y+a1/(a1-a2);
+        if(a0>=0 && a1>=0)path.moveTo(x+1,edge);else path.lineTo(x+1,edge);
+      }
+      if(a2<0)path.lineTo(x+1,y+1);
+      if((a2<0)!==(a3<0)){
+        const edge=x+1-a2/(a2-a3);
+        if(a0>=0 && a1>=0 && a2>=0)path.moveTo(edge,y+1);else path.lineTo(edge,y+1);
+      }
+      if(a3<0)path.lineTo(x,y+1);
+      if((a3<0)!==(a0<0))path.lineTo(x,y+1-a3/(a3-a0));
       path.closePath();
     }
     return path;
@@ -176,7 +181,7 @@ export function startOrbIntro(options) {
       screen.save();
       screen.translate(x,y);
       screen.scale(s,s);
-      drawLoading(screen,ms);
+      drawLoading(screen,elapsed%timing.melt);
       screen.restore();
       return;
     }
@@ -197,7 +202,7 @@ export function startOrbIntro(options) {
     screen.scale(currentScale*elastic,currentScale/elastic);
     const finish=timing.gather+timing.gatherDuration;
     const exact=smooth(clamp((ms-(finish-230))/170));
-    if(ms<finish) {
+    if(exact<1) {
       const path=liquid(ms);
       screen.save();
       screen.translate(-380,-265);
@@ -250,14 +255,13 @@ export function startOrbIntro(options) {
   let nextCue=0;
   function tick(now) {
     if(disposed)return;
-    if(options.restart?.()){
-      position=elapsed=previous=nextCue=0;
-    }
     const delta=previous ? Math.min(50,now-previous) : 0;
     previous=now;
     elapsed+=delta;
-    position+=delta;
-    if(!options.isReady()&&position>=timing.gather)position=timing.gather-1;
+    // Stay on the moving loading dots for as long as the first screen needs.
+    // The liquid transition and the flight keep their original full duration.
+    if(position<timing.melt && !options.isReady())position=Math.min(timing.melt-1,position+delta);
+    else position+=delta;
     try {
       render(position);
       while(nextCue<cues.length && position>=cues[nextCue][0]){
