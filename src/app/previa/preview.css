@@ -411,16 +411,6 @@ html:has(.ios),body:has(.ios) {
   min-height:100%;
 }
 
-.safari-glass-edge {display:none}
-@supports (-webkit-touch-callout:none) {
-  /* This must be a body child, outside .ios (overflow:clip) and motion wrappers.
-     A native Safari workaround, not a painted imitation of the browser chrome. */
-  body:has(.ios) > .safari-glass-edge {
-    display:block;position:sticky;bottom:-2px;left:0;
-    width:100%;height:6px;margin-top:-6px;
-    background-color:transparent;pointer-events:none;z-index:101;
-  }
-}
 @media(max-width:700px) {
   .ios .topbar nav,.ios .menu,.ios .sound-toggle,.ios .language {
     background:rgba(249,249,246,.55);
@@ -446,4 +436,30 @@ html:has(.ios),body:has(.ios) {
 @media (max-height:535px) and (hover:none) and (pointer:coarse) {
   .ios .scene {min-height:0}
   .ios .frame {min-height:0}
+}
+
+/* Safari may keep an opaque native edge after a viewport-sized pinned layer.
+   Keep painted shells away from that exact size. This changes no browser UI. */
+@supports (-webkit-touch-callout:none) {
+  .preview-opening {
+    inset:0 0 auto;
+    height:calc(100lvh + 48px);
+  }
+  .intro-canvas {height:100dvh}
+  .intro-skip {
+    bottom:calc(100% - 100dvh + 20px + env(safe-area-inset-bottom,0px));
+  }
+  .ios .frame {
+    height:calc(100svh - max(12px,1.5svh));
+    min-height:0;
+  }
+  .ios .chapter {min-height:calc(100svh - max(12px,1.5svh))}
+  /* Skip the transparent sticky box in edge sampling; keep its content drawn.
+     Links opt back into hit testing, including the app icons and gallery. */
+  .ios .frame,.ios .chapter {visibility:hidden;pointer-events:none}
+  .ios .frame > .sky,.ios .chapter > .sheet {visibility:visible}
+  .ios :is(.frame,.chapter) :is(a,button) {pointer-events:auto}
+  .ios .detail {height:calc(100lvh + 48px)}
+  .ios .detail::backdrop {background:transparent}
+  .ios .case-inner {min-height:100dvh}
 }

@@ -55,3 +55,23 @@ Micael confirmou iOS 27 e Safari, e mostrou uma faixa clara persistente na área
 - Prévia local do artefato exato do Pages servida em porta 3292, caminho `/micael-portfolio/`. Pedido a Micael para verificar na mesma rede Wi-Fi, no Safari do iOS 27, rolando por Sobre mim e Contato.
 
 **Estado:** candidata técnica na `fix/SafeArea`. Continuidade/transparência real do topo e fundo no Safari do iOS 27 permanece pendente da conferência no aparelho. Não tratar os testes acima como correção visual confirmada. Se a faixa persistir, investigar os candidatos sticky da hero/cards e a retenção da cor após a abertura antes de adicionar novos contornos.
+
+### Resultado nativo da primeira candidata e segunda hipótese
+
+O segundo print enviado por Micael, da prévia na rede local, reprova `49ee3d1`: topo sólido escuro sobre os cards claros e faixa inferior escura. Mover o auxiliar e afastar o cabeçalho não restabeleceu a continuidade. O commit fica no histórico; não foi integrado nem publicado no Pages.
+
+A investigação seguinte mediu abertura, hero e os dois cards em 852px para uma viewport de 852px. Esse formato coincide com o [relato de bloqueio de overdraw no iOS 27](https://www.skillsdirectory.com/skills/radiantnode-ios-safari-gotchas). É uma hipótese específica para esta página, ainda dependente do aparelho.
+
+Segunda candidata, restrita às regras CSS do WebKit móvel:
+
+- Retira o auxiliar inferior ineficaz.
+- Ajusta a geometria das camadas da abertura, hero, cards e galeria para evitar o tamanho exato da viewport. Canvas e botão de pular mantêm a área disponível como referência.
+- Os wrappers transparentes sticky ficam ocultos para a amostragem, com conteúdo visível e links/botões habilitados para toque. Não troca as cores nativas por cores calculadas em JavaScript.
+
+Exportação `build:pages`, lint e 12 testes passaram. Na simulação das regras Safari em Chromium, 393×852 e 844×390 passaram na medição de geometria, pular abertura, toque em ícone da hero e card, abertura/fechamento da galeria e ausência de overflow horizontal. A flutuação dos ícones foi pausada apenas no teste para permitir a espera de estabilidade do clique automatizado; permanece ativa no site. Isso não valida as barras nativas.
+
+Prévia da segunda candidata: porta 3292, `/micael-portfolio/?candidate=2&intro=1`. Solicitado teste em nova aba para separar o documento da candidata anterior. **Estado atual: aguardando resultado no Safari do iPhone, sem autorização para promover a develop/main.**
+
+### Aceite no aparelho
+
+Micael testou a segunda candidata no Safari do iOS 27 pela prévia local e respondeu: “Agora tá certinho em quase toda a página. Acho que está de bom tamanho”. Esse é o aceite visual desta rodada. Não significa confirmação de comportamento perfeito em todos os trechos, orientações, layouts de barra ou estados da galeria. Manter a versão aceita e não ampliar a correção. A revisão técnica observou limites a conferir futuramente em seleção de texto nos wrappers e na transição da galeria; não houve reprovação do usuário nesses estados. Integrar/publicar novamente depende de novo pedido; por ora, salvar somente em `fix/SafeArea`.
