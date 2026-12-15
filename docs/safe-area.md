@@ -33,3 +33,25 @@ Nos quatro tamanhos também foram conferidos fechamento da galeria, link final d
 ## Aceite pendente no iPhone físico
 
 Abrir `/previa?intro=1` no Safari: conferir som e pular abertura; abrir/fechar menu; navegar para Sobre e Contato; abrir/fechar um projeto; rolar até o fim. Repetir em retrato/paisagem com barras expandidas e recolhidas. Conferir também `/` e um case em `/projetos/atlas`. Validar que os controles permanecem acessíveis junto ao recorte e indicador de início e que o fundo não cria faixas inesperadas durante rolagem/rotação. O ambiente disponível não oferece iPhone físico; o aceite visual e o comportamento real do Liquid Glass continuam pendentes.
+
+## Revisão após print do Safari no iOS 27
+
+Micael confirmou iOS 27 e Safari, e mostrou uma faixa clara persistente na área da barra de status ao rolar até Sobre mim. A entrega anterior validou espaçamentos; não comprovou a continuidade visual sob as barras nativas. O fundo da barra inferior também foi reportado como inadequado. O print é evidência de falha da versão publicada, não aceite.
+
+### Investigação e candidata
+
+- `viewport-fit=cover` e o fundo escuro de `html`/`body` já estavam presentes; apenas repeti-los não explica nem corrige a retenção de uma cor clara.
+- O primeiro diagnóstico de “auxiliar ausente” estava errado: `previa/page.tsx` já o renderizava. Ele não era filho direto do `body`; ficava dentro dos wrappers de transição. O teste de DOM falhou especificamente na condição de isolamento, não na existência de qualquer auxiliar.
+- O cabeçalho transparente ocupava toda a largura desde y=0. A hipótese investigada é a retenção da cor inicial durante a amostragem dos elementos fixos/sticky junto à borda. O [WebKit descreve essa extensão de cor](https://bugs.webkit.org/show_bug.cgi?id=301756); o [estudo do algoritmo](https://github.com/andesco/safari-color-tinting/blob/main/webkit.md) detalha a amostragem e retenção. Esses registros explicam o mecanismo, mas não confirmam a causa completa no iPhone do usuário.
+- O wrapper do cabeçalho começa em y=8 px, além do ponto de amostragem documentado. O padding superior diminui na mesma medida: marca, Menu, som, idioma e cápsula permanecem nas coordenadas anteriores, inclusive com insets.
+- O auxiliar inferior foi movido para um único filho direto do `body`, depois da transição. Suas regras ficam restritas a páginas com `.ios` e ao suporte de CSS do WebKit móvel. Ele permanece transparente, sem eventos de ponteiro e fora do fluxo visual; não é uma barra pintada para simular o Safari. A receita é um [contorno documentado por Matt Fantinel](https://fantinel.dev/blog/safari-floating-url-bar-background), não uma API garantida.
+- Não foi adicionada uma cor fixa clara/escura sobre as bordas nem alterada a composição ou o motion da página. Não há merge ou deploy autorizado para esta revisão.
+
+### Evidência e limite de validação
+
+- Teste de reprodução em navegador: falhava na ausência de um auxiliar diretamente no body; após a mudança, passa com um único auxiliar isolado, borda inferior em y=altura da viewport+2 px nas posições de rolagem 0/500/1500/5000, e wrapper do cabeçalho abaixo de y=4 px. As regras de suporte do Safari foram ativadas explicitamente no Chromium apenas para conferir geometria. Isso **não testa o algoritmo nativo de tint/transparência**.
+- Build Next e `build:pages` passaram; lint e 12 testes existentes passaram. A conferência de áreas seguras nos quatro tamanhos da primeira rodada continuou passando na candidata antes da remoção da cópia redundante do auxiliar; a exportação final verifica que existe só uma cópia.
+- Safari 27.0.1 do macOS foi aberto para comparar a página, mas não reproduz as barras do iPhone. O simulador iOS está indisponível porque a instalação do Xcode exige aceite da licença; nenhum aceite foi realizado.
+- Prévia local do artefato exato do Pages servida em porta 3292, caminho `/micael-portfolio/`. Pedido a Micael para verificar na mesma rede Wi-Fi, no Safari do iOS 27, rolando por Sobre mim e Contato.
+
+**Estado:** candidata técnica na `fix/SafeArea`. Continuidade/transparência real do topo e fundo no Safari do iOS 27 permanece pendente da conferência no aparelho. Não tratar os testes acima como correção visual confirmada. Se a faixa persistir, investigar os candidatos sticky da hero/cards e a retenção da cor após a abertura antes de adicionar novos contornos.

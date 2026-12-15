@@ -16,6 +16,5 @@ export default function Preview() {
           (location.hash && location.hash !== '#inicio')) document.documentElement.classList.add('skip-preview-opening')
     } catch {}`}} />
     <Intro><Portfolio /></Intro>
-    <div className="safari-glass-edge" aria-hidden="true" />
   </>;
 }
