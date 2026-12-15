@@ -124,6 +124,9 @@ export function Intro({children}:{children:ReactNode}) {
       if (disposed || finished) return;
       clearTimeout(timeout);
       ready = true;
+      if (new URLSearchParams(location.search).get('iphone') === '1') {
+        window.dispatchEvent(new Event('mi-prepare-phone'));
+      }
       // Decode the first spread in parallel with the remaining animation.
       root?.querySelectorAll<HTMLImageElement>('.chapter:first-child .stack img').forEach(image=>{
         image.loading='eager';

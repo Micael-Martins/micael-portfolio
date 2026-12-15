@@ -1,4 +1,4 @@
-import { BookOpen, Gamepad2, HandHeart, ListChecks, MessagesSquare, Shapes, type LucideIcon } from 'lucide-react';
+import { BookOpen, Gamepad2, HandHeart, ListChecks, Music2, MessagesSquare, Shapes, type LucideIcon } from 'lucide-react';
 
 export type Copy = [string, string];
 export type Project = {
@@ -97,3 +97,11 @@ export const events = [
   {date:'01.2023',title:['Engenharia de Software · UCB','Software Engineering · UCB'],description:['Iniciei a graduação na Universidade Católica de Brasília. Hoje sou formado em Engenharia de Software.','I began my degree at Universidade Católica de Brasília. I am now a Software Engineering graduate.'],projectIds:[]},
 ] satisfies Array<{date:string; title:Copy; description:Copy; projectIds:ProjectId[]}>;
 
+
+// The isolated study presents seven icons; only Flipp! has the new launch sequence.
+export const phoneApps = [
+  { ...projectById('flipp'), icon: 'iphone/flipp.webp' },
+  projectById('yadda'),
+  { id: 'orbeat', name: 'Orbeat', color: '#a0efd9', icon: 'iphone/orbeat.webp', symbol: Music2 },
+  projectById('choice'), projectById('amparo'), projectById('gamestack'), projectById('taskflow'),
+];

@@ -8,6 +8,7 @@ import { HeaderMark } from './header-mark';
 import { Archive, Details, Features, Photo } from './gallery';
 import { events, heroProjects, projects, projectById } from './catalog';
 import { useColorTrail } from './color-trail';
+import PhoneProjects from './phone-projects';
 import { useScene } from './motion';
 
 const links = [
@@ -218,7 +219,9 @@ export default function Portfolio() {
   const {play}=usePortfolioAudio();
   const root=useRef<HTMLElement>(null);
   const [en,setEn]=useState(0);
-  useScene(root,en);
+  const [phoneStudy,setPhoneStudy]=useState(false);
+  useEffect(()=>setPhoneStudy(new URLSearchParams(location.search).get('iphone') === '1'),[]);
+  useScene(root,en,phoneStudy);
   useColorTrail(root);
   return <div className="ios" lang={en?'en':'pt-BR'}>
     <Header en={en} toggle={()=>setEn(1-en)}/>
@@ -226,14 +229,14 @@ export default function Portfolio() {
     <span className="pointer-dot" aria-hidden/>
     <Hero en={en}/>
     <About en={en}/>
-    <section className="work" id="projetos">
+    {phoneStudy ? <PhoneProjects en={en}/> : <section className="work" id="projetos">
       <div className="work-title inset">
         <h2>{en?'Projects':'Projetos'}</h2>
         <a className="outbound" href="#acervo">{en?'All projects':'Ver acervo'} ({projects.length}) <ArrowDown size={19}/></a>
       </div>
       <Features en={en}/>
       <Archive en={en}/>
-    </section>
+    </section>}
     <section className="journey inset" id="trajetoria">
       <h2>{en?'Journey':'Trajetória'}</h2>
       <ol>{events.map(event=><li key={event.date}>
