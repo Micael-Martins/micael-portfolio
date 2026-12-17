@@ -86,12 +86,13 @@ export default function OrbeatCase({en, audio, onClose}: {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.setAttribute('data-revealed', 'true');
+          entry.target.querySelectorAll('[data-reveal]').forEach(text => text.setAttribute('data-revealed', 'true'));
           observer.unobserve(entry.target);
         }
       }
     }, {root: section.closest('.orbeat-case'), rootMargin:'0px 0px -7% 0px', threshold:0.12});
-    texts.forEach(text => { text.setAttribute('data-reveal', ''); observer.observe(text); });
+    texts.forEach(text => text.setAttribute('data-reveal', ''));
+    section.querySelectorAll(':scope > div, dl > div').forEach(group => observer.observe(group));
     const show = () => {
       if (motion.matches) texts.forEach(text => text.setAttribute('data-revealed','true'));
     };
