@@ -1,45 +1,107 @@
+.phone-dialog[data-project='orbeat'] {clip-path:none}
 .launch-surface:has(.orbeat-case) {display:block}
 .orbeat-case {
-  width:100%;height:100%;overflow:auto;overscroll-behavior:contain;color:#f1f6fb;
-  background:radial-gradient(ellipse at 78% 28%,#20355a,transparent 50%),#101728;
-  padding-inline:max(clamp(18px,6vw,106px),env(safe-area-inset-left));
-  padding-bottom:max(56px,env(safe-area-inset-bottom));
+  --edge:max(5vw,24px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --bar:calc(84px + env(safe-area-inset-top));
+  width:100%;height:100%;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;
+  background:#000;color:white;scroll-padding-top:var(--bar);
 }
+.orbeat-case button {display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;font-weight:600}
+.ios .orbeat-case :focus-visible {outline:2px solid white;outline-offset:3px}
+.orbeat-case ::selection {color:black;background:white}
 .orbeat-controls {
-  z-index:1;position:sticky;top:0;display:flex;justify-content:space-between;gap:8px;
-  padding-block:max(13px,env(safe-area-inset-top)) 12px;background:#101728ee;
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  height:var(--bar);padding:env(safe-area-inset-top) var(--edge) 0;background:black;
 }
-.orbeat-controls button {
-  display:inline-flex;align-items:center;gap:8px;min-height:44px;
-  padding:8px 13px;border:1px solid #e8f2ff38;border-radius:100px;color:inherit;font-size:clamp(11px,2.8vw,14px);
+.orbeat-controls button:first-child {border-radius:22px;padding:0 12px;margin-left:-12px}
+.orbeat-track {border:1px solid #383838;border-radius:24px;padding:0 18px}
+.orbeat-track:hover {background:#181818}
+.orbeat-track span {display:flex;gap:2px;align-items:center;height:20px}
+.orbeat-track i {width:2px;height:6px;border-radius:2px;background:currentColor}
+.orbeat-track i:nth-child(even) {height:14px;animation-delay:-.3s}
+.orbeat-track i:nth-child(3) {height:18px;animation-delay:-.6s}
+.orbeat-track i:nth-child(4) {height:10px;animation-delay:-.2s}
+.orbeat-hero,.orbeat-contributions {
+  width:min(84%,1380px);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;
 }
-.orbeat-controls button:hover {background:#263753}
-.orbeat-content {
-  max-width:1240px;margin:auto;display:grid;align-items:center;
-  grid-template-columns:minmax(0,1fr) minmax(250px,.75fr);gap:clamp(28px,5vw,88px);
-  padding-top:clamp(28px,6vh,78px);
+.orbeat-hero {min-height:calc(100svh - var(--bar));padding:2vh 0 8vh}
+.orbeat-intro {position:relative;z-index:1}
+.orbeat-meta {display:flex;align-items:center;gap:14px;color:#bbb;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.15em}
+.orbeat-meta span {width:38px;height:1px;background:#666}
+.ios .orbeat-intro h2 {
+  font-size:min(12.55vw,202px);font-weight:600;letter-spacing:-.055em;
+  line-height:1.1;margin:.05em 0 .21em -.055em;
 }
-.orbeat-intro p {max-width:37ch;color:#c0ccdf}
-.orbeat-intro .orbeat-role,.orbeat-intro span {color:#a0efd9}
-.ios .orbeat-intro h2 {font-size:clamp(70px,12vw,170px);margin:.06em 0 .17em}
-.orbeat-intro .orbeat-meta {font-size:.84rem;margin-top:1.5rem}
-.orbeat-media {margin:0;text-align:center;min-width:0}
-.orbeat-media video {
-  display:block;width:100%;max-height:62svh;min-height:160px;margin:auto;
-  border-radius:22px;background:#070c17;border:1px solid #b1dcff35;
+.orbeat-intro h2 span {position:relative;display:inline-block}
+.orbeat-intro h2 span::before,.orbeat-intro h2 span::after {
+  content:"";position:absolute;top:53%;left:53%;width:145%;height:19%;border:1.5px solid white;
+  border-radius:50%;transform:translate(-50%,-50%) rotate(-40deg);
 }
-.orbeat-media figcaption {font-size:.78rem;color:#b8c8df;margin-top:8px}
-.orbeat-contributions {grid-column:1/-1}
-.ios .orbeat-contributions h3 {font-size:clamp(28px,5vw,58px);margin-bottom:.55em}
-.orbeat-contributions dl {display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
-.orbeat-contributions dl div {border-top:1px solid #e8f2ff38;padding:18px 0}
-.orbeat-contributions dt {color:#a0efd9;font-weight:700}
-.orbeat-contributions dd {margin:.4em 0 0;color:#c0ccdf;max-width:50ch}
-@media(max-width:700px) {
-  .orbeat-content,.orbeat-contributions dl {grid-template-columns:1fr}
-  .orbeat-media video {max-height:65svh}
+.orbeat-intro h2 span::after {
+  width:.052em;height:.052em;background:white;top:23.5%;left:108.5%;box-shadow:0 0 .08em #fff;
 }
+.orbeat-lead {font-size:clamp(18px,1.72vw,29px);line-height:1.5;max-width:35ch;color:#aaa;letter-spacing:-.018em;text-wrap:pretty}
+.orbeat-lead strong {color:white;font-weight:600}
+.orbeat-intro button {margin-top:clamp(22px,5vh,58px)}
+.orbeat-intro button svg {border-radius:50%;border:1px solid #555;width:38px;height:38px;padding:9px}
+.orbeat-intro button:hover svg {color:#000;background:white}
+.orbeat-media {margin:0;min-width:0;position:relative;display:grid;justify-items:center}
+.orbeat-stage {height:clamp(356px,min(68svh,51vw),920px);position:relative;aspect-ratio:708/1336;isolation:isolate}
+.orbeat-stage video {position:relative;display:block;width:100%;height:100%;mix-blend-mode:screen}
+.orbeat-rings {position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
+.orbeat-rings i {
+  position:absolute;width:118%;aspect-ratio:1;border:1px solid #242424;border-radius:50%;
+}
+.orbeat-rings i:nth-child(2) {width:157%;border-color:#191919;transform:rotate(145deg)}
+.orbeat-rings i:nth-child(3) {width:196%;border-color:#101010;transform:rotate(256deg)}
+.orbeat-rings i::before {
+  content:"";position:absolute;top:14.64%;left:85.36%;transform:translate(-50%,-50%);
+  width:5px;height:5px;background:#ddd;border-radius:50%;box-shadow:0 0 9px #fff9;
+}
+.orbeat-rings i:nth-child(2)::before {width:8px;height:8px}
+.orbeat-rings i:last-child::before {opacity:.6}
+.orbeat-media figcaption {
+  position:relative;display:flex;align-items:center;gap:14px;width:min(100%,340px);
+  font-size:12px;font-variant-numeric:tabular-nums;color:#bbb;letter-spacing:0;
+}
+.orbeat-media button {width:44px;color:white;justify-content:center}
+.orbeat-media input {
+  appearance:none;cursor:pointer;flex:1;min-width:0;height:44px;
+  background:linear-gradient(white,white) left center no-repeat,linear-gradient(#444,#444) left center no-repeat;
+}
+.orbeat-media input::-webkit-slider-thumb {appearance:none;width:10px;height:10px;background:white;border-radius:50%}
+.orbeat-media input::-moz-range-thumb {width:10px;height:10px;background:white;border:0;border-radius:50%}
+.orbeat-contributions {
+  position:relative;align-items:start;border-top:1px solid #333;outline:none;
+  padding:clamp(46px,8vh,94px) 0 max(80px,env(safe-area-inset-bottom));
+}
+.ios .orbeat-contributions h3 {font-size:clamp(32px,4.5vw,72px);max-width:11ch;line-height:1.1;letter-spacing:-.06em}
+.orbeat-contributions p {color:#999;font-size:14px;margin-top:22px}
+.orbeat-contributions dl div+div {border-top:1px solid #292929;margin-top:26px;padding-top:26px}
+.orbeat-contributions dt {color:white;font-size:clamp(21px,1.7vw,28px);font-weight:600}
+.orbeat-contributions dd {color:#aaa;font-size:clamp(16px,1.3vw,21px);max-width:52ch;margin:.5em 0 0;line-height:1.6}
 
-@media(min-width:768px) {
-  .orbeat-controls {padding-top:calc(85px + env(safe-area-inset-top))}
+@media(max-width:760px) {
+  .orbeat-case {--bar:calc(68px + env(safe-area-inset-top))}
+  .orbeat-hero,.orbeat-contributions {width:calc(100% - 2 * var(--edge));grid-template-columns:1fr;gap:28px}
+  .orbeat-hero {padding:2.6svh 0 4svh;gap:12px}
+  .orbeat-meta {font-size:10px}
+  .ios .orbeat-intro h2 {font-size:min(26vw,144px);margin-bottom:.14em}
+  .orbeat-lead {font-size:17px;max-width:40ch}
+  .orbeat-intro button {margin-top:12px}
+  .orbeat-stage {height:clamp(306px,min(46svh,106vw),590px)}
+  .orbeat-media figcaption {width:min(90%,300px)}
+  .orbeat-media {overflow:clip;margin-inline:calc(-1 * var(--edge));padding-top:8px}
+  .orbeat-rings i {max-width:96vw}
+  .orbeat-rings i:nth-child(2) {max-width:78vw}
+  .orbeat-rings i:first-child {max-width:60vw}
+  .orbeat-contributions p {margin-top:12px}
+  .ios .orbeat-contributions h3 {max-width:none}
 }
+@media(prefers-reduced-motion:no-preference) {
+  .orbeat-case {scroll-behavior:smooth}
+  .orbeat-track [data-playing=true] i {animation-name:orbeat-meter;animation-duration:.48s;animation-iteration-count:infinite;animation-direction:alternate}
+  .orbeat-intro,.orbeat-media {animation:orbeat-arrive .6s ease-out both}
+}
+@keyframes orbeat-arrive {from {opacity:0;transform:translateY(12px)}}
+@keyframes orbeat-meter {from {transform:scaleY(.35)}to {transform:scaleY(1.2)}}

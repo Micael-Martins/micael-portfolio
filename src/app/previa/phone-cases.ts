@@ -4,7 +4,7 @@ import {projectById} from './catalog';
 const flipp = projectById('flipp');
 export const phoneCases = {
   flipp: {name:flipp.name, color:flipp.color, icon:'iphone/flipp.webp', tech:flipp.tech},
-  orbeat: {name:'Orbeat', color:'#101728', icon:'iphone/orbeat.webp', tech:'Swift · UIKit · SpriteKit',
+  orbeat: {name:'Orbeat', color:'#000000', icon:'iphone/orbeat.webp', tech:'Swift · UIKit · SpriteKit',
     soundtrack:'iphone/orbeat/low-wave.mp3', View:OrbeatCase},
 };
 export type PhoneCaseId = keyof typeof phoneCases;
