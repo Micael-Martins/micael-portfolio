@@ -79,6 +79,31 @@ export default function OrbeatCase({en, audio, onClose}: {
   const [playing, setPlaying] = useState(false);
   const details = useRef<HTMLElement>(null);
   useEffect(() => {
+    const section = details.current!;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+    const texts = section.querySelectorAll<HTMLElement>('h3, p, dt, dd');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-revealed', 'true');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, {root: section.closest('.orbeat-case'), rootMargin:'0px 0px -7% 0px', threshold:0.12});
+    texts.forEach(text => { text.setAttribute('data-reveal', ''); observer.observe(text); });
+    const show = () => {
+      if (motion.matches) texts.forEach(text => text.setAttribute('data-revealed','true'));
+    };
+    motion.addEventListener('change', show);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', show);
+      texts.forEach(text => {text.removeAttribute('data-reveal');text.removeAttribute('data-revealed');});
+    };
+  }, []);
+
+  useEffect(() => {
     const player = audio.current!;
     const update = () => setPlaying(!player.paused);
     update();

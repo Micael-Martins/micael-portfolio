@@ -98,3 +98,18 @@
 }
 @keyframes orbeat-arrive {from {opacity:0;transform:translateY(12px)}}
 @keyframes orbeat-meter {from {transform:scaleY(.35)}to {transform:scaleY(1.2)}}
+
+@media(prefers-reduced-motion:no-preference) {
+  .orbeat-contributions [data-reveal] {
+    clip-path:inset(0 0 100% 0);
+    opacity:0;
+    transform:translateY(-14px);
+    transition:clip-path .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),opacity .45s ease;
+  }
+  .orbeat-contributions [data-revealed=true] {
+    clip-path:inset(0);
+    opacity:1;
+    transform:translateY(0);
+  }
+  .orbeat-contributions dd[data-reveal],.orbeat-contributions p[data-reveal] {transition-delay:.12s}
+}
