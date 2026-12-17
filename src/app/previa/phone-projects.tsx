@@ -9,6 +9,7 @@ import { phoneApps } from './catalog';
 import { Photo } from './gallery';
 import { asset } from './asset';
 import type { PhoneSceneProps } from './phone-scene';
+import PhoneLight from './phone-light';
 import PhoneLaunch from './phone-launch';
 import './phone.css';
 
@@ -34,15 +35,14 @@ function AppHome({en}:{en:number}) {
 
 export default function PhoneProjects({en}:{en:number}) {
   const section=useRef<HTMLElement>(null);
-  const fallback=useRef<HTMLDivElement>(null);
+  const screen=useRef<HTMLDivElement>(null);
   const progress=useRef(1);
   const redraw=useRef<(()=>void)|null>(null);
   const busy=useRef(false);
   const [Renderer,setRenderer]=useState<ComponentType<PhoneSceneProps>|null>(null);
-  const [ready,setReady]=useState(false);
   const [active,setActive]=useState(false);
-  const fail=useCallback(()=>{setActive(false);setRenderer(null);setReady(false);},[]);
-  const rendered=useCallback(()=>setReady(true),[]);
+  const fail=useCallback(()=>{setActive(false);setRenderer(null);},[]);
+  const rendered=useCallback(()=>setActive(true),[]);
   useEffect(()=>{
     const host=section.current!;
     // Hydration replaces the previous section. Reapply a direct fragment to its new target.
@@ -50,12 +50,14 @@ export default function PhoneProjects({en}:{en:number}) {
       if(location.hash === '#projetos')host.scrollIntoView({block:'start',behavior:'instant'});
     }) : 0;
     gsap.registerPlugin(ScrollTrigger);
+    const light=host.querySelector<HTMLElement>('.phone-light')!;
     const media=gsap.matchMedia();
     media.add('(min-width:768px)',()=>{
       let alive=true;
       let inView=false;
       const visible=new IntersectionObserver(([entry])=>{
         inView=entry.isIntersecting;
+        light.toggleAttribute('data-playing',inView);
         if(inView&&!document.hidden)redraw.current?.();
       });
       visible.observe(host);
@@ -73,7 +75,11 @@ export default function PhoneProjects({en}:{en:number}) {
       document.addEventListener('visibilitychange',resume);
       const motionMedia=gsap.matchMedia();
       motionMedia.add('(prefers-reduced-motion:no-preference)',()=>{
-        const update=(value:number)=>{progress.current=value;resume();};
+        const update=(value:number)=>{
+          progress.current=value;
+          light.style.setProperty('--turn',String(value));
+          resume();
+        };
         const scroll=ScrollTrigger.create({trigger:host,start:'top 30%',end:'top -65%',onUpdate:self=>update(self.progress)});
         update(scroll.progress);
         return ()=>{scroll.kill();update(1);};
@@ -87,33 +93,15 @@ export default function PhoneProjects({en}:{en:number}) {
     });
     return ()=>{cancelAnimationFrame(anchorFrame);media.revert();};
   },[fail]);
-  useEffect(()=>{
-    if(!ready || active)return;
-    function activate(){
-      if(!document.hidden && !busy.current && !fallback.current?.contains(document.activeElement)
-        && !fallback.current?.matches(':hover'))setActive(true);
-    }
-    activate();
-    const host=section.current!;
-    host.addEventListener('pointerout',activate);
-    document.addEventListener('focusin',activate);
-    document.addEventListener('visibilitychange',activate);
-    window.addEventListener('scroll',activate,{passive:true});
-    return ()=>{
-      host.removeEventListener('pointerout',activate);
-      document.removeEventListener('focusin',activate);
-      document.removeEventListener('visibilitychange',activate);
-      window.removeEventListener('scroll',activate);
-    };
-  },[ready,active]);
   return <section className="phone-work" id="projetos" ref={section}>
     <div className="phone-stage">
+      <PhoneLight/>
       <div className="phone-title"><h2>{en?'Projects':'Projetos'}</h2></div>
       <div className="phone-studio">
-        <div className="phone-fallback" hidden={active} ref={fallback}><AppHome en={en}/></div>
-        {Renderer && <div className="phone-canvas" style={{visibility:active?'visible':'hidden'}} inert={!active}>
-          <Renderer progress={progress} redraw={redraw} onReady={rendered} onFail={fail}><AppHome en={en}/></Renderer>
+        {Renderer && <div className="phone-canvas" style={{visibility:active?'visible':'hidden'}} aria-hidden>
+          <Renderer screen={screen} progress={progress} redraw={redraw} onReady={rendered} onFail={fail}/>
         </div>}
+        <div className={active?'phone-projected':'phone-fallback'} ref={screen}><AppHome en={en}/></div>
       </div>
       {active && <div className="phone-instruction"><ArrowDown aria-hidden size={16}/><span>{en?'Scroll to turn':'Role para girar'}</span></div>}
     </div>

@@ -19,12 +19,18 @@ export default function PhoneLaunch({en,section,busy}: {
   en:number; section:RefObject<HTMLElement|null>; busy:RefObject<boolean>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const plane = useRef<HTMLDivElement>(null);
+  const island = useRef<HTMLDivElement>(null);
   const surface = useRef<HTMLDivElement>(null);
   const closeAction = useRef<() => void>(()=>{});
   const [phase,setPhase] = useState<Phase>('home');
   useEffect(()=>{
     const modal = dialog.current!;
     const panel = surface.current!;
+    const cutout = island.current!;
+    const layer = plane.current!;
+    const identity = new DOMMatrix().toFloat64Array();
+    let projection:Float64Array|null = null;
     let status:Phase = 'home';
     let source:HTMLElement|null = null;
     let ownedEntry = false;
@@ -36,25 +42,86 @@ export default function PhoneLaunch({en,section,busy}: {
     function set(next:Phase) {status=next;busy.current=next!=='home';setPhase(next);}
     function stop() {generation++;animation?.stop();}
     function homeButton() {
-      return Array.from(section.current?.querySelectorAll<HTMLElement>('[data-flipp]') ?? [])
-        .find(el=>getComputedStyle(el).visibility === 'visible' && el.getBoundingClientRect().width > 0);
+      return section.current?.querySelector<HTMLElement>('[data-flipp]');
     }
     function geometry() {
-      const button = homeButton();
-      const screen = button?.closest('.phone-home')?.getBoundingClientRect();
-      const icon = button?.querySelector('.app-face')?.getBoundingClientRect();
-      if (!screen || !icon || screen.bottom<=0 || screen.top>=innerHeight) return null;
-      return { screen:frame(screen, Math.min(screen.width*.17,screen.height*.077)), icon:frame(icon,icon.width*.23) };
+      const home = homeButton()?.closest<HTMLElement>('.phone-home');
+      const icon = home?.querySelector<HTMLElement>('.app-face');
+      const island = home?.querySelector<HTMLElement>('.phone-island');
+      if(!home || !icon || !island || getComputedStyle(home).visibility==='hidden')return null;
+      const screen = home.getBoundingClientRect();
+      if(screen.bottom<=0 || screen.top>=innerHeight)return null;
+      const projected = home.closest<HTMLElement>('.phone-projected');
+      projection=null;
+      if(!projected) {
+        const sensor=island.getBoundingClientRect();
+        applyFrame(cutout,frame(sensor,sensor.height/2));
+        const app=icon.getBoundingClientRect();
+        return {screen:frame(screen,sensor.width ? screen.width*.17 : 0),icon:frame(app,app.width*.24)};
+      }
+
+      // A bounding box loses the tilt of the OLED. Lay out the animation
+      // in screen coordinates, then project the whole layer like the home.
+      const stage=projected.parentElement!.getBoundingClientRect();
+      const scale=screen.height/projected.offsetHeight;
+      const left=screen.left+(screen.width-projected.offsetWidth*scale)/2;
+      const matrix=new DOMMatrix().translate(stage.left,stage.top)
+        .multiply(new DOMMatrix(getComputedStyle(projected).transform))
+        .scale(1/scale).translate(-left,-screen.top);
+      const center=matrix.transformPoint(new DOMPoint(screen.left+screen.width/2,screen.top+screen.height/2));
+      projection=matrix.toFloat64Array().map(n=>n/center.w);
+      function localBox(el:HTMLElement,inset=0) {
+        let x=inset,y=inset;
+        for(let node:HTMLElement|null=el;node && node!==projected;node=node.offsetParent as HTMLElement|null){
+          x+=node.offsetLeft;
+          y+=node.offsetTop;
+        }
+        return new DOMRect(left+x*scale,screen.top+y*scale,(el.offsetWidth-2*inset)*scale,(el.offsetHeight-2*inset)*scale);
+      }
+      const sensor=localBox(island);
+      const app=localBox(icon);
+      const display=localBox(home,2);
+      applyFrame(cutout,frame(sensor,sensor.height/2));
+      return {screen:frame(display,display.width*.17),icon:frame(app,app.width*.24)};
     }
-    function setFrame(box:ReturnType<typeof frame>) {
-      for(const [key,value] of Object.entries(box)) panel.style.setProperty(
+    function align(outside:number) {
+      layer.style.transform=projection && outside<1
+        ? 'matrix3d('+projection.map((n,i)=>n+(identity[i]-n)*outside).join(',')+')'
+        : 'none';
+    }
+    function applyFrame(element:HTMLElement,box:ReturnType<typeof frame>) {
+      for(const [key,value] of Object.entries(box)) element.style.setProperty(
         key==='borderRadius'?'border-radius':key,value+'px');
     }
     function full() {return frame(new DOMRect(0,0,modal.clientWidth,modal.clientHeight),0);}
     const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-    async function tween(box:ReturnType<typeof frame>,duration:number,delay=0) {
-      animation = animate(panel,box,{duration,delay,ease:[.23,.76,.19,1]});
+    // The first segment lives inside the OLED. Keep the corners round as
+    // the icon stretches, and leave the sensor in place until the second.
+    async function tween(from:ReturnType<typeof frame>,to:ReturnType<typeof frame>,
+      duration:number,part:'icon'|'expand'|'return',delay=0) {
+      animation = animate(0,1,{duration,delay,ease:[.23,.76,.19,1],onUpdate:t=>{
+        const mix=(a:number,b:number)=>a+(b-a)*t;
+        const width=mix(from.width,to.width);
+        const radius=mix(from.borderRadius,to.borderRadius);
+        applyFrame(panel,{
+          left:mix(from.left,to.left),top:mix(from.top,to.top),width,
+          height:mix(from.height,to.height),
+          borderRadius:part==='icon' ? radius + width*.06*Math.sin(t*Math.PI) : radius,
+        });
+        if(part!=='icon') {
+          const outside=part==='expand'?t:1-t;
+          align(outside);
+          cutout.style.opacity=String(Math.max(0,1-outside*1.8));
+        }
+      }});
       await animation;
+    }
+    function present() {
+      align(1);
+      cutout.style.opacity='0';
+      applyFrame(panel,full());
+      set('project');
+      requestAnimationFrame(()=>{if(status==='project')modal.querySelector('button')?.focus({preventScroll:true});});
     }
     async function open(fromHome:boolean) {
       stop();
@@ -67,26 +134,27 @@ export default function PhoneLaunch({en,section,busy}: {
       const box=fromHome && geometry();
       if(box && !reduced()) {
         set('opening');
-        setFrame(box.icon);
-        await tween(box.screen,.30);
+        align(0);
+        applyFrame(panel,box.icon);
+        cutout.style.opacity='1';
+        await tween(box.icon,box.screen,.34,'icon');
         if(flight!==generation)return;
-        await tween(full(),.70,.60);
+        await tween(box.screen,full(),.70,'expand',.56);
         if(flight!==generation)return;
       }
-      setFrame(full());
-      set('project');
-      requestAnimationFrame(()=>{if(status==='project')modal.querySelector('button')?.focus({preventScroll:true});});
+      present();
     }
-    async function dismiss() {
-      if(status==='home' || status==='closing')return;
+    async function dismiss(skipMotion=false) {
+      if(status==='home' || (status==='closing' && !skipMotion))return;
       stop();
       const flight=generation;
       const box=geometry();
       set('closing');
-      if(box && !reduced()){
-        await tween(box.screen,.42);
+      if(box && !skipMotion && !reduced()){
+        const start=frame(new DOMRect(panel.offsetLeft,panel.offsetTop,panel.offsetWidth,panel.offsetHeight),parseFloat(panel.style.borderRadius)||0);
+        await tween(start,box.screen,.42,'return');
         if(flight!==generation)return;
-        await tween(box.icon,.24);
+        await tween(box.screen,box.icon,.26,'icon');
         if(flight!==generation)return;
       }
       // Fragment navigation restores focus and scrolling after the popstate listener.
@@ -129,7 +197,16 @@ export default function PhoneLaunch({en,section,busy}: {
         void dismiss();
       }
     };
-    function resize(){if(status==='project')setFrame(full());}
+    function resize(){
+      if(status==='home')return;
+      if(source) {
+        const stage=section.current!;
+        originScroll=window.scrollY+stage.getBoundingClientRect().top+Math.max(0,stage.offsetHeight-innerHeight);
+      }
+      if(status==='closing')void dismiss(true);
+      else if(status==='opening'){stop();present();}
+      else applyFrame(panel,full());
+    }
     document.addEventListener('click',click);
     window.addEventListener('hashchange',sync);
     window.addEventListener('popstate',sync);
@@ -147,13 +224,16 @@ export default function PhoneLaunch({en,section,busy}: {
   },[busy,section]);
   return <dialog className="phone-dialog" ref={dialog} aria-label={flipp.name} data-phase={phase}
     onCancel={e=>{e.preventDefault();closeAction.current();}}>
-    <div className="launch-surface" style={{background:flipp.color}} ref={surface}>
-      <div className="launch-identity">
-        <div className="launch-icon"><Photo file={launchIcon}/></div>
-        {phase==='project' && <div className="launch-copy"><p>{flipp.tech}</p><h2>{flipp.name}</h2>
-          <button onClick={()=>closeAction.current()}><ArrowLeft size={18}/>{en?'Back to apps':'Voltar aos aplicativos'}</button>
-        </div>}
+    <div ref={plane} className="launch-plane">
+      <div className="launch-surface" style={{background:flipp.color}} ref={surface}>
+        <div className="launch-identity">
+          <div className="launch-icon"><Photo file={launchIcon}/></div>
+          {phase==='project' && <div className="launch-copy"><p>{flipp.tech}</p><h2>{flipp.name}</h2>
+            <button onClick={()=>closeAction.current()}><ArrowLeft size={18}/>{en?'Back to apps':'Voltar aos aplicativos'}</button>
+          </div>}
+        </div>
       </div>
+      <div className="launch-island" ref={island} aria-hidden/>
     </div>
   </dialog>;
 }

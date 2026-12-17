@@ -25,7 +25,7 @@ function swap({currentTarget}:PointerEvent | FocusEvent) {
   });
 }
 
-function Header({en,toggle}: {en:number;toggle:()=>void}) {
+function Header({en,toggle,phoneStudy}: {en:number;toggle:()=>void;phoneStudy:boolean}) {
   const {audible,unsupported,toggleSound,play,opening}=usePortfolioAudio();
   const [active,setActive]=useState(0);
   const [open,setOpen]=useState(false);
@@ -54,7 +54,7 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
       window.removeEventListener('scroll',update);
       window.removeEventListener('resize',measure);
     };
-  },[]);
+  },[phoneStudy]);
   return <header className={'topbar '+(active?'compact ':'')+(open?'expanded':'')}
     onKeyDown={e=>{if(!opening && e.key==='Escape'){setOpen(false);menu.current?.focus()}}}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
@@ -224,7 +224,7 @@ export default function Portfolio() {
   useScene(root,en,phoneStudy);
   useColorTrail(root);
   return <div className="ios" lang={en?'en':'pt-BR'}>
-    <Header en={en} toggle={()=>setEn(1-en)}/>
+    <Header en={en} phoneStudy={phoneStudy} toggle={()=>setEn(1-en)}/>
     <main id="preview-content" ref={root}>
     <span className="pointer-dot" aria-hidden/>
     <Hero en={en}/>
