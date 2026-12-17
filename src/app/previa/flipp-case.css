@@ -138,18 +138,17 @@
 }
 .flipp-halo {
   position: absolute;
-  width: min(94%, 640px);
+  width: min(85%, 540px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #ffd45d;
-  top: 17%;
-  filter: blur(1px);
+  background: radial-gradient(circle at 35% 30%, #ffe8a4, #f4d47f);
+  top: 14%;
 }
 .flipp-halo:after {
   content: "";
   position: absolute;
-  inset: -13%;
-  border: 1px solid #d9b976;
+  inset: -8%;
+  border: 1px solid #d9b97666;
   border-radius: 50%;
 }
 .flipp-media video {
@@ -157,26 +156,38 @@
   display: block;
   height: clamp(356px, min(68svh, 51vw), 920px);
   max-width: 100%;
-  aspect-ratio: 1179/2556;
+  aspect-ratio: 1180/2310;
   object-fit: contain;
-  border-radius: 38px;
-  box-shadow: 0 28px 70px #67421f35;
+  border-radius: 24px;
+  box-shadow: 0 0 0 6px #fffcf4, 0 0 0 7px #cbbda444, 0 24px 55px #67421f25;
   background: #fff;
 }
 .flipp-media figcaption {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 10px;
+  width: min(100%, 300px);
+  margin-top: 18px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: #72583c;
 }
 .flipp-media figcaption button {
   justify-content: center;
   width: 44px;
+  flex-shrink: 0;
+}
+.flipp-media input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  accent-color: #76502b;
+  cursor: pointer;
+}
+.flipp-media figcaption span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .flipp-details {
   border-top: 1px solid #cdbb9b;
@@ -303,11 +314,11 @@
     margin-top: 12px;
   }
   .flipp-media video {
-    height: clamp(306px, min(46svh, 106vw), 590px);
-    border-radius: 24px;
+    height: clamp(360px, min(52svh, 118vw), 590px);
+    border-radius: 18px;
   }
   .flipp-halo {
-    width: min(76vw, 440px);
+    width: min(70vw, 400px);
     top: 12%;
   }
   .flipp-section-intro {

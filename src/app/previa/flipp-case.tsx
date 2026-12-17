@@ -50,6 +50,8 @@ export default function FlippCase({
   const video = useRef<HTMLVideoElement>(null);
   const details = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   useEffect(() => {
     const clip = video.current;
     if (!clip) return;
@@ -149,6 +151,8 @@ export default function FlippCase({
             }
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
+            onTimeUpdate={event => setTime(event.currentTarget.currentTime)}
+            onLoadedMetadata={event => setDuration(event.currentTarget.duration)}
           />
           <figcaption>
             <button
@@ -173,7 +177,19 @@ export default function FlippCase({
                 <Play size={16} fill="currentColor" />
               )}
             </button>
-            <span>{en ? "Flipp in motion" : "Flipp em movimento"}</span>
+            <input
+              type="range"
+              min={0}
+              max={duration}
+              step={0.1}
+              value={time}
+              aria-label={en ? "Video position" : "Posição do vídeo"}
+              onChange={event => {
+                if (video.current) video.current.currentTime = event.currentTarget.valueAsNumber;
+                setTime(event.currentTarget.valueAsNumber);
+              }}
+            />
+            <span>{Math.floor(time)} / {Math.floor(duration)}s</span>
           </figcaption>
         </figure>
       </div>
