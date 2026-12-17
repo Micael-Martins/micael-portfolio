@@ -190,7 +190,6 @@
   white-space: nowrap;
 }
 .flipp-details {
-  border-top: 1px solid #cdbb9b;
   padding: clamp(48px, 8vh, 100px) 0 max(80px, env(safe-area-inset-bottom));
 }
 .flipp-section-intro {

@@ -8,7 +8,7 @@ export function useCaseReveal(root:RefObject<HTMLElement|null>, language:number)
     if(!surface)return;
     const preference=matchMedia('(prefers-reduced-motion: reduce)');
     if(preference.matches)return;
-    const targets=surface.querySelectorAll<HTMLElement>('.case-tech, section h3, section h4, section p, section dt, section dd, section figure, section aside a, .moody-sources');
+    const targets=surface.querySelectorAll<HTMLElement>('.case-tech, section h3, section h4, section p, section dt, section dd, section figure, section aside a');
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries)if(entry.isIntersecting){
         entry.target.setAttribute('data-case-visible','true');

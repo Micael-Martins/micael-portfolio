@@ -68,7 +68,7 @@ export default function FlippCase({
   }, []);
   return (
     <article className="flipp-case" ref={root}>
-      <div className="case-liquid" aria-hidden="true"><i/><i/><i/></div>
+      <div className="case-liquid" aria-hidden="true"/>
       <header className="flipp-controls">
         <button onClick={onClose}>
           <ArrowLeft size={19} />

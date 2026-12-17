@@ -23,7 +23,7 @@
 .moody-case img { display:block; width:100%; height:auto; }
 .moody-hero-media figcaption { display:flex; gap:9px; align-items:center; padding:19px 24px; color:#ceced3; font-size:12px; }
 .moody-status { width:6px; height:6px; border-radius:50%; background:#b1c7b2; box-shadow:0 0 10px #b1c7b255; }
-.moody-details { border-top:1px solid #ffffff22; padding:85px 0 100px; }
+.moody-details { padding:85px 0 100px; }
 .moody-section-intro { display:grid; grid-template-columns:1fr 1fr; gap:24px 6vw; }
 .moody-kicker { grid-column:1/-1; color:#aaaab3; font-size:12px; text-transform:uppercase; letter-spacing:.16em; font-weight:600; }
 .ios .moody-section-intro h3 { font-size:clamp(32px,4.3vw,68px); line-height:1.08; letter-spacing:-.055em; max-width:15ch; }
@@ -45,9 +45,6 @@
 .moody-team .moody-kicker { margin-bottom:22px; }
 .moody-team p:not(.moody-kicker) { font-size:15px; line-height:1.8; color:#b0b0b7; }
 .moody-stack { text-align:right; }
-.moody-sources { display:flex; flex-wrap:wrap; gap:14px 30px; color:#aaaab3; font-size:12px; padding-top:20px; border-top:1px solid #ffffff22; }
-.moody-sources a { display:inline-flex; align-items:center; gap:6px; min-height:44px; }
-.moody-sources>span { display:flex; align-items:center; min-height:44px; }
 @media(max-width:760px) {
  .moody-case { --bar:calc(68px + env(safe-area-inset-top)); }
  .moody-hero,.moody-details { width:calc(100% - 2 * var(--edge)); }
