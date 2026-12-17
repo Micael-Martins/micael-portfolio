@@ -14,8 +14,11 @@ const contributions = [
     'Ajudei a criar o conceito e os protótipos do Orbeat. Também ajudei a planejar como a partida terminaria. Essa lógica ficou fora da versão final.',
     'I helped shape the concept and prototype Orbeat. I also helped plan how a match would end. That logic didn’t make it into the final release.'],
   ['Interface e jogabilidade', 'Interface and gameplay',
-    'Ajudei a construir a tela inicial em UIKit e a programar o surgimento dos inimigos e as partículas que eles soltam.',
-    'I helped build the home screen in UIKit and worked on enemy spawning and the particles enemies release.'],
+    'Fui responsável pelo desenvolvimento da tela principal em UIKit. Também contribuí com a geração de inimigos e seus efeitos de partículas.',
+    'I was responsible for developing the home screen in UIKit. I also contributed to enemy spawning and particle effects.'],
+  ['Monetização', 'Monetization',
+    'Fui responsável pela configuração do Google Ads no aplicativo, integrando o pacote com Swift Package Manager.',
+    'I was responsible for setting up Google Ads in the app, integrating the package with Swift Package Manager.'],
 ] as const;
 
 function toggle(player: HTMLMediaElement | null) {
@@ -104,8 +107,8 @@ export default function OrbeatCase({en, audio, onClose}: {
         <p className="orbeat-meta">{en ? 'iOS game' : 'Jogo para iOS'} <span/> 2025</p>
         <h2><span>O</span>rbeat</h2>
         <p className="orbeat-lead">{en
-          ? <>I was the <strong>Scrum Master</strong> and composed the soundtrack for this rhythm defense game at the Apple Developer Academy.</>
-          : <>Fui <strong>Scrum Master</strong> e compus a trilha sonora deste jogo de ritmo e defesa na Apple Developer Academy.</>}</p>
+          ? <>I was the <strong>Scrum Master</strong>, composed the soundtrack, and was responsible for the UIKit home screen and Google Ads setup for this game at the Apple Developer Academy.</>
+          : <>Fui <strong>Scrum Master</strong>, compus a trilha sonora e fui responsável pela tela principal em UIKit e pela configuração do Google Ads neste jogo desenvolvido na Apple Developer Academy.</>}</p>
         <button onClick={() => {
           details.current?.focus({preventScroll:true});
           details.current?.scrollIntoView({block:'start'});

@@ -35,6 +35,11 @@ export default function PhoneLaunch({en,section,busy}: {
     const identity = new DOMMatrix().toFloat64Array();
     let projection:Float64Array|null = null;
     const player = audio.current!;
+    let musicTimer:ReturnType<typeof setTimeout>|undefined;
+    let musicFade:ReturnType<typeof animate>|undefined;
+    function cancelMusic() {clearTimeout(musicTimer);musicFade?.stop();}
+    const manualMusic=()=>clearTimeout(musicTimer);
+    player.addEventListener('play',manualMusic);
     let current:PhoneCaseId = 'flipp';
     let status:Phase = 'home';
     let source:HTMLElement|null = null;
@@ -126,18 +131,31 @@ export default function PhoneLaunch({en,section,busy}: {
       align(1);
       cutout.style.opacity='0';
       applyFrame(panel,full());
+      const firstPresentation=status!=='project';
       set('project');
+      if(firstPresentation && current==='orbeat') {
+        musicTimer=setTimeout(()=>{
+          if(status!=='project' || current!=='orbeat')return;
+          player.volume=0;
+          void player.play().then(()=>{
+            if(status!=='project') {player.pause();return;}
+            musicFade=animate(0,1,{duration:1.2,onUpdate:v=>{player.volume=v;}});
+          }).catch(()=>{player.volume=1;});
+        },4000);
+      }
       requestAnimationFrame(()=>{if(status==='project')modal.querySelector('button')?.focus({preventScroll:true});});
     }
     async function open(id:PhoneCaseId,fromHome:boolean) {
       current=id;
       flushSync(()=>setSelected(id));
       const study=phoneCases[id];
+      cancelMusic();
       player.pause();
+      player.volume=1;
       if('soundtrack' in study) {
         const track=asset(study.soundtrack);
         if(player.getAttribute('src')!==track)player.src=track;
-        void player.play().catch(()=>{});
+
       }
       stop();
       const flight=generation;
@@ -164,9 +182,16 @@ export default function PhoneLaunch({en,section,busy}: {
       stop();
       const flight=generation;
       const box=geometry();
-      player.pause();
-      if(player.readyState)player.currentTime=0;
+      cancelMusic();
       set('closing');
+      if(!player.paused) {
+        musicFade=animate(player.volume,0,{duration:.45,onUpdate:v=>{player.volume=v;}});
+        await musicFade;
+        if(flight!==generation)return;
+      }
+      player.pause();
+      player.volume=1;
+      if(player.readyState)player.currentTime=0;
       if(box && !skipMotion && !reduced()){
         const start=frame(new DOMRect(panel.offsetLeft,panel.offsetTop,panel.offsetWidth,panel.offsetHeight),parseFloat(panel.style.borderRadius)||0);
         await tween(start,box.screen,.42,'return');
@@ -233,6 +258,8 @@ export default function PhoneLaunch({en,section,busy}: {
     window.addEventListener('resize',resize);
     queueMicrotask(()=>{if(modal.isConnected)sync();});
     return ()=>{
+      cancelMusic();
+      player.removeEventListener('play',manualMusic);
       player.pause();
       stop();
       document.removeEventListener('click',click);
