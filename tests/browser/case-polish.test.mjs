@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {chromium} from 'playwright';
 const base=process.env.PREVIEW_ORIGIN || 'http://127.0.0.1:3005';
-for(const app of ['moody','flipp'])for(const reducedMotion of ['reduce','no-preference']) {
- test(`${app}: technology strip, scroll reveals and liquid background (${reducedMotion})`,async()=>{
+for(const app of ['moody','flipp','orbeat'])for(const reducedMotion of ['reduce','no-preference']) {
+ test(`${app}: technology strip, scroll reveals and case structure (${reducedMotion})`,async()=>{
   const browser=await chromium.launch();
   try {
    const page=await browser.newPage({viewport:{width:393,height:852},reducedMotion});
    await page.goto(base+'/previa?iphone=1#app-'+app);
    const root=page.locator(`.${app}-case`);
    await root.waitFor();
-   assert.equal(await root.locator('.case-tech li').allTextContents().then(items=>items.join(',')),app==='moody'?'macOS,SwiftUI,SwiftData':'iOS,SwiftUI,SwiftData');
-   assert.equal(await root.locator('.case-liquid').getAttribute('aria-hidden'),'true');
+   assert.equal(await root.locator('.case-tech li').allTextContents().then(items=>items.join(',')),({moody:'macOS,SwiftUI,SwiftData',flipp:'iOS,SwiftUI,SwiftData',orbeat:'iOS,Swift,UIKit,SpriteKit'})[app]);
+   if(app!=='orbeat')assert.equal(await root.locator('.case-liquid').getAttribute('aria-hidden'),'true');
    const last=root.locator('dd').last();
    if(reducedMotion==='no-preference'){
     await page.waitForFunction(selector=>document.querySelector(selector)?.hasAttribute('data-case-reveal'),`.${app}-case dd:last-child`);

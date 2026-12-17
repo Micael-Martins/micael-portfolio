@@ -16,8 +16,8 @@
  .case-liquid i:nth-child(3) { animation-delay:-8s;animation-duration:28s; }
  .case-tech li { transition:translate .3s ease,background .3s ease,box-shadow .3s ease; }
  .case-tech li:hover { translate:0 -3px;box-shadow:inset 0 1px 0 var(--liquid-edge),0 8px 18px #0000000c; }
- .moody-controls :is(a,button),.flipp-controls :is(a,button),.moody-jump svg,.flipp-jump svg { transition:background .25s ease,translate .25s ease; }
- .moody-controls :is(a,button):active,.flipp-controls :is(a,button):active { translate:0 2px; }
+ .moody-controls :is(a,button),.flipp-controls :is(a,button),.orbeat-controls button,.orbeat-intro button svg,.moody-jump svg,.flipp-jump svg { transition:background .25s ease,translate .25s ease; }
+ .moody-controls :is(a,button):active,.flipp-controls :is(a,button):active,.orbeat-controls button:active { translate:0 2px; }
  @keyframes case-liquid-drift { to { transform:translate(-4%,8%) rotate(7deg) scale(1.06); } }
 }
 @media(max-width:760px) { .case-tech { width:calc(100% - 2 * var(--edge));margin-bottom:45px;gap:18px; } .case-tech li { padding:9px 15px; } }

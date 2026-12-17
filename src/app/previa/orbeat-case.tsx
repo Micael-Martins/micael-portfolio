@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { ArrowDown, ArrowLeft, Pause, Play } from 'lucide-react';
 import { asset } from './asset';
 import './orbeat-case.css';
+import {useCaseReveal} from './case-motion';
 
 const contributions = [
   ['Scrum Master', 'Scrum Master',
@@ -78,31 +79,8 @@ export default function OrbeatCase({en, audio, onClose}: {
 }) {
   const [playing, setPlaying] = useState(false);
   const details = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const section = details.current!;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
-    const texts = section.querySelectorAll<HTMLElement>('h3, p, dt, dd');
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll('[data-reveal]').forEach(text => text.setAttribute('data-revealed', 'true'));
-          observer.unobserve(entry.target);
-        }
-      }
-    }, {root: section.closest('.orbeat-case'), rootMargin:'0px 0px -7% 0px', threshold:0.12});
-    texts.forEach(text => text.setAttribute('data-reveal', ''));
-    section.querySelectorAll(':scope > div, dl > div').forEach(group => observer.observe(group));
-    const show = () => {
-      if (motion.matches) texts.forEach(text => text.setAttribute('data-revealed','true'));
-    };
-    motion.addEventListener('change', show);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener('change', show);
-      texts.forEach(text => {text.removeAttribute('data-reveal');text.removeAttribute('data-revealed');});
-    };
-  }, []);
+  const root=useRef<HTMLElement>(null);
+  useCaseReveal(root,en);
 
   useEffect(() => {
     const player = audio.current!;
@@ -116,7 +94,7 @@ export default function OrbeatCase({en, audio, onClose}: {
     };
   }, [audio]);
 
-  return <article className="orbeat-case">
+  return <article className="orbeat-case" ref={root}>
     <header className="orbeat-controls">
       <button onClick={onClose} aria-label={en ? 'Back to apps' : 'Voltar aos aplicativos'}>
         <ArrowLeft size={19}/>{en ? 'Projects' : 'Projetos'}
@@ -142,10 +120,12 @@ export default function OrbeatCase({en, audio, onClose}: {
       </div>
       <Gameplay en={en}/>
     </div>
+    <div className="case-tech"><span>{en?'Technologies':'Tecnologias'}</span><ul><li>iOS</li><li>Swift</li><li>UIKit</li><li>SpriteKit</li></ul></div>
     <section className="orbeat-contributions" ref={details} tabIndex={-1} aria-labelledby="orbeat-contributions-title">
-      <div>
-        <h3 id="orbeat-contributions-title">{en ? 'My contributions' : 'Minha participação'}</h3>
-        <p>{en ? 'Aug–Sep 2025' : 'Ago–set 2025'} · Swift, UIKit {en ? 'and' : 'e'} SpriteKit</p>
+      <div className="orbeat-section-intro">
+        <p className="orbeat-kicker">{en ? 'My contributions · Aug–Sep 2025' : 'Minha participação · Ago–set 2025'}</p>
+        <h3 id="orbeat-contributions-title">{en ? 'From concept to gameplay.' : 'Do conceito à experiência de jogo.'}</h3>
+        <p>{en ? 'I helped the team organize the work, composed the soundtrack and developed the home screen. My contributions brought together planning, interface and the game’s sound identity.' : 'Ajudei a equipe a organizar o trabalho, compus a trilha e desenvolvi a tela principal. Minha participação reuniu planejamento, interface e a identidade sonora do jogo.'}</p>
       </div>
       <dl>{contributions.map(([pt,title,copy,english]) => <div key={pt}>
         <dt>{en ? title : pt}</dt><dd>{en ? english : copy}</dd>

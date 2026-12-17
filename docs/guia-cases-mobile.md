@@ -34,7 +34,7 @@ Arquivos de referência: `src/app/previa/orbeat-case.tsx`, `src/app/previa/orbea
 - Gere uma versão web compatível, com resolução adequada, H.264, `yuv420p`, `faststart` e sem áudio quando o som não for parte do case. Gere um poster do trecho mais representativo. Confirme início, meio e último quadro do arquivo final.
 - Ofereça reprodução e pausa por botão acessível. Use barra de progresso quando o visitante se beneficiar de avançar no fluxo. Autoplay deve ser silencioso, inline e respeitar `prefers-reduced-motion`. Não deixe o vídeo iniciar com tela pouco informativa.
 - Após a abertura, apresentar as tecnologias do app, como referência selecionada em Orbeat e aplicada também em Moody e Flipp.
-- Usar revelações progressivas dos títulos, textos e imagens durante a rolagem dentro do case, respeitando movimento reduzido e mantendo o conteúdo acessível. `case-motion.ts` e `case-motion.css` compartilham esse comportamento em Moody e Flipp. Texturas e superfícies líquidas devem seguir a paleta do app, com intensidade discreta.
+- Usar revelações progressivas dos títulos, textos e imagens durante a rolagem dentro do case, respeitando movimento reduzido e mantendo o conteúdo acessível. `case-motion.ts` e `case-motion.css` compartilham esse comportamento em Moody, Flipp e Orbeat. Texturas e superfícies líquidas devem seguir a paleta do app, com intensidade discreta.
 - Entradas devem ser breves e discretas. Teste a página com movimento normal e reduzido. O movimento reforça a continuidade da vitrine ao case e a leitura das seções.
 
 ## Como trabalhar com GPT-6.1 médio
@@ -60,3 +60,8 @@ Use `rg` para localizar código e assets, `ffmpeg` e `ffprobe` para examinar e p
 - [ ] O build exporta a mídia, as verificações pertinentes passam e Micael pode abrir uma prévia pequena para avaliar antes de expandir o projeto.
 
 **Regra final:** use este guia para repetir a qualidade do método. A composição final e os textos de cada case dependem do próprio aplicativo e do feedback de Micael.
+
+
+## Estrutura harmonizada dos três cases
+
+Orbeat, Flipp e Moody apresentam abertura com texto e mídia, faixa de tecnologias com uma única divisória superior, introdução em duas colunas e contribuições em linhas com título/descrição. No celular, as colunas se empilham. O Orbeat preserva preto, branco, órbitas, gameplay e trilha sonora; a estrutura compartilhada não exige repetir a decoração dos outros apps. As revelações utilizam `useCaseReveal`, com alternativa de movimento reduzido. Não repetir linhas imediatamente abaixo da faixa e acima da primeira seção. O fundo do Flipp mantém textura discreta, sem curvas; os créditos encerram o Moody sem links de histórico.
