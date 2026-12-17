@@ -1,0 +1,60 @@
+# Guia para criar os próximos cases mobile
+
+**Estado:** padrão de apresentação aprovado por Micael nos cases Orbeat e Flipp. Este guia prepara a execução com GPT-6.1 em raciocínio médio. **Não transforma decisões específicas desses dois apps em regras de identidade para os demais.**
+
+## O resultado que Micael aprovou
+
+Uma página que abre a partir do ícone do app na vitrine do iPhone, ocupa a janela inteira e apresenta o projeto com impacto, leitura clara e mídia real. Orbeat e Flipp compartilham a estrutura de navegação e a escala visual, mas cada um tem cores, atmosfera, conteúdo e tratamento de mídia próprios.
+
+Arquivos de referência: `src/app/previa/orbeat-case.tsx`, `src/app/previa/orbeat-case.css`, `src/app/previa/flipp-case.tsx`, `src/app/previa/flipp-case.css`, `src/app/previa/phone-cases.ts` e `src/app/previa/phone-launch.tsx`. Abra a versão renderizada de ambos. O código explica medidas e comportamento; a captura revela composição, ritmo e problemas de aparência.
+
+## Antes de desenhar
+
+1. Leia `docs/memoria-do-projeto.md`, `docs/requirements.md`, `AGENTS.md` e a direção visual original em `instrucoesProjeto/`. Preserve as decisões atuais e identifique hipóteses e pendências. A aprovação de Orbeat e Flipp cobre o padrão dos cases, não o restante do site.
+2. Inspecione todos os materiais do novo app. Liste imagens, ícone, vídeo e áudio com tamanho, dimensões, duração e formato. Faça uma folha de contato dos quadros do vídeo para ver o fluxo inteiro. Abra ao menos uma imagem de cada tipo.
+3. Consulte o repositório do aplicativo no GitHub, quando disponível. Leia o README, modelos, telas principais, commits e histórico de versões. Escreva uma tabela de fatos com três colunas: afirmação, fonte e grau de certeza. Confirme com Micael qualquer autoria, resultado ou papel que o código e os materiais não estabeleçam.
+4. Identifique uma frase central para o projeto, o papel real de Micael, três a cinco contribuições demonstráveis, o fluxo de uso mais revelador e a identidade visual do app. Inclua pesquisa, organização e solução de problemas somente quando houver evidência concreta. Flipp declara autoria integral porque Micael a confirmou. Orbeat apresenta contribuições específicas de equipe.
+5. Compare o novo material com os dois cases no navegador. Anote diferenças concretas de largura do título, equilíbrio entre texto e mídia, cor, peso visual, espaçamento e movimento. Use essas diferenças para escolher o tratamento do novo app.
+
+## Estrutura e composição
+
+- Mantenha a abertura pelo ícone e a expansão gerenciada por `phone-launch.tsx`. Registre o case em `phone-cases.ts`. Preserve fechamento, histórico do navegador, foco e retorno à vitrine.
+- Use uma barra superior legível com **Projetos** à esquerda e uma ação útil à direita quando existir, como App Store. No mobile, respeite a área segura.
+- A primeira tela usa um título grande e característico, uma descrição curta do produto e do papel de Micael, e a demonstração principal. No desktop, o padrão é texto à esquerda e mídia à direita. No celular, empilhe texto e mídia sem reduzir a legibilidade da tela do app.
+- A hero deve respirar. Como referência de escala, os cases usam conteúdo até `min(84%, 1380px)`, título até cerca de `12.55vw` e descrição de `18–29px`. Esses valores são pontos de partida, não uma receita fixa.
+- Após a hero, explique o que o app faz e depois o trabalho de Micael. Use imagens reais para mostrar funções que o vídeo não comunica bem. Evite repetir o mesmo texto em título, legenda e parágrafo.
+- Preserve a hierarquia tipográfica, o alinhamento e as divisórias discretas entre contribuições. Adapte quantidade e ordem das seções à história do app. Não acrescente uma seção só para preencher o modelo.
+- Extraia cores do ícone e das telas. Defina fundo, texto, tom secundário, destaque, divisórias e foco com contraste legível. Flipp usa creme, marrom e dourado; Orbeat usa preto, branco e cinzas. O próximo app deve ter linguagem própria dentro dessa família de cases.
+- Use decoração apenas quando ela apoiar o produto. Os anéis do Orbeat ecoam a jogabilidade. O halo do Flipp retoma sua cor quente e emoldura a leitura. Não copie nenhum deles automaticamente.
+
+## Mídia e movimento
+
+- O vídeo deve mostrar um fluxo com começo, ação e desfecho. Preserve detalhes importantes em escala mobile. Escolha a sequência após assistir à gravação e à folha de contato, não apenas pela duração.
+- Remova da exibição trechos com Central de Controle, notificações, esperas, toque acidental e informação de sistema que distraia. Corte ou recorte o vídeo mantendo as telas essenciais. No Flipp, a gravação passou a mostrar biblioteca, escolha e ajustes do livro, leitura e conclusão.
+- Gere uma versão web compatível, com resolução adequada, H.264, `yuv420p`, `faststart` e sem áudio quando o som não for parte do case. Gere um poster do trecho mais representativo. Confirme início, meio e último quadro do arquivo final.
+- Ofereça reprodução e pausa por botão acessível. Use barra de progresso quando o visitante se beneficiar de avançar no fluxo. Autoplay deve ser silencioso, inline e respeitar `prefers-reduced-motion`. Não deixe o vídeo iniciar com tela pouco informativa.
+- Entradas devem ser breves e discretas. Teste a página com movimento normal e reduzido. O movimento reforça a continuidade da vitrine ao case e a leitura das seções.
+
+## Como trabalhar com GPT-6.1 médio
+
+Divida a execução em ciclos pequenos para manter o contexto claro:
+
+1. **Inventário e evidências.** Leia apenas os arquivos necessários, crie a folha de contato e registre o que foi comprovado. Apresente um resumo curto com proposta de identidade e fluxo.
+2. **Primeira dobra.** Implemente a hero e a mídia principal. Abra no navegador em desktop e celular. Capture ambas. Compare lado a lado com Orbeat ou Flipp e corrija escala, alinhamento, respiro, paleta e legibilidade antes de avançar.
+3. **Narrativa.** Escreva o conteúdo a partir da tabela de fatos. Monte as seções restantes, revise o português e o inglês e confira que cada imagem apoia a afirmação ao lado.
+4. **Interações.** Confira abertura pelo ícone, fechar, voltar do navegador, links, vídeo, rolagem, teclado, toque e movimento reduzido.
+5. **Entrega.** Rode o build estático do projeto e os testes exigidos. Confira que os arquivos de mídia entram no export. Faça uma última captura em tamanho desktop e mobile e compare com a primeira prévia. Sinalize ao agente GitHub os arquivos e verificações para commit e push na feature.
+
+Use `rg` para localizar código e assets, `ffmpeg` e `ffprobe` para examinar e preparar vídeos, `view_image` para inspecionar quadros e capturas, GitHub para conferir fatos, e Playwright ou o navegador para verificar a página de verdade. Não conclua qualidade visual a partir de build e testes. Se uma ferramenta falhar, use a alternativa disponível e registre o limite da verificação.
+
+## Checklist de aceite do case
+
+- [ ] O conteúdo representa o app real e separa fatos confirmados de hipóteses.
+- [ ] O papel de Micael está claro, específico e sustentado por código, histórico ou confirmação dele.
+- [ ] A composição conversa com Orbeat e Flipp e respeita as cores e a personalidade do novo app.
+- [ ] A primeira tela está equilibrada em desktop e celular, sem cortes, sobreposição ou rolagem horizontal.
+- [ ] Vídeo, poster e imagens foram inspecionados visualmente. O vídeo mostra um fluxo compreensível e encerra em um quadro adequado.
+- [ ] Português e inglês, links, controles, retorno à vitrine e movimento reduzido funcionam.
+- [ ] O build exporta a mídia, as verificações pertinentes passam e Micael pode abrir uma prévia pequena para avaliar antes de expandir o projeto.
+
+**Regra final:** use este guia para repetir a qualidade do método. A composição final e os textos de cada case dependem do próprio aplicativo e do feedback de Micael.
