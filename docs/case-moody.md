@@ -1,6 +1,6 @@
 # Moody — evidências e prévia
 
-Estado: implementação em `feat/Moody`, baseada em `feature/projetosApp`. Direção visual em avaliação por Micael; build e capturas não representam aprovação.
+Estado: implementação em `feat/Moody`, baseada em `feature/projetosApp`. Composição inicial elogiada por Micael; revisão de movimento e materialidade solicitada após sua avaliação.
 
 ## Fatos e autoria
 
@@ -29,7 +29,7 @@ Renderizados Orbeat e Flipp em 1440 × 900. Ambos usam título grande à esquerd
 
 Abertura e fechamento reutilizam o fluxo existente; a entrada própria é breve, com movimento desativado sob preferência reduzida. Sem vídeo fornecido, não se simula uma gravação. A transição herdada da vitrine mantém o ícone como ponto inicial, enquanto o conteúdo expandido ressalta a plataforma macOS.
 
-Primeira dobra apresentada em prévia local, com pergunta sobre proporção de mídia. Capturas em `/private/tmp/moody.png` e `/private/tmp/moody-mobile.png`. Aprovação visual pendente.
+Primeira dobra apresentada em prévia local, com pergunta sobre proporção de mídia. Capturas em `/private/tmp/moody.png` e `/private/tmp/moody-mobile.png`. Composição inicial avaliada positivamente; ajustes registrados abaixo.
 
 ## Verificação da entrega
 
@@ -38,4 +38,15 @@ Primeira dobra apresentada em prévia local, com pergunta sobre proporção de m
 - `node --test tests/browser/moody-case.test.mjs`: 3 testes passaram em Chromium. Abertura por teclado/ícone, Escape, restauração de foco, histórico, preferência normal/reduzida, inglês, imagens e redimensionamento.
 - `npm run build:pages`: export estático concluído, incluindo os sete WebPs do Moody nos dois idiomas.
 - Capturas finais em desktop 1440 × 900 e celular 393 × 852, sem rolagem horizontal. Corrigida cor de título herdada de estilos globais para manter contraste no fundo escuro.
-- Limite: verificação em navegador de computador com viewport mobile, sem teste em aparelho físico. As artes fornecidas para inglês mantêm rótulos de interface em português; os textos de apresentação e da página têm inglês. Sem aprovação visual recebida até esta entrega.
+- Limite: verificação em navegador de computador com viewport mobile, sem teste em aparelho físico. As artes fornecidas para inglês mantêm rótulos de interface em português; os textos de apresentação e da página têm inglês. Avaliação inicial posterior: Micael gostou da composição e solicitou os ajustes abaixo.
+
+
+## Revisão após feedback de Micael
+
+- Preservada a composição inicial. O bloco laranja dos créditos era um vazamento de `.ios footer`; os estilos do rodapé principal agora se restringem a `footer#contato`. Créditos do case permanecem compactos e sem fundo laranja.
+- Moody e Flipp compartilham revelações graduais de títulos, textos, contribuições e imagens ao entrarem na área de rolagem do próprio case. A preferência reduzida mantém todo o conteúdo legível e interrompe o movimento ambiente, inclusive se alterada durante a visita.
+- Tecnologias apresentadas imediatamente após a abertura em ambos os cases, conforme o aspecto selecionado em Orbeat. Removida a repetição da stack ao final.
+- Fundo com curvas translúcidas, brilho contido e granulação estática; cinza no Moody e creme/dourado no Flipp. Camadas decorativas não capturam cliques. A alternativa de transparência reduzida desativa essas camadas.
+- Wallpaper dentro do aparelho: imagem estática de iOS 26, introduzida em `722fe64`. Fundo animado externo: `phone-light.tsx`, commit `f5e358a`. Alternativa de tinta líquida: `phone-ink.tsx`, commits `2285614` e `81f5c43`, acessível com `?iphone=1&fundo=tinta`. Ambos já estavam em `feature/projetosApp` e `feat/Moody`; não foi encontrada uma versão animada distinta do wallpaper interno. Micael pode comparar a alternativa para confirmar se é a lembrada.
+- Usuário solicitou unificação em `feature/projetosApp` ao finalizar Moody; integração limitada a essa branch, preservando develop e main.
+- Verificação da revisão: 7 testes de navegador passaram (4 de polish e 3 de navegação); capturas desktop/mobile revistas e ausência do bloco laranja confirmada visualmente.

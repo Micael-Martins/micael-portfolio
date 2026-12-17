@@ -33,6 +33,8 @@ Arquivos de referência: `src/app/previa/orbeat-case.tsx`, `src/app/previa/orbea
 - Remova da exibição trechos com Central de Controle, notificações, esperas, toque acidental e informação de sistema que distraia. Corte ou recorte o vídeo mantendo as telas essenciais. No Flipp, a gravação passou a mostrar biblioteca, escolha e ajustes do livro, leitura e conclusão.
 - Gere uma versão web compatível, com resolução adequada, H.264, `yuv420p`, `faststart` e sem áudio quando o som não for parte do case. Gere um poster do trecho mais representativo. Confirme início, meio e último quadro do arquivo final.
 - Ofereça reprodução e pausa por botão acessível. Use barra de progresso quando o visitante se beneficiar de avançar no fluxo. Autoplay deve ser silencioso, inline e respeitar `prefers-reduced-motion`. Não deixe o vídeo iniciar com tela pouco informativa.
+- Após a abertura, apresentar as tecnologias do app, como referência selecionada em Orbeat e aplicada também em Moody e Flipp.
+- Usar revelações progressivas dos títulos, textos e imagens durante a rolagem dentro do case, respeitando movimento reduzido e mantendo o conteúdo acessível. `case-motion.ts` e `case-motion.css` compartilham esse comportamento em Moody e Flipp. Texturas e superfícies líquidas devem seguir a paleta do app, com intensidade discreta.
 - Entradas devem ser breves e discretas. Teste a página com movimento normal e reduzido. O movimento reforça a continuidade da vitrine ao case e a leitura das seções.
 
 ## Como trabalhar com GPT-6.1 médio

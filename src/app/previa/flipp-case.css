@@ -347,9 +347,6 @@
   .flipp-media {
     animation: flipp-arrive 0.6s ease-out both;
   }
-  .flipp-work-row[data-visible="true"] {
-    animation: flipp-arrive 0.7s ease-out both;
-  }
 }
 @keyframes flipp-arrive {
   from {
@@ -357,3 +354,5 @@
     transform: translateY(12px);
   }
 }
+
+.flipp-case { position:relative;isolation:isolate;--liquid-edge:#b1956224;--liquid-light:#ffffff85;--liquid-shade:#cfa45310;--case-divider:#b1956240;--case-chip:#ffffff38; }

@@ -179,7 +179,7 @@
 .ios .journey strong{display:block;font-size:clamp(29px,3.65vw,84px);letter-spacing:-.055em}
 .ios .journey li:last-child{padding-bottom:1rem}
 .ios .journey p,.ios .journey small{color:var(--dim);font-size:clamp(16px,1.29vw,24px)}
-.ios footer{display:flex;flex-direction:column;justify-content:space-between;min-height:90svh;perspective:1200px;text-align:center;border-radius:var(--round) var(--round) 0 0;color:var(--coal);background:var(--orange);padding-block:15svh 5svh}
+.ios footer#contato{display:flex;flex-direction:column;justify-content:space-between;min-height:90svh;perspective:1200px;text-align:center;border-radius:var(--round) var(--round) 0 0;color:var(--coal);background:var(--orange);padding-block:15svh 5svh}
 .ios .invitation{margin:auto 0}
 .ios .invitation h2{font-size:clamp(72px,10.15vw,240px)}
 .ios .invitation h2 span{color:white}
@@ -376,7 +376,7 @@ html[data-intro-active] .ios .sound-toggle:hover{background:white}
 .ios .show-work {right:var(--edge-right)}
 .ios .bio-line,.ios .show-work {bottom:max(5.8svh,calc(16px + var(--safe-bottom)))}
 .ios .drop {bottom:max(5.8svh,calc(12px + var(--safe-bottom)))}
-.ios footer {padding-bottom:calc(5svh + var(--safe-bottom))}
+.ios footer#contato {padding-bottom:calc(5svh + var(--safe-bottom))}
 .ios .close {top:calc(22px + var(--safe-top));right:var(--edge-right)}
 .ios .sheet-inner {
   padding-top:calc(85px + var(--safe-top));

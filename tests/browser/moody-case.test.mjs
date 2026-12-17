@@ -41,6 +41,7 @@ test('Moody uses English copy and assets and handles a resized deep link',async(
   assert.match(await page.locator('.moody-meta').innerText(),/Made for macOS/);
   assert.match(await page.locator('.moody-lead').innerText(),/main front-end developer/);
   await page.locator('.moody-team').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.moody-case img')].every(img=>img.complete&&img.naturalWidth>0));
   assert.equal(await page.locator('.moody-case img').evaluateAll(images=>images.every(img=>img.complete&&img.naturalWidth>0&&img.src.includes('/moody/en-'))),true);
   await page.setViewportSize({width:715,height:393});
   assert.equal(await page.locator('.moody-case').evaluate(el=>el.scrollWidth<=el.clientWidth),true);

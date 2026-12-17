@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, Pause, Play } from "lucide-react";
 import { asset } from "./asset";
 import { projectById } from "./catalog";
 import "./flipp-case.css";
+import {useCaseReveal} from "./case-motion";
 
 const store = projectById("flipp").url;
 
@@ -47,6 +48,8 @@ export default function FlippCase({
   en: number;
   onClose: () => void;
 }) {
+  const root=useRef<HTMLElement>(null);
+  useCaseReveal(root,en);
   const video = useRef<HTMLVideoElement>(null);
   const details = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -63,27 +66,9 @@ export default function FlippCase({
     motion.addEventListener("change", update);
     return () => motion.removeEventListener("change", update);
   }, []);
-  useEffect(() => {
-    const root = details.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-visible", "true");
-            observer.unobserve(entry.target);
-          }
-        }),
-      { root: root.closest(".flipp-case"), threshold: 0.1 },
-    );
-    root
-      .querySelectorAll(".flipp-work-row")
-      .forEach((row) => observer.observe(row));
-    return () => observer.disconnect();
-  }, []);
   return (
-    <article className="flipp-case">
+    <article className="flipp-case" ref={root}>
+      <div className="case-liquid" aria-hidden="true"><i/><i/><i/></div>
       <header className="flipp-controls">
         <button onClick={onClose}>
           <ArrowLeft size={19} />
@@ -193,6 +178,7 @@ export default function FlippCase({
           </figcaption>
         </figure>
       </div>
+      <div className="case-tech"><span>{en?"Technologies":"Tecnologias"}</span><ul><li>iOS</li><li>SwiftUI</li><li>SwiftData</li></ul></div>
       <section
         className="flipp-details"
         ref={details}
@@ -262,9 +248,7 @@ export default function FlippCase({
             </div>
           ))}
         </dl>
-        <p className="flipp-stack">
-          SwiftUI <span /> SwiftData <span /> iOS
-        </p>
+
       </section>
     </article>
   );

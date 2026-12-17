@@ -75,3 +75,6 @@
  .moody-hero-media { animation-delay:.1s; }
  @keyframes moody-arrive { from { opacity:0; translate:0 16px; } }
 }
+
+.moody-case { position:relative;isolation:isolate;--liquid-edge:#ffffff12;--liquid-light:#c2c6d00d;--liquid-shade:#06060833;--case-divider:#ffffff22;--case-chip:#ffffff06; }
+.ios .moody-team { min-height:0;text-align:left;border-radius:0;background:transparent;color:inherit;perspective:none; }
