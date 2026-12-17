@@ -141,7 +141,7 @@ export default function PhoneLaunch({en,section,busy}: {
             if(status!=='project') {player.pause();return;}
             musicFade=animate(0,1,{duration:1.2,onUpdate:v=>{player.volume=v;}});
           }).catch(()=>{player.volume=1;});
-        },4000);
+        },2000);
       }
       requestAnimationFrame(()=>{if(status==='project')modal.querySelector('button')?.focus({preventScroll:true});});
     }
