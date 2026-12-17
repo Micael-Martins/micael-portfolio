@@ -74,6 +74,12 @@ export default function PhoneProjects({en}:{en:number}) {
       document.addEventListener('visibilitychange',resume);
       const motionMedia=gsap.matchMedia();
       motionMedia.add('(prefers-reduced-motion:no-preference)',()=>{
+        // Reveal the device as the section enters the viewport. Finish this
+        // phase before the existing rotation starts at top 30%.
+        const entrance=gsap.fromTo(host.querySelector('.phone-studio'),
+          {opacity:0,y:64}, {opacity:1,y:0,ease:'none',scrollTrigger:{
+            trigger:host,start:'top 95%',end:'top 30%',scrub:true,
+          }});
         const update=(value:number)=>{
           progress.current=value;
           light.style.setProperty('--turn',String(value));
@@ -81,7 +87,7 @@ export default function PhoneProjects({en}:{en:number}) {
         };
         const scroll=ScrollTrigger.create({trigger:host,start:'top 30%',end:'top -65%',onUpdate:self=>update(self.progress)});
         update(scroll.progress);
-        return ()=>{scroll.kill();update(1);};
+        return ()=>{entrance.revert();scroll.kill();update(1);};
       });
       return ()=>{
         alive=false;visible.disconnect();load.disconnect();motionMedia.revert();

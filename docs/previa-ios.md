@@ -61,3 +61,13 @@ Fontes consultadas
 - https://fantinel.dev/blog/safari-floating-url-bar-background
 
 A conferência em iPhone com Safari permanece pendente.
+
+## Entrada do dispositivo ao alcançar a tela · 17/12/2026
+
+Prévia solicitada por Micael a partir de captura no Safari: o topo do aparelho já aparecia abaixo das tecnologias, ainda imóvel e opaco, antes do início do giro. A nova fase revela o conjunto do dispositivo, incluindo tela e sombra, com opacidade de 0 a 1 e aproximação vertical de 64 px a 0 conforme a seção passa de 95% para 30% da viewport. A rotação existente começa no fim dessa fase. Ao subir, a entrada reverte com o scroll.
+
+Aplicação restrita ao desktop com movimento normal. No mobile e com movimento reduzido, a home permanece visível sem essa entrada. Trocar a preferência ou redimensionar remove os estilos da animação. As linhas laranjas e o percurso do giro permanecem existentes; esta prévia não restaura nem amplia o deslocamento vertical interno do modelo.
+
+Teste de regressão reproduziu o estado anterior (opacidade 1 antes do giro) e passou após a alteração. Verificados progresso intermediário, sequência entrada/giro, reversão, movimento reduzido dinâmico e mobile; os testes dos três cases também passaram. Build estático e lint passaram. Capturas em Chromium mostram entrada parcial e aparelho totalmente revelado antes do giro. Avaliação visual final pendente de Micael.
+
+No WebKit automático, o fade intermediário também foi confirmado após evento real de rolagem (aproximadamente 46% de opacidade e 34 px de aproximação no ponto amostrado). A cena 3D não pôde ser validada completamente nesse motor automatizado; o giro e a projeção foram conferidos em Chromium. A validação no Safari real permanece com Micael.
