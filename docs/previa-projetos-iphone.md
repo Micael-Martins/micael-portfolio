@@ -42,3 +42,9 @@ Prévia feita com GPT-6.3 Astra. A sessão não informa o nível de raciocínio 
 A mesma home serve ao 3D e à alternativa em HTML. A expansão usa o plano da tela até sair da moldura, quando a Dynamic Island perde opacidade. Nas capturas do WebKit, a perspectiva aplicada ao HTML divergiu do WebGL. Nesse navegador, uma câmera ortográfica mantém o alinhamento com menos perspectiva durante o giro. No Chromium, a câmera mantém a perspectiva.
 
 Build, lint, 12 testes do projeto e quatro cenários de navegador em cada motor passaram. Foram comparadas capturas da home e do Flipp! de frente e inclinados. A revisão incluiu a troca entre desktop e 393 × 852 simulados. O preenchimento das áreas seguras no Safari do iPhone ainda precisa ser visto em aparelho real. A sequência mobile de ligar a tela e a integração de outros apps continuam para depois.
+
+## Experimento de tinta
+
+Micael gostou das ondas de `f5e358a` e do tamanho, da correção da sobreposição, da curvatura e da Dynamic Island. A prévia original permanece em `/previa?iphone=1#projetos`.
+
+Na comparação visual, o fundo original tem várias linhas finas, frias e translúcidas que oscilam juntas. Na primeira tela do site, o cursor deixa um traço laranja opaco atrás do retrato. Ele varia de espessura com a velocidade, tem pontas redondas e convive com uma órbita fina. A abertura também usa uma silhueta líquida. A alternativa em `/previa?iphone=1&fundo=tinta#projetos` experimenta esse gesto atrás do iPhone. A escolha entre os fundos continua aberta.

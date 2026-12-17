@@ -1,3 +1,5 @@
+import PhoneInk from './phone-ink';
+
 // A family of curves shares the same crossing behind the phone. The spacing
 // opens out towards the edges, like the folds in the home wallpaper.
 function contour(t: number) {
@@ -6,6 +8,8 @@ function contour(t: number) {
 }
 
 export default function PhoneLight() {
+  // PhoneProjects is mounted after hydration for the opt-in iPhone preview.
+  if(new URLSearchParams(location.search).get('fundo')==='tinta')return <PhoneInk/>;
   return <div className="phone-light" aria-hidden>
     <svg viewBox="0 0 1600 900" preserveAspectRatio="none" fill="none">
       <defs>
