@@ -16,9 +16,7 @@ import './phone.css';
 function AppHome({en}:{en:number}) {
   return <div className="phone-home" style={{backgroundImage:'url("'+asset('iphone/wallpaper.webp')+'")'}}>
     <div className="phone-island" aria-hidden/>
-    <div className="phone-home-heading"><span>{en?'Projects':'Projetos'}</span>
-      <p>{en?'Open Flipp! in this preview.':'Abra o Flipp! nesta prévia.'}</p>
-    </div>
+    <div className="phone-home-heading"><span>{en?'Projects':'Projetos'}</span></div>
     <ul className="phone-grid">
       {phoneApps.map(app=>{
         const art=<><span className="app-face" style={{'--tint':app.color} as CSSProperties}>

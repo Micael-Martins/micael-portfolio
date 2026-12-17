@@ -62,10 +62,9 @@
 .phone-home::before {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0b174544,transparent 53%)}
 .phone-island {position:absolute;width:27%;height:3.1%;top:1.6%;left:36.5%;border-radius:100px;background:#111214}
 .phone-home-heading {
-  position:relative;margin:37% 7.7% 5%;line-height:1.22;text-align:center;
+  position:relative;width:84%;margin:37% auto 5%;line-height:1.22;text-align:left;
 }
-.phone-home-heading>span {font-size:8.7cqw;font-weight:700;letter-spacing:-.045em}
-.phone-home-heading p {font-size:3.6cqw;margin-top:.35em;font-weight:600}
+.phone-home-heading>span {font-size:9.57cqw;font-weight:700;letter-spacing:-.045em}
 .phone-grid {
   position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   align-items:start;gap:4.8cqw 1cqw;list-style:none;
@@ -111,10 +110,10 @@
   .phone-title,.phone-instruction,.phone-home-line,.phone-island,.phone-studio::before {display:none}
   .phone-studio,.phone-fallback,.phone-home {width:100%;height:100%;margin:0;border-radius:0;max-width:none}
   .phone-fallback {transform:none;padding:0;box-shadow:none;aspect-ratio:auto}
-  .phone-home-heading {margin:0;padding:calc(max(env(safe-area-inset-top),22px) + clamp(52px,11svh,100px)) 7% 5%}
-  .phone-home-heading>span {font-size:clamp(30px,8vw,45px)}
-  .phone-home-heading p {font-size:clamp(14px,3.6vw,18px)}
-  .phone-grid {width:min(84%,360px,calc(100% - var(--safe-left) - var(--safe-right)));padding:clamp(14px,3svh,24px);row-gap:clamp(12px,2.8svh,22px);border-radius:clamp(24px,8vw,36px)}
+  .phone-home-heading,.phone-grid {width:min(84%,360px,calc(100% - var(--safe-left) - var(--safe-right)))}
+  .phone-home-heading {margin:0 auto;padding:calc(max(env(safe-area-inset-top),22px) + clamp(52px,11svh,100px)) 0 5%}
+  .phone-home-heading>span {font-size:clamp(33px,8.8vw,49.5px)}
+  .phone-grid {padding:clamp(14px,3svh,24px);row-gap:clamp(12px,2.8svh,22px);border-radius:clamp(24px,8vw,36px)}
   .app-face {width:clamp(44px,min(15vw,10svh),68px)}
   .app-caption {font-size:clamp(11px,3vw,16px)}
 }
