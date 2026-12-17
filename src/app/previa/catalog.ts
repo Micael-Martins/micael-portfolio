@@ -5,7 +5,7 @@ export type Project = {
   id: string;
   name: string;
   year: number;
-  groups: ReadonlyArray<'iOS' | 'iPadOS' | 'React Native'>;
+  groups: ReadonlyArray<'iOS' | 'iPadOS' | 'macOS' | 'React Native'>;
   tech: string;
   techEn?: string;
   url?: string;
@@ -27,6 +27,14 @@ function defineProjects<const Id extends string>(items: (Project & { id: Id })[]
 }
 
 const entries = defineProjects([
+  {
+    id: 'moody', name: 'Moody', year: 2026, groups: ['macOS'], tech: 'macOS · SwiftUI · SwiftData',
+    url: github('Ph-Alves/Challenge15'), color: '#1c1c1e', symbol: ListChecks,
+    icon: 'moody/icon.webp', screens: ['moody/pt-1.webp','moody/pt-3.webp','moody/pt-4.webp'], wide: true,
+    summary: ['Ambientes personalizados para cada momento no Mac, com modos de uso, atalhos e acompanhamento do tempo.', 'Personalized environments for every moment on the Mac, with usage modes, shortcuts and time tracking.'],
+    contribution: ['Fui o principal desenvolvedor de front-end e desenvolvi a feature de cálculo de tempo, do modelo de dados aos gráficos diários e semanais.', 'I was the main front-end developer and built the time calculation feature, from the data model to daily and weekly charts.'],
+    team: 'Débora Cristina, Júlia Clovandi, Paulo Henrique, Paulo Marinho',
+  },
   {
     id: 'flipp', name: 'Flipp!', year: 2025, groups: ['iOS'], tech: 'iPhone · iOS',
     url: 'https://apps.apple.com/br/app/flipp/id6746952518', color: '#ffdc84', symbol: BookOpen,
@@ -98,8 +106,9 @@ export const events = [
 ] satisfies Array<{date:string; title:Copy; description:Copy; projectIds:ProjectId[]}>;
 
 
-// The isolated study presents seven icons; only Flipp! has the new launch sequence.
+// Projects share the launch sequence while keeping their own case identity.
 export const phoneApps = [
+  projectById('moody'),
   { ...projectById('flipp'), icon: 'iphone/flipp.webp' },
   projectById('yadda'),
   { id: 'orbeat', name: 'Orbeat', color: '#a0efd9', icon: 'iphone/orbeat.webp', symbol: Music2 },

@@ -24,6 +24,7 @@ try {
   }
   for (const file of files) copy('public/previa/' + file);
   copy('public/previa/iphone');
+  copy('public/previa/moody');
   writeFileSync(join(stage, 'src/app/page.tsx'), `
     import Portfolio, { metadata as preview } from './previa/page';
     export const metadata = { ...preview, robots: { index: true, follow: true } };

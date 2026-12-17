@@ -17,7 +17,7 @@ test('catalog has stable unique links, bilingual copy and available media', () =
     }
     if (p.screens) assert.ok(p.screens.length, p.id);
     for (const file of [p.icon, ...(p.screens ?? [])].filter(Boolean)) {
-      assert.match(file, /^[\w.-]+\.(png|webp|jpe?g|avif)$/i);
+      assert.match(file, /^(?:[\w-]+\/)*[\w.-]+\.(png|webp|jpe?g|avif)$/i);
       assert.ok(existsSync('public/previa/' + file), file);
     }
   }

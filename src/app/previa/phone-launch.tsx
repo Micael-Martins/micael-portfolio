@@ -218,7 +218,7 @@ export default function PhoneLaunch({en,section,busy}: {
       } else void dismiss();
     }
     function click(e:MouseEvent) {
-      const link=e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-phone-app], a[href="#app-flipp"]') : null;
+      const link=e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-phone-app], a[href="#app-flipp"], a[href="#app-moody"]') : null;
       if(!link || e.button!==0 || e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       const id=findPhoneCase(link.hash.slice(5));
       if(!id)return;

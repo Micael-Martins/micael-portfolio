@@ -103,8 +103,8 @@ export function Details({en}: {en:number}) {
 
   useEffect(()=>{
     function sync() {
-      const phoneFlipp = location.hash === '#app-flipp' && new URLSearchParams(location.search).get('iphone') === '1';
-      const found=!phoneFlipp ? projects.find(p=>'#app-'+p.id===location.hash) : undefined;
+      const customCase = ['#app-flipp', '#app-moody'].includes(location.hash) && new URLSearchParams(location.search).get('iphone') === '1';
+      const found=!customCase ? projects.find(p=>'#app-'+p.id===location.hash) : undefined;
       setSlide(0);
       setProject(found);
     }
