@@ -19,7 +19,7 @@ function AppHome({en}:{en:number}) {
     <div className="phone-home-heading"><span>{en?'Projects':'Projetos'}</span>
       <p>{en?'Open Flipp! in this preview.':'Abra o Flipp! nesta prévia.'}</p>
     </div>
-    <ul className="phone-grid grid grid-cols-4">
+    <ul className="phone-grid">
       {phoneApps.map(app=>{
         const art=<><span className="app-face" style={{'--tint':app.color} as CSSProperties}>
           {app.icon?<Photo file={app.icon}/>:<app.symbol aria-hidden strokeWidth={1.7}/>}
