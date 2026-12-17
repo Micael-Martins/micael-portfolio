@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { animate } from 'motion';
 import { ArrowLeft } from 'lucide-react';
-import { phoneApps, projectById } from './catalog';
+import { flushSync } from 'react-dom';
+import { phoneCases,findPhoneCase,type PhoneCaseId } from './phone-cases';
+import { asset } from './asset';
 import { Photo } from './gallery';
 
-const flipp = projectById('flipp');
-const launchIcon = phoneApps[0].icon!;
-const hash = '#app-' + flipp.id;
 type Phase = 'home' | 'opening' | 'project' | 'closing';
 
 function frame(rect: DOMRect, radius: number) {
@@ -23,6 +22,10 @@ export default function PhoneLaunch({en,section,busy}: {
   const island = useRef<HTMLDivElement>(null);
   const surface = useRef<HTMLDivElement>(null);
   const closeAction = useRef<() => void>(()=>{});
+  const audio = useRef<HTMLAudioElement>(null);
+  const [selected,setSelected] = useState<PhoneCaseId>('flipp');
+  const study = phoneCases[selected];
+  const CaseView = 'View' in study ? study.View : null;
   const [phase,setPhase] = useState<Phase>('home');
   useEffect(()=>{
     const modal = dialog.current!;
@@ -31,6 +34,8 @@ export default function PhoneLaunch({en,section,busy}: {
     const layer = plane.current!;
     const identity = new DOMMatrix().toFloat64Array();
     let projection:Float64Array|null = null;
+    const player = audio.current!;
+    let current:PhoneCaseId = 'flipp';
     let status:Phase = 'home';
     let source:HTMLElement|null = null;
     let ownedEntry = false;
@@ -42,11 +47,12 @@ export default function PhoneLaunch({en,section,busy}: {
     function set(next:Phase) {status=next;busy.current=next!=='home';setPhase(next);}
     function stop() {generation++;animation?.stop();}
     function homeButton() {
-      return section.current?.querySelector<HTMLElement>('[data-flipp]');
+      return section.current?.querySelector<HTMLElement>(`[data-phone-app=${current}]`);
     }
     function geometry() {
-      const home = homeButton()?.closest<HTMLElement>('.phone-home');
-      const icon = home?.querySelector<HTMLElement>('.app-face');
+      const button = homeButton();
+      const home = button?.closest<HTMLElement>('.phone-home');
+      const icon = button?.querySelector<HTMLElement>('.app-face');
       const island = home?.querySelector<HTMLElement>('.phone-island');
       if(!home || !icon || !island || getComputedStyle(home).visibility==='hidden')return null;
       const screen = home.getBoundingClientRect();
@@ -123,7 +129,16 @@ export default function PhoneLaunch({en,section,busy}: {
       set('project');
       requestAnimationFrame(()=>{if(status==='project')modal.querySelector('button')?.focus({preventScroll:true});});
     }
-    async function open(fromHome:boolean) {
+    async function open(id:PhoneCaseId,fromHome:boolean) {
+      current=id;
+      flushSync(()=>setSelected(id));
+      const study=phoneCases[id];
+      player.pause();
+      if('soundtrack' in study) {
+        const track=asset(study.soundtrack);
+        if(player.getAttribute('src')!==track)player.src=track;
+        void player.play().catch(()=>{});
+      }
       stop();
       const flight=generation;
       if(!modal.open) {
@@ -149,6 +164,8 @@ export default function PhoneLaunch({en,section,busy}: {
       stop();
       const flight=generation;
       const box=geometry();
+      player.pause();
+      if(player.readyState)player.currentTime=0;
       set('closing');
       if(box && !skipMotion && !reduced()){
         const start=frame(new DOMRect(panel.offsetLeft,panel.offsetTop,panel.offsetWidth,panel.offsetHeight),parseFloat(panel.style.borderRadius)||0);
@@ -170,24 +187,27 @@ export default function PhoneLaunch({en,section,busy}: {
     }
     function sync() {
       backPending=false;
-      if(location.hash===hash) {
-        if(status==='home'||status==='closing') void open(false);
+      const id=findPhoneCase(location.hash.replace(/^#app-/,''));
+      if(id && location.hash.startsWith('#app-')) {
+        if(status==='home'||status==='closing'||current!==id) void open(id,false);
       } else void dismiss();
     }
     function click(e:MouseEvent) {
-      const link=e.target instanceof Element ? e.target.closest<HTMLElement>('a[href="#app-flipp"]') : null;
+      const link=e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-phone-app], a[href="#app-flipp"]') : null;
       if(!link || e.button!==0 || e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const id=findPhoneCase(link.hash.slice(5));
+      if(!id)return;
       e.preventDefault();
       if(status!=='home')return;
       source=link;
       originScroll=window.scrollY;
       ownedEntry=true;
-      history.pushState({...history.state,phoneStudyLaunch:true},'',hash);
-      void open(link.hasAttribute('data-flipp'));
+      history.pushState({...history.state,phoneStudyLaunch:true},'',link.hash);
+      void open(id,link.hasAttribute('data-phone-app'));
     }
     closeAction.current=()=>{
       if(status==='closing'||status==='home'||backPending)return;
-      if(ownedEntry && history.state?.phoneStudyLaunch && location.hash===hash) {
+      if(ownedEntry && history.state?.phoneStudyLaunch && location.hash===`#app-${current}`) {
         backPending=true;
         history.back();
       } else {
@@ -211,8 +231,9 @@ export default function PhoneLaunch({en,section,busy}: {
     window.addEventListener('hashchange',sync);
     window.addEventListener('popstate',sync);
     window.addEventListener('resize',resize);
-    sync();
+    queueMicrotask(()=>{if(modal.isConnected)sync();});
     return ()=>{
+      player.pause();
       stop();
       document.removeEventListener('click',click);
       window.removeEventListener('hashchange',sync);
@@ -222,16 +243,17 @@ export default function PhoneLaunch({en,section,busy}: {
       busy.current=false;
     };
   },[busy,section]);
-  return <dialog className="phone-dialog" ref={dialog} aria-label={flipp.name} data-phase={phase}
+  return <dialog className="phone-dialog" ref={dialog} aria-label={study.name} data-project={selected} data-phase={phase}
     onCancel={e=>{e.preventDefault();closeAction.current();}}>
+    <audio ref={audio} loop preload="none"/>
     <div ref={plane} className="launch-plane">
-      <div className="launch-surface" style={{background:flipp.color}} ref={surface}>
-        <div className="launch-identity">
-          <div className="launch-icon"><Photo file={launchIcon}/></div>
-          {phase==='project' && <div className="launch-copy"><p>{flipp.tech}</p><h2>{flipp.name}</h2>
+      <div className="launch-surface" style={{background:study.color}} ref={surface}>
+        {phase==='project' && CaseView ? <CaseView en={en} audio={audio} onClose={()=>closeAction.current()}/> : <div className="launch-identity">
+          <div className="launch-icon"><Photo file={study.icon}/></div>
+          {phase==='project' && <div className="launch-copy"><p>{study.tech}</p><h2>{study.name}</h2>
             <button onClick={()=>closeAction.current()}><ArrowLeft size={18}/>{en?'Back to apps':'Voltar aos aplicativos'}</button>
           </div>}
-        </div>
+        </div>}
       </div>
       <div className="launch-island" ref={island} aria-hidden/>
     </div>

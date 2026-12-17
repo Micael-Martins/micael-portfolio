@@ -10,6 +10,7 @@ import { Photo } from './gallery';
 import { asset } from './asset';
 import type { PhoneSceneProps } from './phone-scene';
 import PhoneLight from './phone-light';
+import {findPhoneCase} from './phone-cases';
 import PhoneLaunch from './phone-launch';
 import './phone.css';
 
@@ -22,8 +23,8 @@ function AppHome({en}:{en:number}) {
         const art=<><span className="app-face" style={{'--tint':app.color} as CSSProperties}>
           {app.icon?<Photo file={app.icon}/>:<app.symbol aria-hidden strokeWidth={1.7}/>}
         </span><span className="app-caption">{app.name}</span></>;
-        return <li key={app.id}>{app.id==='flipp'
-          ? <motion.a href="#app-flipp" data-flipp whileTap={{scale:.92}} aria-label={en?'Open Flipp!':'Abrir Flipp!'}>{art}</motion.a>
+        return <li key={app.id}>{findPhoneCase(app.id)
+          ? <motion.a href={`#app-${app.id}`} data-phone-app={app.id} data-flipp={app.id==='flipp'?true:undefined} whileTap={{scale:.92}} aria-label={`${en?'Open':'Abrir'} ${app.name}`}>{art}</motion.a>
           : <span className="app-sample">{art}</span>}</li>;
       })}
     </ul>
