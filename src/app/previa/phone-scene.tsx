@@ -61,7 +61,12 @@ function Handset({screen, progress, redraw, onReady, onFail}: PhoneSceneProps) {
     };
   },[gl,scene,invalidate,redraw,onFail]);
 
-  useEffect(()=>()=>cancelAnimationFrame(firstFrame.current),[]);
+  useEffect(()=>()=>{
+    cancelAnimationFrame(firstFrame.current);
+    // Effect replay may cancel readiness after the first rendered frame.
+    // Allow the following mount/frame to notify the parent again.
+    notified.current=false;
+  },[]);
   useFrame(()=>{
     if (!rig.current) return;
     const t = progress.current;

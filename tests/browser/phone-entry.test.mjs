@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
+const engine=process.env.BROWSER==='webkit'?webkit:chromium;
 const base=process.env.PREVIEW_ORIGIN||'http://127.0.0.1:3007';
 
 test('phone fades in before the scroll-driven rotation and reverses on scroll up',async()=>{
- const browser=await chromium.launch();
+ const browser=await engine.launch();
  try {
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
   await page.goto(base+'/previa?iphone=1&fundo=tinta#sobre');
@@ -32,7 +33,7 @@ test('phone fades in before the scroll-driven rotation and reverses on scroll up
 });
 
 test('mobile keeps its app home visible without the desktop entrance',async()=>{
- const browser=await chromium.launch();
+ const browser=await engine.launch();
  try {
   const page=await browser.newPage({viewport:{width:393,height:852},reducedMotion:'no-preference'});
   await page.goto(base+'/previa?iphone=1&fundo=tinta#projetos');
