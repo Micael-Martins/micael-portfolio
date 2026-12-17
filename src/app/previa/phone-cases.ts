@@ -1,9 +1,10 @@
 import OrbeatCase from './orbeat-case';
+import FlippCase from './flipp-case';
 import {projectById} from './catalog';
 
 const flipp = projectById('flipp');
 export const phoneCases = {
-  flipp: {name:flipp.name, color:flipp.color, icon:'iphone/flipp.webp', tech:flipp.tech},
+  flipp: {name:flipp.name, color:flipp.color, icon:'iphone/flipp.webp', tech:flipp.tech, View:FlippCase},
   orbeat: {name:'Orbeat', color:'#000000', icon:'iphone/orbeat.webp', tech:'Swift · UIKit · SpriteKit',
     soundtrack:'iphone/orbeat/low-wave.mp3', View:OrbeatCase},
 };

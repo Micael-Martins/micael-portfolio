@@ -23,6 +23,7 @@ try {
     for (const screen of project.screens ?? []) files.add(screen);
   }
   for (const file of files) copy('public/previa/' + file);
+  copy('public/previa/iphone');
   writeFileSync(join(stage, 'src/app/page.tsx'), `
     import Portfolio, { metadata as preview } from './previa/page';
     export const metadata = { ...preview, robots: { index: true, follow: true } };
