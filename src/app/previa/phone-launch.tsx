@@ -14,8 +14,8 @@ function frame(rect: DOMRect, radius: number) {
   return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, borderRadius: radius };
 }
 
-export default function PhoneLaunch({en,section,busy}: {
-  en:number; section:RefObject<HTMLElement|null>; busy:RefObject<boolean>;
+export default function PhoneLaunch({en,section,busy,restoreScene}: {
+  en:number; section:RefObject<HTMLElement|null>; busy:RefObject<boolean>; restoreScene:()=>void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const plane = useRef<HTMLDivElement>(null);
@@ -42,13 +42,42 @@ export default function PhoneLaunch({en,section,busy}: {
     player.addEventListener('play',manualMusic);
     let current:PhoneCaseId = 'flipp';
     let status:Phase = 'home';
-    let source:HTMLElement|null = null;
     let ownedEntry = false;
-    let originScroll = 0;
+    let originScroll:number|null = null;
     let generation = 0;
     let backPending = false;
     let animation:ReturnType<typeof animate>|undefined;
     let oldOverflow = '';
+    let oldScrollBehavior = '';
+    // Restoration belongs to each history entry. A forward navigation can
+    // revisit an app entry we marked manual; keep the original policy.
+    const oldRestoration=history.scrollRestoration;
+    let viewportLocked = false;
+    function lockViewport() {
+      if(viewportLocked)return;
+      viewportLocked=true;
+      oldOverflow=document.documentElement.style.overflow;
+      oldScrollBehavior=document.documentElement.style.scrollBehavior;
+      // Set this on the source history entry too, before pushState. Native
+      // fragment restoration must not move the phone underneath the return.
+      history.scrollRestoration='manual';
+      document.documentElement.style.scrollBehavior='auto';
+      document.documentElement.style.overflow='hidden';
+    }
+    function unlockViewport() {
+      if(!viewportLocked)return;
+      document.documentElement.style.overflow=oldOverflow;
+      document.documentElement.style.scrollBehavior=oldScrollBehavior;
+      history.scrollRestoration=oldRestoration;
+      viewportLocked=false;
+    }
+    function restoreHomeScroll() {
+      const stage=section.current;
+      if(!stage)return;
+      const top=originScroll ?? window.scrollY+stage.getBoundingClientRect().top+Math.max(0,stage.offsetHeight-innerHeight);
+      window.scrollTo({top,behavior:'instant'});
+      restoreScene();
+    }
     function set(next:Phase) {status=next;busy.current=next!=='home';setPhase(next);}
     function stop() {generation++;animation?.stop();}
     function homeButton() {
@@ -111,19 +140,23 @@ export default function PhoneLaunch({en,section,busy}: {
     async function tween(from:ReturnType<typeof frame>,to:ReturnType<typeof frame>,
       duration:number,part:'icon'|'expand'|'return',delay=0) {
       animation = animate(0,1,{duration,delay,ease:[.23,.76,.19,1],onUpdate:t=>{
+        // A deep link or a resize can finish loading the 3D renderer during
+        // this flight. Follow the live OLED rather than a stale fallback box.
+        const home=status==='closing' ? geometry() : null;
+        const target=home ? (part==='return' ? home.screen : home.icon) : to;
         const mix=(a:number,b:number)=>a+(b-a)*t;
-        const width=mix(from.width,to.width);
-        const radius=mix(from.borderRadius,to.borderRadius);
+        const width=mix(from.width,target.width);
+        const radius=mix(from.borderRadius,target.borderRadius);
         applyFrame(panel,{
-          left:mix(from.left,to.left),top:mix(from.top,to.top),width,
-          height:mix(from.height,to.height),
+          left:mix(from.left,target.left),top:mix(from.top,target.top),width,
+          height:mix(from.height,target.height),
           borderRadius:part==='icon' ? radius + width*.06*Math.sin(t*Math.PI) : radius,
         });
         if(part!=='icon') {
           const outside=part==='expand'?t:1-t;
           align(outside);
           cutout.style.opacity=String(Math.max(0,1-outside*1.8));
-        }
+        } else if(home)align(0);
       }});
       await animation;
     }
@@ -160,8 +193,7 @@ export default function PhoneLaunch({en,section,busy}: {
       stop();
       const flight=generation;
       if(!modal.open) {
-        oldOverflow=document.documentElement.style.overflow;
-        document.documentElement.style.overflow='hidden';
+        lockViewport();
         modal.showModal();
       }
       const box=fromHome && geometry();
@@ -181,9 +213,17 @@ export default function PhoneLaunch({en,section,busy}: {
       if(status==='home' || (status==='closing' && !skipMotion))return;
       stop();
       const flight=generation;
-      const box=geometry();
       cancelMusic();
       set('closing');
+      // popstate precedes native fragment handling. Restore after that task,
+      // then let the demand-rendered OLED update before measuring its icon.
+      restoreHomeScroll();
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>{
+        restoreHomeScroll();
+        requestAnimationFrame(()=>resolve());
+      }));
+      if(flight!==generation)return;
+      const box=geometry();
       if(!player.paused) {
         musicFade=animate(player.volume,0,{duration:.45,onUpdate:v=>{player.volume=v;}});
         await musicFade;
@@ -198,17 +238,24 @@ export default function PhoneLaunch({en,section,busy}: {
         if(flight!==generation)return;
         await tween(box.screen,box.icon,.26,'icon');
         if(flight!==generation)return;
+        // Commit and paint the final landing before removing the overlay.
+        // React may have promoted the HTML fallback to the OLED this frame.
+        await new Promise<void>(resolve=>requestAnimationFrame(()=>{
+          if(flight===generation) {
+            const landing=geometry();
+            if(landing){align(0);applyFrame(panel,landing.icon);}
+          }
+          requestAnimationFrame(()=>resolve());
+        }));
+        if(flight!==generation)return;
       }
-      // Fragment navigation restores focus and scrolling after the popstate listener.
-      // Close on the next frame so the native restoration finishes first.
-      await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
-      if(flight!==generation)return;
       modal.close();
       document.documentElement.style.overflow=oldOverflow;
-      if(source)window.scrollTo({top:originScroll,behavior:'instant'});
-      (source?.isConnected ? source : homeButton())?.focus({preventScroll:true});
+      restoreHomeScroll();
+      homeButton()?.focus({preventScroll:true});
+      unlockViewport();
       set('home');
-      source=null;
+      originScroll=null;
     }
     function sync() {
       backPending=false;
@@ -218,15 +265,15 @@ export default function PhoneLaunch({en,section,busy}: {
       } else void dismiss();
     }
     function click(e:MouseEvent) {
-      const link=e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-phone-app], a[href="#app-flipp"], a[href="#app-moody"]') : null;
+      const link=e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#app-"]') : null;
       if(!link || e.button!==0 || e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       const id=findPhoneCase(link.hash.slice(5));
       if(!id)return;
       e.preventDefault();
       if(status!=='home')return;
-      source=link;
-      originScroll=window.scrollY;
+      originScroll=link.hasAttribute('data-phone-app') ? window.scrollY : null;
       ownedEntry=true;
+      lockViewport();
       history.pushState({...history.state,phoneStudyLaunch:true},'',link.hash);
       void open(id,link.hasAttribute('data-phone-app'));
     }
@@ -237,17 +284,12 @@ export default function PhoneLaunch({en,section,busy}: {
         history.back();
       } else {
         history.replaceState(history.state,'','#projetos');
-        const stage=section.current;
-        if(stage) window.scrollTo({top:window.scrollY+stage.getBoundingClientRect().top+Math.max(0,stage.offsetHeight-innerHeight),behavior:'instant'});
         void dismiss();
       }
     };
     function resize(){
       if(status==='home')return;
-      if(source) {
-        const stage=section.current!;
-        originScroll=window.scrollY+stage.getBoundingClientRect().top+Math.max(0,stage.offsetHeight-innerHeight);
-      }
+      originScroll=null;
       if(status==='closing')void dismiss(true);
       else if(status==='opening'){stop();present();}
       else applyFrame(panel,full());
@@ -266,10 +308,11 @@ export default function PhoneLaunch({en,section,busy}: {
       window.removeEventListener('hashchange',sync);
       window.removeEventListener('popstate',sync);
       window.removeEventListener('resize',resize);
-      if(modal.open){modal.close();document.documentElement.style.overflow=oldOverflow;}
+      if(modal.open)modal.close();
+      unlockViewport();
       busy.current=false;
     };
-  },[busy,section]);
+  },[busy,section,restoreScene]);
   return <dialog className="phone-dialog" ref={dialog} aria-label={study.name} data-project={selected} data-phase={phase}
     onCancel={e=>{e.preventDefault();closeAction.current();}}>
     <audio ref={audio} loop preload="none"/>

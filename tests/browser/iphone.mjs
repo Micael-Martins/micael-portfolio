@@ -69,7 +69,7 @@ test('direct link opens the project and returns to the apps after resizing', asy
   await page.goto(base.href + '#app-flipp');
   await page.waitForSelector(project);
   await page.setViewportSize({ width: 715, height: 393 });
-  await page.getByRole('button', { name: 'Voltar aos aplicativos' }).click();
+  await page.getByRole('button', { name: 'Projetos', exact: true }).click();
   await page.waitForSelector('.phone-dialog[open]', { state: 'hidden' });
   assert.equal(new URL(page.url()).hash, '#projetos');
   assert.equal(await link(page).evaluate(el => el === document.activeElement), true);
@@ -93,7 +93,7 @@ test('desktop can still open Flipp! when the model fails', async t => {
   await page.waitForSelector('.phone-fallback:not([hidden])');
   await link(page).click();
   await page.waitForSelector(project);
-  await page.getByRole('button', { name: 'Voltar aos aplicativos' }).click();
+  await page.getByRole('button', { name: 'Projetos', exact: true }).click();
   await page.waitForSelector('.phone-dialog[open]', { state: 'hidden' });
   // A browser without WebGL can take the same fallback before requesting the file.
   t.diagnostic(supports3d ? 'GLB request intercepted' : '2D home active before a GLB request');
@@ -112,7 +112,7 @@ test('desktop frames the home after the turn and animates back to the icon', asy
   await app.click();
   await page.waitForSelector('.phone-dialog[open][data-phase="opening"]');
   await page.waitForSelector(project);
-  await page.getByRole('button', { name: 'Voltar aos aplicativos' }).click();
+  await page.getByRole('button', { name: 'Projetos', exact: true }).click();
   await page.waitForSelector('.phone-dialog[open][data-phase="closing"]');
   await page.waitForSelector('.phone-dialog[open]', { state: 'hidden' });
   assert.equal(await app.evaluate(el => el === document.activeElement), true);

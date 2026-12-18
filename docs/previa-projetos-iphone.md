@@ -52,3 +52,17 @@ Na comparação visual, o fundo original tem várias linhas finas, frias e trans
 ### Desenho durante o giro
 
 Na gravação de `2285614`, o laço, a curva direita e as gotas já aparecem juntos na entrada. A ponta arredondada termina antes da margem direita. Micael quer acompanhar a formação desse mesmo desenho conforme desce pela seção. A ponta deve entrar pela esquerda, voltar sobre o traço ao formar o laço, passar atrás do aparelho e alcançar a borda direita quando o giro termina. Ao subir, o percurso se desfaz na ordem inversa. A prévia usa o mesmo link da tinta e mantém o desenho completo para movimento reduzido.
+
+## Correção do retorno aos aplicativos — 17 de dezembro
+
+Micael definiu que sair de um case deve recolher o app até seu ícone no celular, inclusive quando o acesso ocorre por outro ponto da página. A composição e os tempos da animação foram preservados.
+
+Na reprodução em Chromium a 1440 × 900, a rolagem mudou de 3113 para 2170 px durante o fechamento: o histórico restaurava o fragmento com a rolagem suave global enquanto a animação usava coordenadas medidas anteriormente. A posição só era corrigida depois de fechar o diálogo. Durante mudanças de tamanho, a troca da alternativa HTML pelo OLED 3D também podia invalidar o destino medido.
+
+O fluxo agora assume a restauração de rolagem antes de criar a entrada do histórico, estabiliza a seção e atualiza a projeção antes de medir o destino. O fechamento acompanha as coordenadas atuais do OLED e pinta a chegada ao ícone antes de remover a camada. Ao abrir pelo celular, preserva a posição de origem; em links diretos, acessos externos à grade e após redimensionamento, enquadra a frente do aparelho. O foco termina no ícone correspondente. As configurações anteriores de rolagem são devolvidas ao navegador ao concluir ou desmontar o componente.
+
+Os testes de regressão ficam em `tests/browser/phone-return.test.mjs`: Flipp!, Moody e Orbeat com rolagem interna, Voltar/Avançar e Escape; acesso pela hero na rota principal; link direto com troca de mobile para desktop; movimento reduzido no mobile; retorno com o aparelho inclinado. Os testes medem o alinhamento com o ícone e a estabilidade do fundo enquanto ele está visível, além de conferir o foco final. Para executar contra a build de produção: `PREVIEW_ORIGIN=http://127.0.0.1:3005 node --test tests/browser/phone-return.test.mjs`; repetir com `BROWSER=webkit`.
+
+Build de produção, lint e tipos passaram. Os sete cenários de regressão passaram em Chromium e WebKit, sem cenários ignorados. Na rodada ampliada com entrada, giro, histórico e falha simulada do modelo, WebKit passou 14/14; Chromium passou 13/14. O teste `phone fades in before the scroll-driven rotation and reverses on scroll up` apresentou a mesma falha (`0.5385` em vez de `1`) também na build de produção do checkout original `c7396e8`, sem esta correção. A suíte geral passou 11/12 e mantém a falha preexistente `home follows the approved visitor journey`, que busca a estrutura antiga diretamente em `src/app/page.tsx`, anterior à delegação para `PortfolioPresentation`. Ambas foram verificadas na base, sem alterar o comportamento de entrada ou a estrutura da página nesta entrega.
+
+A revisão visual de Micael e a conferência em iPhone físico continuam pendentes. Uma gravação curta e capturas do fechamento foram produzidas na prévia local da rota principal para apoiar essa avaliação.

@@ -3,6 +3,7 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from 'lucide-react';
 import { featuredProjects, projects, type Project } from './catalog';
+import { findPhoneCase } from './phone-cases';
 
 export const paint = (project:Project) => ({'--paint':project.color} as CSSProperties);
 export function Photo({file, alt='', priority=false}: { file:string; alt?:string; priority?:boolean }) {
@@ -103,7 +104,7 @@ export function Details({en}: {en:number}) {
 
   useEffect(()=>{
     function sync() {
-      const customCase = ['#app-flipp', '#app-moody'].includes(location.hash) && new URLSearchParams(location.search).get('iphone') === '1';
+      const customCase = location.hash.startsWith('#app-') && findPhoneCase(location.hash.slice(5)) && new URLSearchParams(location.search).get('iphone') === '1';
       const found=!customCase ? projects.find(p=>'#app-'+p.id===location.hash) : undefined;
       setSlide(0);
       setProject(found);
