@@ -136,21 +136,6 @@
   display: grid;
   justify-items: center;
 }
-.flipp-halo {
-  position: absolute;
-  width: min(85%, 540px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe8a4, #f4d47f);
-  top: 14%;
-}
-.flipp-halo:after {
-  content: "";
-  position: absolute;
-  inset: -8%;
-  border: 1px solid #d9b97666;
-  border-radius: 50%;
-}
 .flipp-media video {
   position: relative;
   display: block;
@@ -218,31 +203,52 @@
 }
 .flipp-screens {
   display: grid;
+  gap: clamp(90px, 12vw, 180px);
+  margin: clamp(70px, 9vw, 140px) 0 clamp(90px, 12vw, 180px);
+}
+.flipp-moment {
+  display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  width: min(100%, 760px);
-  margin: clamp(40px, 7vw, 100px) auto clamp(70px, 10vw, 150px);
+  align-items: center;
+  gap: clamp(40px, 8vw, 120px);
+}
+.flipp-moment-copy {
+  max-width: 440px;
+}
+.ios .flipp-moment h4 {
+  font-size: clamp(36px, 4.2vw, 66px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  margin: 0 0 26px;
+}
+.flipp-moment-copy > p:last-child {
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.6;
+  color: #65492f;
+  max-width: 36ch;
+  text-wrap: pretty;
 }
 .flipp-screens figure {
-  margin: 0;
-  background: #ffe4a1;
-  border-radius: 24px;
+  width: min(100%, 430px);
+  margin: 0 auto;
+  border-radius: 22px;
   overflow: hidden;
-}
-.flipp-screens figure + figure {
-  background: #f7e6bd;
+  box-shadow: 0 22px 65px #67421f15, 0 0 0 1px #8a60311a;
 }
 .flipp-screens img {
   display: block;
   width: 100%;
   height: auto;
 }
-.flipp-screens figcaption {
-  padding: 18px 22px;
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+.flipp-moment-reading figure {
+  grid-column: 1;
+  grid-row: 1;
+}
+.flipp-moment-reading .flipp-moment-copy {
+  grid-column: 2;
+  grid-row: 1;
 }
 .flipp-work {
   border-top: 1px solid #cdbb9b;
@@ -316,10 +322,6 @@
     height: clamp(360px, min(52svh, 118vw), 590px);
     border-radius: 18px;
   }
-  .flipp-halo {
-    width: min(70vw, 400px);
-    top: 12%;
-  }
   .flipp-section-intro {
     grid-template-columns: 1fr;
   }
@@ -327,11 +329,21 @@
     margin-top: 22px;
   }
   .flipp-screens {
-    gap: 12px;
+    gap: 80px;
+    margin-top: 60px;
   }
-  .flipp-screens figcaption {
-    padding: 12px;
-    font-size: 10px;
+  .flipp-moment {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .flipp-moment-reading figure,
+  .flipp-moment-reading .flipp-moment-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .flipp-screens figure {
+    width: min(100%, 390px);
+    border-radius: 18px;
   }
   .flipp-work-row {
     grid-template-columns: 1fr;
@@ -355,3 +367,23 @@
 }
 
 .flipp-case { position:relative;isolation:isolate;--liquid-edge:#b1956224;--liquid-light:#ffffff85;--liquid-shade:#cfa45310;--case-divider:#b1956240;--case-chip:#ffffff38; }
+
+/* The App Store artwork carries through the full reading surface. */
+.flipp-case .flipp-waves {
+  background: #fffbe3;
+}
+.flipp-waves svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.flipp-case .flipp-kicker {
+  color: #79542e;
+}
+@media (max-width: 760px) {
+  .flipp-waves svg {
+    width: 210%;
+    max-width: none;
+    margin-left: -55%;
+  }
+}

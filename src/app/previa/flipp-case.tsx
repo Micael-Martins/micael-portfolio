@@ -68,7 +68,25 @@ export default function FlippCase({
   }, []);
   return (
     <article className="flipp-case" ref={root}>
-      <div className="case-liquid" aria-hidden="true"/>
+      <div className="case-liquid flipp-waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 1000" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="flipp-wave-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#ffda65" />
+              <stop offset="55%" stopColor="#f6c846" />
+              <stop offset="100%" stopColor="#ffe598" />
+            </linearGradient>
+            <linearGradient id="flipp-wave-light" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ffdc70" />
+              <stop offset="100%" stopColor="#fff0bb" />
+            </linearGradient>
+          </defs>
+          <path d="M-40 820 C220 620 440 660 710 760 S1190 850 1480 490 L1480 1040 H-40Z" fill="url(#flipp-wave-gold)" />
+          <path d="M-40 820 C220 620 440 660 710 760 S1190 850 1480 490" fill="none" stroke="#8a6031" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+          <path d="M-40 970 C220 800 420 950 740 970 S1190 730 1480 860 L1480 1040 H-40Z" fill="url(#flipp-wave-light)" />
+          <path d="M-40 970 C220 800 420 950 740 970 S1190 730 1480 860" fill="none" stroke="#98713c" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
       <header className="flipp-controls">
         <button onClick={onClose}>
           <ArrowLeft size={19} />
@@ -120,7 +138,6 @@ export default function FlippCase({
           </button>
         </div>
         <figure className="flipp-media">
-          <div className="flipp-halo" aria-hidden="true" />
           <video
             ref={video}
             src={asset("iphone/flipp/demo.mp4")}
@@ -198,36 +215,32 @@ export default function FlippCase({
           </p>
         </div>
         <div className="flipp-screens">
-          <figure>
-            <Image
-              unoptimized
-              width={640}
-              height={1387}
-              src={asset("flipp1.jpg")}
-              alt={
-                en
-                  ? "Flipp timed reading screen"
-                  : "Tela de leitura cronometrada do Flipp"
-              }
-            />
-            <figcaption>
-              {en ? "Reading session" : "Sessão de leitura"}
-            </figcaption>
-          </figure>
-          <figure>
-            <Image
-              unoptimized
-              width={640}
-              height={1387}
-              src={asset("flipp2.jpg")}
-              alt={
-                en
-                  ? "Flipp library and collections"
-                  : "Biblioteca e coleções no Flipp"
-              }
-            />
-            <figcaption>{en ? "Your library" : "Sua biblioteca"}</figcaption>
-          </figure>
+          <section className="flipp-moment" aria-labelledby="flipp-library-title">
+            <div className="flipp-moment-copy">
+              <p className="flipp-kicker">{en ? "01 — Your library" : "01 — Sua biblioteca"}</p>
+              <h4 id="flipp-library-title">{en ? "A place for every book." : "Um lugar para cada livro."}</h4>
+              <p>{en
+                ? "Create collections, personalize your books and pick up where you left off. Your recent reads stay close at hand."
+                : "Crie coleções, personalize seus livros e retome de onde parou. Suas leituras recentes ficam sempre por perto."}</p>
+            </div>
+            <figure>
+              <Image unoptimized width={640} height={1387} src={asset("flipp2.jpg")}
+                alt={en ? "Flipp library with recent books and personalized collections" : "Biblioteca do Flipp com livros recentes e coleções personalizadas"} />
+            </figure>
+          </section>
+          <section className="flipp-moment flipp-moment-reading" aria-labelledby="flipp-reading-title">
+            <div className="flipp-moment-copy">
+              <p className="flipp-kicker">{en ? "02 — Reading session" : "02 — Sessão de leitura"}</p>
+              <h4 id="flipp-reading-title">{en ? "Set the pace. Turn the page." : "Encontre o ritmo. Vire a página."}</h4>
+              <p>{en
+                ? "Choose a free or timed session. The animated book marks each Flipp while you keep your attention on reading."
+                : "Escolha uma sessão livre ou com tempo definido. O livro animado marca cada Flipp enquanto sua atenção continua na leitura."}</p>
+            </div>
+            <figure>
+              <Image unoptimized width={640} height={1387} src={asset("flipp1.jpg")}
+                alt={en ? "Flipp reading session with animated pages, timer and Flipp count" : "Sessão de leitura do Flipp com páginas animadas, cronômetro e contagem de Flipps"} />
+            </figure>
+          </section>
         </div>
         <div className="flipp-section-intro flipp-work">
           <p className="flipp-kicker">{en ? "My work" : "Meu trabalho"}</p>

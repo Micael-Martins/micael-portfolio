@@ -25,7 +25,7 @@ Arquivos de referência: `src/app/previa/orbeat-case.tsx`, `src/app/previa/orbea
 - Após a hero, explique o que o app faz e depois o trabalho de Micael. Use imagens reais para mostrar funções que o vídeo não comunica bem. Evite repetir o mesmo texto em título, legenda e parágrafo.
 - Preserve a hierarquia tipográfica, o alinhamento e as divisórias discretas entre contribuições. Adapte quantidade e ordem das seções à história do app. Não acrescente uma seção só para preencher o modelo.
 - Extraia cores do ícone e das telas. Defina fundo, texto, tom secundário, destaque, divisórias e foco com contraste legível. Flipp usa creme, marrom e dourado; Orbeat usa preto, branco e cinzas. O próximo app deve ter linguagem própria dentro dessa família de cases.
-- Use decoração apenas quando ela apoiar o produto. Os anéis do Orbeat ecoam a jogabilidade. O halo do Flipp retoma sua cor quente e emoldura a leitura. Não copie nenhum deles automaticamente.
+- Use decoração apenas quando ela apoiar o produto. Os anéis do Orbeat ecoam a jogabilidade. As ondas do Flipp retomam as peças reais da App Store, em creme, amarelo/dourado e contornos marrons finos (nova direção pendente de aceite visual). Não copie nenhum deles automaticamente.
 
 ## Mídia e movimento
 
@@ -64,4 +64,4 @@ Use `rg` para localizar código e assets, `ffmpeg` e `ffprobe` para examinar e p
 
 ## Estrutura harmonizada dos três cases
 
-Orbeat, Flipp e Moody apresentam abertura com texto e mídia, faixa de tecnologias com uma única divisória superior, introdução em duas colunas e contribuições em linhas com título/descrição. No celular, as colunas se empilham. O Orbeat preserva preto, branco, órbitas, gameplay e trilha sonora; a estrutura compartilhada não exige repetir a decoração dos outros apps. As revelações utilizam `useCaseReveal`, com alternativa de movimento reduzido. Não repetir linhas imediatamente abaixo da faixa e acima da primeira seção. O fundo do Flipp mantém textura discreta, sem curvas; os créditos encerram o Moody sem links de histórico.
+Orbeat, Flipp e Moody apresentam abertura com texto e mídia, faixa de tecnologias com uma única divisória superior, introdução em duas colunas e contribuições em linhas com título/descrição. No celular, as colunas se empilham. O Orbeat preserva preto, branco, órbitas, gameplay e trilha sonora; a estrutura compartilhada não exige repetir a decoração dos outros apps. As revelações utilizam `useCaseReveal`, com alternativa de movimento reduzido. Não repetir linhas imediatamente abaixo da faixa e acima da primeira seção. O Flipp retoma o fundo em ondas das peças da App Store e apresenta biblioteca e sessão de leitura em dois momentos alternados, com imagens inteiras. Essa revisão aguarda aceite visual de Micael; os créditos encerram o Moody sem links de histórico.
