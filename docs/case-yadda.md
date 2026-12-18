@@ -27,3 +27,10 @@ As fotos de Micael na PUCRS, da equipe e do telão foram convertidas para WebP. 
 O mosaico inclinado recupera os 36 pictogramas e as cores por classe de palavra do site. O iPad acompanha o ponteiro e a borda do blob varia com quatro ondas sobrepostas. A animação da malha colorida é independente do contorno. O tutorial começa sem som quando 40% da área entra na tela e pausa ao sair. Com movimento reduzido, o tutorial tem início manual e a abertura fica estática.
 
 A prancha é uma demonstração com oito cartões, até doze escolhas e regras locais para os exemplos de conjugação. A fala depende das vozes do navegador. Confira “eu”, “querer”, “água” e “por favor”, apague a última palavra e acione “Falar”. As fotos da formatura podem ser ampliadas. Os créditos usam os quatro colegas listados no catálogo e encerram o case com a frase falada do site original.
+
+
+## Autoria e performance confirmadas por Micael
+
+Micael confirmou em relato oral que foi um dos principais responsáveis pelo front-end, incluindo componentes de pastas e detalhes visuais, e o principal responsável pela interface do Live Listen, com exceção do orbe. Também desenvolveu a transição entre a tela inicial e a sessão de escuta. O texto anterior dava destaque à animação do orbe de forma que podia sugerir autoria de sua criação. A descrição foi corrigida.
+
+As contribuições centrais de performance incluem carregamento inicial, recarregamento após troca do número de colunas e respostas da inteligência local com Foundation Models (nome normalizado a partir da transcrição oral). Micael relatou redução de aproximadamente 15–16 segundos para média de 1,5 segundo, com respostas mais demoradas em 2–3 segundos. São medições pessoais relatadas pelo autor, sem protocolo de benchmark ou dispositivos registrados. O case apresenta esses valores como resultados dos testes dele.

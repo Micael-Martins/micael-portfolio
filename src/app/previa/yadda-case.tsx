@@ -15,34 +15,28 @@ const project = projectById('yadda');
 
 const work = [
   [
-    'Vocabulário e dados',
-    'Vocabulary and data',
-    'Criei os modelos de dados em SwiftData e implementei a criação, a edição e a exclusão de categorias com confirmação.',
-    'I built the SwiftData models and added tools to create, edit and delete categories with confirmation.',
+    'Inteligência local no ritmo da conversa',
+    'On-device intelligence at conversation speed',
+    'Otimizei as respostas da inteligência local com Foundation Models. Nos meus testes, o tempo caiu de cerca de 15–16 segundos para uma média de 1,5 segundo, chegando a 2–3 segundos nas respostas mais demoradas. Essa redução ajudou o Modo Escuta a acompanhar o ritmo de uma conversa.',
+    'I optimized on-device responses with Foundation Models. In my tests, response time dropped from roughly 15–16 seconds to an average of 1.5 seconds, reaching 2–3 seconds for slower replies. This helped Listening Mode keep pace with a conversation.',
   ],
   [
-    'Cores e imagens',
-    'Color and imagery',
-    'Implementei a paleta global do app, integrei as imagens aos cartões e ajustei os degradês da prancha.',
-    'I implemented the app-wide palette, integrated pictures into the cards and refined the gradients on the board.',
+    'Carregamento e reorganização da prancha',
+    'Board loading and layout changes',
+    'Trabalhei na performance do carregamento inicial e do recarregamento da prancha ao alterar o número de colunas, para reduzir a espera tanto ao abrir o app quanto ao ajustar sua apresentação.',
+    'I improved performance during initial loading and when reloading the board after changing its column count, reducing the wait both when opening the app and when adjusting its layout.',
   ],
   [
-    'Abertura da prancha',
-    'Opening the board',
-    'Dei prioridade ao carregamento inicial da prancha e corrigi um problema que fazia a tela entrar em loop ao abrir.',
-    'I prioritized loading the board at launch and fixed a loop that could occur when opening it.',
+    'Componentes e interface',
+    'Components and interface',
+    'Fui um dos principais responsáveis pelo front-end do YADDA. Desenvolvi componentes da interface, incluindo os das pastas, e refinei detalhes visuais da prancha.',
+    'I was one of the main contributors to YADDA’s front end. I built interface components, including folder components, and refined visual details on the board.',
   ],
   [
-    'Sugestões e arrasto',
-    'Suggestions and drag gestures',
-    'Refinei as sugestões do Modo Escuta e a forma de arrastar palavras até o ponto desejado da frase. Também ajustei a criação de cartões a partir da fala transcrita.',
-    'I refined Listening Mode suggestions and how words are dragged to a specific point in a sentence. I also improved how cards are created from transcribed speech.',
-  ],
-  [
-    'Animação da escuta',
-    'Listening animation',
-    'Trabalhei na animação da bolha que vira o controle de escuta, sincronizei as cores com a paleta escolhida e ajustei a volta para acompanhar o ritmo da entrada.',
-    'I worked on the animation that turns the blob into the listening control, matched its colors to the selected palette and timed the return to mirror the entrance.',
+    'Interface e transição do Modo Escuta',
+    'Listening Mode interface and transition',
+    'Fui o principal responsável pela interface do Modo Escuta, com exceção do orbe, criado por outro integrante da equipe. Também desenvolvi o motion da transição entre a tela inicial e a sessão de escuta.',
+    'I was primarily responsible for the Listening Mode interface, except for the orb, which another team member created. I also developed the animated transition from the initial screen to the listening session.',
   ],
 ] as const;
 
@@ -325,8 +319,8 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
           </div>
           <p>
             {en
-              ? 'I worked with my team at Apple Developer Academy at UCB. My contributions ranged from how we stored the vocabulary to the motion that tells you when the iPad is listening.'
-              : 'Desenvolvi o YADDA em equipe na Apple Developer Academy da UCB. Meu trabalho foi da organização do vocabulário à animação que indica quando o iPad está ouvindo.'}
+              ? 'I worked with my team at Apple Developer Academy at UCB. My main contributions were the front end, the Listening Mode interface and performance improvements across the board and on-device intelligence.'
+              : 'Desenvolvi o YADDA em equipe na Apple Developer Academy da UCB. Minhas principais contribuições foram o front-end, a interface do Modo Escuta e as melhorias de performance da prancha e da inteligência local.'}
           </p>
         </div>
         <dl>
