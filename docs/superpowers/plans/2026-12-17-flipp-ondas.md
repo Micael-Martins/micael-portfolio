@@ -8,6 +8,8 @@
 
 **Revisão solicitada após a prévia:** substituir o fundo fixo por áreas de cor ligadas às seções, separadas por ondas que percorrem a janela na rolagem. Manter a composição alternada. Verificar desktop/mobile, transições nos dois sentidos, ausência de bordas retas e contraste; reaproveitar as verificações de vídeo/navegação e casos com movimento reduzido. Atualizar guia e entregar revisão ao agente GitHub após validação.
 
+**Finalização autorizada após aprovação das regiões:** ondulação suave das curvas e gradientes em movimento, mantendo cores, estrutura e navegação. Animar transform/opacity, com alternativa estática em `prefers-reduced-motion`. Verificar fases do ciclo no desktop/mobile, continuidade das bordas, mudança da preferência em runtime e testes de regressão. Registrar aprovação da composição no guia; entregar motion como pendente de avaliação visual.
+
 **Tech Stack:** React, TypeScript, CSS, Next.js existentes.
 
 **Spec:** [Design](../specs/2026-12-17-flipp-ondas-design.md).
@@ -37,3 +39,9 @@ Testes gerais: 11/12 aprovados. Falha preexistente em `tests/experience.test.mjs
 ### Revisão após feedback — regiões durante a rolagem
 
 Fundo fixo substituído por regiões creme, dourado e creme quente ligadas às seções, com três transições SVG em ondas. Conferência em 1440px e 393px confirmou que cada onda se desloca com o conteúdo e retorna ao subir, e permanece visível com transparência reduzida. Capturas de todas as transições inspecionadas nos dois tamanhos. Conferência de navegação/vídeo em 1440/393/320/852px e inglês aprovada. Lint, build estático e 6/6 testes de navegador aprovados novamente. Teste de decoração ajustado para validar todos os elementos ocultos, agora que há várias ondas. A falha geral da home acima permanece fora deste escopo.
+
+### Finalização — motion do background
+
+Composição e cores aprovadas por Micael; acrescentadas ondulação lenta dos SVGs e luz radial quente em movimento na abertura e nas regiões. Transformação do SVG completo com origem na base mantém contorno/preenchimento juntos e preserva as curvas no celular. Movimento usa transform/opacity, sem dependências nem JavaScript por frame. Movimento reduzido remove animações; transparência reduzida remove somente a luz decorativa.
+
+Validação final: lint, build estático e testes de navegador 6/6 aprovados. Conferência em 1440/393/320/852px e cinco fases de cada ciclo, sem overflow; animações mudam com o tempo e param ao alternar movimento reduzido em runtime. Capturas desktop/mobile de início, meio e fim do ciclo inspecionadas para conferir curvas contínuas e texto legível. O novo motion aguarda avaliação visual de Micael.

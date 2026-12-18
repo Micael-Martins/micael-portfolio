@@ -44,9 +44,11 @@ const work = [
 function FlippWave() {
   return (
     <div className="case-liquid flipp-wave-transition" aria-hidden="true">
-      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
-        <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35 L1450 210 H-10Z" fill="currentColor" />
-        <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35" fill="none" stroke="#916a3c" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+      <svg className="flipp-wave-swell" viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+        <g>
+          <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35 L1450 210 H-10Z" fill="currentColor" />
+          <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35" fill="none" stroke="#916a3c" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+        </g>
       </svg>
     </div>
   );

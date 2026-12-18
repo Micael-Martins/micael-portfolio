@@ -400,7 +400,8 @@
   top: -199px;
   height: 200px;
   z-index: 0;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
   color: var(--region-color);
   pointer-events: none;
 }
@@ -408,6 +409,7 @@
   content: none;
 }
 .flipp-wave-transition svg {
+  overflow: hidden;
   display: block;
   width: 100%;
   height: 100%;
@@ -435,5 +437,85 @@
   }
   .flipp-region-work {
     padding-bottom: max(70px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Scale around the bottom seam: the contour and fill breathe as one surface. */
+@media (prefers-reduced-motion: no-preference) {
+  .flipp-wave-swell {
+    transform-box: border-box;
+    transform-origin: 50% 100%;
+    animation: flipp-wave-swell 14s ease-in-out infinite alternate;
+  }
+  .flipp-region-reading .flipp-wave-swell {
+    animation-duration: 18s;
+    animation-delay: -7s;
+  }
+  .flipp-region-work .flipp-wave-swell {
+    animation-duration: 16s;
+    animation-delay: -11s;
+  }
+}
+@keyframes flipp-wave-swell {
+  0% {
+    transform: scale(1.025, 0.86);
+  }
+  50% {
+    transform: scale(1.05, 1.08);
+  }
+  100% {
+    transform: scale(1.025, 1.24);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flipp-hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .flipp-hero::before,
+  .flipp-region::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: min(74vw, 860px);
+    height: min(70svh, 680px);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #ffce5880, #ffe7a738 42%, transparent 70%);
+    animation: flipp-warmth-drift 16s ease-in-out infinite alternate;
+  }
+  .flipp-hero::before {
+    z-index: -1;
+    right: 6vw;
+    top: 8%;
+  }
+  .flipp-region::before {
+    z-index: 0;
+    left: 3%;
+    top: 12%;
+    background: radial-gradient(ellipse, #fffbe3b3, #fff3cf40 45%, transparent 70%);
+    animation-duration: 19s;
+    animation-delay: -6s;
+  }
+  .flipp-region-reading::before {
+    left: auto;
+    right: 6%;
+    animation-delay: -12s;
+  }
+}
+@keyframes flipp-warmth-drift {
+  from {
+    opacity: 0.35;
+    transform: translate(-4%, 3%) scale(0.94);
+  }
+  to {
+    opacity: 0.8;
+    transform: translate(5%, -4%) scale(1.04);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .flipp-hero::before,
+  .flipp-region::before {
+    display: none;
   }
 }
