@@ -41,14 +41,35 @@ const work = [
   ],
 ] as const;
 
-function FlippWave() {
+function FlippWave({ animated, duration, phase = 0 }: {
+  animated: boolean;
+  duration: number;
+  phase?: number;
+}) {
   return (
     <div className="case-liquid flipp-wave-transition" aria-hidden="true">
-      <svg className="flipp-wave-swell" viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
-        <g>
-          <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35 L1450 210 H-10Z" fill="currentColor" />
-          <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35" fill="none" stroke="#916a3c" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
-        </g>
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+        <path
+          className="flipp-wave-swell"
+          d="M-80 145 C230 12 440 25 710 110 S1190 185 1520 35 L1520 260 H-80Z"
+          fill="currentColor"
+          stroke="#916a3c"
+          strokeWidth="1.3"
+          vectorEffect="non-scaling-stroke"
+        >
+          {animated && (
+            <animate
+              attributeName="d"
+              dur={`${duration}s`}
+              begin={`${-phase}s`}
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.33;0.66;1"
+              keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"
+              values="M-80 145 C230 12 440 25 710 110 S1190 185 1520 35 L1520 260 H-80Z;M-80 90 C140 190 420 -35 710 75 S1210 230 1520 95 L1520 260 H-80Z;M-80 85 C300 225 490 65 780 100 S1140 -10 1520 130 L1520 260 H-80Z;M-80 145 C230 12 440 25 710 110 S1190 185 1520 35 L1520 260 H-80Z"
+            />
+          )}
+        </path>
       </svg>
     </div>
   );
@@ -66,6 +87,7 @@ export default function FlippCase({
   const video = useRef<HTMLVideoElement>(null);
   const details = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [waveMotion, setWaveMotion] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   useEffect(() => {
@@ -74,8 +96,10 @@ export default function FlippCase({
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!motion.matches) void clip.play().catch(() => {});
     const update = () => {
+      setWaveMotion(!motion.matches);
       if (motion.matches) clip.pause();
     };
+    update();
     motion.addEventListener("change", update);
     return () => motion.removeEventListener("change", update);
   }, []);
@@ -196,7 +220,7 @@ export default function FlippCase({
         aria-labelledby="flipp-details-title"
       >
         <div className="flipp-region flipp-region-library">
-          <FlippWave />
+          <FlippWave animated={waveMotion} duration={14} />
           <div className="flipp-inner">
             <div className="flipp-section-intro">
               <p className="flipp-kicker">{en ? "The idea" : "A ideia"}</p>
@@ -229,7 +253,7 @@ export default function FlippCase({
           </div>
         </div>
         <div className="flipp-region flipp-region-reading">
-          <FlippWave />
+          <FlippWave animated={waveMotion} duration={16} phase={5} />
           <div className="flipp-inner flipp-screens">
             <section className="flipp-moment flipp-moment-reading" aria-labelledby="flipp-reading-title">
               <div className="flipp-moment-copy">
@@ -247,7 +271,7 @@ export default function FlippCase({
           </div>
         </div>
         <div className="flipp-region flipp-region-work">
-          <FlippWave />
+          <FlippWave animated={waveMotion} duration={15} phase={9} />
           <div className="flipp-inner">
             <div className="flipp-section-intro flipp-work">
               <p className="flipp-kicker">{en ? "My work" : "Meu trabalho"}</p>

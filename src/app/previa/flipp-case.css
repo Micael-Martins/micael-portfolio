@@ -440,33 +440,6 @@
   }
 }
 
-/* Scale around the bottom seam: the contour and fill breathe as one surface. */
-@media (prefers-reduced-motion: no-preference) {
-  .flipp-wave-swell {
-    transform-box: border-box;
-    transform-origin: 50% 100%;
-    animation: flipp-wave-swell 14s ease-in-out infinite alternate;
-  }
-  .flipp-region-reading .flipp-wave-swell {
-    animation-duration: 18s;
-    animation-delay: -7s;
-  }
-  .flipp-region-work .flipp-wave-swell {
-    animation-duration: 16s;
-    animation-delay: -11s;
-  }
-}
-@keyframes flipp-wave-swell {
-  0% {
-    transform: scale(1.025, 0.86);
-  }
-  50% {
-    transform: scale(1.05, 1.08);
-  }
-  100% {
-    transform: scale(1.025, 1.24);
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .flipp-hero {

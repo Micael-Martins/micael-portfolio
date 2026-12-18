@@ -10,6 +10,8 @@
 
 **Finalização autorizada após aprovação das regiões:** ondulação suave das curvas e gradientes em movimento, mantendo cores, estrutura e navegação. Animar transform/opacity, com alternativa estática em `prefers-reduced-motion`. Verificar fases do ciclo no desktop/mobile, continuidade das bordas, mudança da preferência em runtime e testes de regressão. Registrar aprovação da composição no guia; entregar motion como pendente de avaliação visual.
 
+**Correção de motion após feedback:** a variação por escala ficou imperceptível. Substituir por deformação vetorial real das curvas superiores de cada seção, com cristas e vales se deslocando lentamente. Comparar desenho em fases distintas e observar movimento real por alguns segundos; verificar todas as três ondas, desktop/mobile, continuidade da base e preferência de movimento reduzido em runtime.
+
 **Tech Stack:** React, TypeScript, CSS, Next.js existentes.
 
 **Spec:** [Design](../specs/2026-12-17-flipp-ondas-design.md).
@@ -45,3 +47,9 @@ Fundo fixo substituído por regiões creme, dourado e creme quente ligadas às s
 Composição e cores aprovadas por Micael; acrescentadas ondulação lenta dos SVGs e luz radial quente em movimento na abertura e nas regiões. Transformação do SVG completo com origem na base mantém contorno/preenchimento juntos e preserva as curvas no celular. Movimento usa transform/opacity, sem dependências nem JavaScript por frame. Movimento reduzido remove animações; transparência reduzida remove somente a luz decorativa.
 
 Validação final: lint, build estático e testes de navegador 6/6 aprovados. Conferência em 1440/393/320/852px e cinco fases de cada ciclo, sem overflow; animações mudam com o tempo e param ao alternar movimento reduzido em runtime. Capturas desktop/mobile de início, meio e fim do ciclo inspecionadas para conferir curvas contínuas e texto legível. O novo motion aguarda avaliação visual de Micael.
+
+### Correção — ondulação real do contorno
+
+Micael não percebeu a animação por escala e pediu movimento ondular bem lento no topo de cada seção. A escala foi removida e substituída por morph nativo SVG dos caminhos em ciclos completos de 14, 16 e 15 segundos, com fases diferentes. Um único caminho reúne preenchimento e contorno, e a base permanece fixa fora do canvas. O listener existente de movimento reduzido monta/remove as animações nativas, sem JavaScript por frame.
+
+Lint, build estático, diff check e testes de navegador 6/6 aprovados. Conferência em 1440/393/320/852px confirmou movimento natural, mudança real da geometria das três ondas em oito instantes do ciclo, ausência de overflow e alternância de movimento reduzido em runtime. Capturas de cada transição no desktop/mobile foram inspecionadas; cristas e vales mudam de posição sem cortar a curva. A percepção final continua sujeita ao aceite de Micael.
