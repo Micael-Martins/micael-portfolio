@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { ArrowDown } from 'lucide-react';
-import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { useEffect, useRef, type RefObject } from 'react';
+import { motion, useInView, useReducedMotion, useSpring } from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { asset } from './asset';
 import './yadda-art.css';
 
@@ -87,23 +87,20 @@ function silhouette(phase: number) {
     Array.from({ length: 72 }, (_, i) => {
       const angle = (i * Math.PI) / 36;
       const offset =
-        0.1 * Math.sin(2 * angle + 0.4 + phase) +
-        0.12 * Math.sin(3 * angle + 1.7 - phase) +
-        0.07 * Math.sin(4 * angle + 2.9 + 2 * phase) +
-        0.035 * Math.sin(6 * angle + 0.8 - 5 * phase);
-      const r = 38 * (1 + offset);
+        0.035 * Math.sin(2 * angle + 0.4 + phase) +
+        0.042 * Math.sin(3 * angle + 1.7 - phase) +
+        0.019 * Math.sin(4 * angle + 2.9 + 2 * phase) +
+        0.008 * Math.sin(6 * angle + 0.8 - 5 * phase);
+      const r = 42 * (1 + offset);
       return (50 + r * Math.cos(angle)).toFixed(2) + '% ' + (50 + r * Math.sin(angle)).toFixed(2) + '%';
     }).join(',') +
     ')'
   );
 }
 
-export function ListeningBlob({ root }: { root: RefObject<HTMLElement | null> }) {
+function ListeningBlob() {
   const reduced = useReducedMotion();
   const bubble = useRef<HTMLDivElement>(null);
-  const { scrollY } = useScroll({ container: root });
-  const top = useTransform(scrollY, [0, 600], ['12%', '48%']);
-  const scale = useTransform(scrollY, [0, 480], [1, 0.24]);
   useEffect(() => {
     if (reduced || !bubble.current) return;
     const frames = Array.from({ length: 65 }, (_, i) => ({ clipPath: silhouette((i * Math.PI) / 32) }));
@@ -111,11 +108,11 @@ export function ListeningBlob({ root }: { root: RefObject<HTMLElement | null> })
     return () => animation.cancel();
   }, [reduced]);
   return (
-    <motion.div className="yadda-blob" aria-hidden style={reduced ? undefined : { top, scale }}>
+    <div className="yadda-blob" aria-hidden>
       <div ref={bubble} className="case-liquid" style={{ clipPath: silhouette(0) }}>
         <span />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -127,6 +124,7 @@ export function YaddaHero({ en, onExplore }: { en: number; onExplore: () => void
   return (
     <div className="yadda-hero">
       <Mosaic en={en} />
+      <ListeningBlob />
       <div className="yadda-heading">
         <p className="yadda-label">
           {en ? 'AAC for iPad' : 'CAA para iPad'} <span /> 2026

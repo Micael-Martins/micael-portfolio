@@ -106,7 +106,7 @@ export function YaddaBoard({ en }: { en: number }) {
             >
               <Image
                 unoptimized
-                src={asset('iphone/yadda/cards/' + pic + '.png')}
+                src={asset('iphone/yadda/cards/' + pic + '.svg')}
                 alt=""
                 width={76}
                 height={76}
@@ -117,7 +117,7 @@ export function YaddaBoard({ en }: { en: number }) {
         </div>
       </div>
       <div className="yadda-voice" data-speaking={playing}>
-        <Image unoptimized src={asset('iphone/yadda/cards/falar.png')} alt="" width={140} height={140} />
+        <Image unoptimized src={asset('iphone/yadda/cards/falar.svg')} alt="" width={140} height={140} />
         <output aria-live="polite">
           <motion.span
             key={text}

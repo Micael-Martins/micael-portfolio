@@ -8,7 +8,7 @@ import { useCaseReveal } from './case-motion';
 import { yaddaPress } from './yadda-press';
 import './yadda-case.css';
 import { YaddaBoard, useYaddaVoice } from './yadda-board';
-import { ListeningBlob, YaddaHero } from './yadda-art';
+import { YaddaHero } from './yadda-art';
 
 const media = (file: string) => asset('iphone/yadda/' + file);
 const project = projectById('yadda');
@@ -184,7 +184,6 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
         </a>
         <motion.span className="yadda-progress" aria-hidden style={{ scaleX: scrollYProgress }} />
       </header>
-      <ListeningBlob root={root} />
       <YaddaHero
         en={en}
         onExplore={() => idea.current?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })}

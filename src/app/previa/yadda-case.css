@@ -407,7 +407,8 @@
 }
 .yadda-tiles img {
   width: 54%;
-  height: 54%;
+  height: auto;
+  flex: none;
   object-fit: contain;
 }
 .yadda-voice {
@@ -422,6 +423,8 @@
 .yadda-voice > img {
   width: 46%;
   max-width: 160px;
+  height: auto;
+  flex: none;
 }
 .yadda-voice output {
   display: grid;

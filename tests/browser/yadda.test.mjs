@@ -28,9 +28,16 @@ for (const mobile of [true, false]) {
     assert.equal(new URL(page.url()).hash, '#app-yadda');
     assert.equal(await page.locator('dialog[open]').count(), 1);
     assert.ok(await root.evaluate(el => el.scrollWidth <= el.clientWidth));
+    const blob = root.locator('.yadda-hero .yadda-blob');
+    assert.ok(await blob.evaluate(el => el.getBoundingClientRect().bottom > 0));
     await root.locator('.yadda-jump').click();
     const tiles = root.locator('.yadda-tiles button');
     for (const index of [0,1,2,3]) await tiles.nth(index).click();
+    await page.waitForFunction(() => document.querySelector('.yadda-blob').getBoundingClientRect().bottom <= 0);
+    const icons = root.locator('.yadda-demo img');
+    assert.equal(await icons.count(), 9);
+    assert.ok(await icons.evaluateAll(images => images.every(img =>
+      img.currentSrc.endsWith('.svg') && img.naturalWidth > 0 && img.clientWidth === img.clientHeight)));
     assert.equal(await root.locator('.yadda-voice output').innerText(), 'Eu quero água, por favor');
     await root.getByRole('button',{name:'Apagar última palavra'}).click();
     await root.getByRole('button',{name:'Falar',exact:true}).click();
