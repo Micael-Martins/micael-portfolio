@@ -8,7 +8,7 @@ test('phone fades in before the scroll-driven rotation and reverses on scroll up
  const browser=await engine.launch();
  try {
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
-  await page.goto(base+'/previa?iphone=1&fundo=tinta#sobre');
+  await page.goto(base+'/previa?iphone=1#sobre');
   await page.locator('.phone-work').waitFor();
   const sample=async position=>{
    await page.locator('.phone-work').evaluate((el,position)=>window.scrollTo({top:scrollY+el.getBoundingClientRect().top-innerHeight*position,behavior:'instant'}),position);
@@ -36,7 +36,7 @@ test('mobile keeps its app home visible without the desktop entrance',async()=>{
  const browser=await engine.launch();
  try {
   const page=await browser.newPage({viewport:{width:393,height:852},reducedMotion:'no-preference'});
-  await page.goto(base+'/previa?iphone=1&fundo=tinta#projetos');
+  await page.goto(base+'/previa?iphone=1#projetos');
   await page.locator('.phone-work').waitFor();
   assert.equal(await page.locator('.phone-studio').evaluate(el=>getComputedStyle(el).opacity),'1');
   assert.equal(await page.locator('.phone-canvas').count(),0);

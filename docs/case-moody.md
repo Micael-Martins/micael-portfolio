@@ -47,7 +47,7 @@ Primeira dobra apresentada em prévia local, com pergunta sobre proporção de m
 - Moody e Flipp compartilham revelações graduais de títulos, textos, contribuições e imagens ao entrarem na área de rolagem do próprio case. A preferência reduzida mantém todo o conteúdo legível e interrompe o movimento ambiente, inclusive se alterada durante a visita.
 - Tecnologias apresentadas imediatamente após a abertura em ambos os cases, conforme o aspecto selecionado em Orbeat. Removida a repetição da stack ao final.
 - Fundo com curvas translúcidas, brilho contido e granulação estática no Moody. No Flipp, Micael rejeitou as curvas: permanece apenas a textura discreta sobre o creme. Camadas decorativas não capturam cliques. A alternativa de transparência reduzida desativa essas camadas.
-- Wallpaper dentro do aparelho: imagem estática de iOS 26, introduzida em `722fe64`. Fundo animado externo: `phone-light.tsx`, commit `f5e358a`. Alternativa de tinta líquida: `phone-ink.tsx`, commits `2285614` e `81f5c43`, acessível com `?iphone=1&fundo=tinta`. Ambos já estavam em `feature/projetosApp` e `feat/Moody`; não foi encontrada uma versão animada distinta do wallpaper interno. Micael pode comparar a alternativa para confirmar se é a lembrada.
+O wallpaper interno é estático. O fundo externo aprovado é a tinta laranja animada de phone-ink.tsx, aplicada em toda a vitrine do iPhone.
 - Usuário solicitou unificação em `feature/projetosApp` ao finalizar Moody; integração limitada a essa branch, preservando develop e main.
 - Verificação da revisão: 7 testes de navegador passaram (4 de polish e 3 de navegação); capturas desktop/mobile revistas e ausência do bloco laranja confirmada visualmente.
 

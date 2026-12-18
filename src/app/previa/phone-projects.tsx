@@ -9,7 +9,7 @@ import { phoneApps } from './catalog';
 import { Photo } from './gallery';
 import { asset } from './asset';
 import type { PhoneSceneProps } from './phone-scene';
-import PhoneLight from './phone-light';
+import PhoneInk from './phone-ink';
 import {findPhoneCase} from './phone-cases';
 import PhoneLaunch from './phone-launch';
 import './phone.css';
@@ -101,7 +101,7 @@ export default function PhoneProjects({en}:{en:number}) {
   },[fail]);
   return <section className="phone-work" id="projetos" ref={section}>
     <div className="phone-stage">
-      <PhoneLight/>
+      <PhoneInk/>
       <div className="phone-title"><h2>{en?'Projects':'Projetos'}</h2></div>
       <div className="phone-studio">
         {Renderer && <div className="phone-canvas" style={{visibility:active?'visible':'hidden'}} aria-hidden>

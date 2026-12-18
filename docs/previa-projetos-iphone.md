@@ -43,12 +43,8 @@ A mesma home serve ao 3D e à alternativa em HTML. A expansão usa o plano da te
 
 Build, lint, 12 testes do projeto e quatro cenários de navegador em cada motor passaram. Foram comparadas capturas da home e do Flipp! de frente e inclinados. A revisão incluiu a troca entre desktop e 393 × 852 simulados. O preenchimento das áreas seguras no Safari do iPhone ainda precisa ser visto em aparelho real. A sequência mobile de ligar a tela e a integração de outros apps continuam para depois.
 
-## Experimento de tinta
+## Fundo aprovado da vitrine
 
-Micael gostou das ondas de `f5e358a` e do tamanho, da correção da sobreposição, da curvatura e da Dynamic Island. A prévia original permanece em `/previa?iphone=1#projetos`.
+Micael definiu o traço laranja animado como único fundo do dispositivo. PhoneProjects renderiza PhoneInk diretamente. A versão fria com linhas translúcidas e a seleção por parâmetro foram removidas. A vitrine usa /previa?iphone=1#projetos. Links antigos com fundo=tinta continuam abrindo o mesmo fundo.
 
-Na comparação visual, o fundo original tem várias linhas finas, frias e translúcidas que oscilam juntas. Na primeira tela do site, o cursor deixa um traço laranja opaco atrás do retrato. Ele varia de espessura com a velocidade, tem pontas redondas e convive com uma órbita fina. A abertura também usa uma silhueta líquida. A alternativa em `/previa?iphone=1&fundo=tinta#projetos` experimenta esse gesto atrás do iPhone. A escolha entre os fundos continua aberta.
-
-### Desenho durante o giro
-
-Na gravação de `2285614`, o laço, a curva direita e as gotas já aparecem juntos na entrada. A ponta arredondada termina antes da margem direita. Micael quer acompanhar a formação desse mesmo desenho conforme desce pela seção. A ponta deve entrar pela esquerda, voltar sobre o traço ao formar o laço, passar atrás do aparelho e alcançar a borda direita quando o giro termina. Ao subir, o percurso se desfaz na ordem inversa. A prévia usa o mesmo link da tinta e mantém o desenho completo para movimento reduzido.
+A ponta entra pela esquerda, forma o laço, passa atrás do aparelho e alcança a borda direita conforme o giro termina. Ao subir, o percurso se desfaz na ordem inversa. Com movimento reduzido, o desenho aparece completo.

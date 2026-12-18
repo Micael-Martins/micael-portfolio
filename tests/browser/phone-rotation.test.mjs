@@ -8,7 +8,7 @@ test('the 3D scene becomes ready after mounting and turns after the fade',async(
  const browser=await engine.launch();
  try {
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
-  await page.goto(base+'/previa?iphone=1&fundo=tinta#sobre');
+  await page.goto(base+'/previa?iphone=1#sobre');
   await page.locator('.phone-work').waitFor();
   const move=async position=>{
    await page.locator('.phone-work').evaluate((el,position)=>window.scrollTo({top:scrollY+el.getBoundingClientRect().top-innerHeight*position,behavior:'instant'}),position);
