@@ -14,8 +14,8 @@ function frame(rect: DOMRect, radius: number) {
   return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, borderRadius: radius };
 }
 
-export default function PhoneLaunch({en,section,busy}: {
-  en:number; section:RefObject<HTMLElement|null>; busy:RefObject<boolean>;
+export default function PhoneLaunch({en,section,busy,onReturn}: {
+  en:number; section:RefObject<HTMLElement|null>; busy:RefObject<boolean>; onReturn:()=>void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const plane = useRef<HTMLDivElement>(null);
@@ -206,8 +206,11 @@ export default function PhoneLaunch({en,section,busy}: {
       modal.close();
       document.documentElement.style.overflow=oldOverflow;
       if(source)window.scrollTo({top:originScroll,behavior:'instant'});
-      (source?.isConnected ? source : homeButton())?.focus({preventScroll:true});
       set('home');
+      onReturn();
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+      if(flight!==generation)return;
+      (source?.isConnected ? source : homeButton())?.focus({preventScroll:true});
       source=null;
     }
     function sync() {
@@ -269,7 +272,7 @@ export default function PhoneLaunch({en,section,busy}: {
       if(modal.open){modal.close();document.documentElement.style.overflow=oldOverflow;}
       busy.current=false;
     };
-  },[busy,section]);
+  },[busy,section,onReturn]);
   return <dialog className="phone-dialog" ref={dialog} aria-label={study.name} data-project={selected} data-phase={phase}
     onCancel={e=>{e.preventDefault();closeAction.current();}}>
     <audio ref={audio} loop preload="none"/>

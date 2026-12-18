@@ -42,6 +42,7 @@ export default function PhoneProjects({en}:{en:number}) {
   const [active,setActive]=useState(false);
   const fail=useCallback(()=>{setActive(false);setRenderer(null);},[]);
   const rendered=useCallback(()=>setActive(true),[]);
+  const returned=useCallback(()=>redraw.current?.(),[]);
   useEffect(()=>{
     const host=section.current!;
     // Hydration replaces the previous section. Reapply a direct fragment to its new target.
@@ -110,6 +111,6 @@ export default function PhoneProjects({en}:{en:number}) {
       </div>
       {active && <div className="phone-instruction"><ArrowDown aria-hidden size={16}/><span>{en?'Scroll to turn':'Role para girar'}</span></div>}
     </div>
-    <PhoneLaunch en={en} section={section} busy={busy}/>
+    <PhoneLaunch en={en} section={section} busy={busy} onReturn={returned}/>
   </section>;
 }

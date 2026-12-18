@@ -95,3 +95,40 @@ test('YADDA • English from the showcase and both video sources', async t => {
   await root.locator('.yadda-controls button').click();
   await root.waitFor({state: 'detached'});
 });
+
+test('YADDA • entrada e saída pela tela do iPhone 3D', async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({
+    viewport: {width:1440,height:900}, reducedMotion:'no-preference',
+  });
+  page.setDefaultTimeout(25000);
+  await page.goto(base + '#projetos');
+  if (!(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2')))) {
+    t.skip('WebGL indisponível neste navegador');
+    return;
+  }
+  await page.locator('#projetos.phone-work').evaluate(el =>
+    window.scrollTo({top:el.getBoundingClientRect().bottom + scrollY - innerHeight,behavior:'instant'}));
+  await page.locator('.phone-projected').waitFor();
+  await page.locator('#projetos.phone-work').evaluate(el =>
+    window.scrollTo({top:el.getBoundingClientRect().bottom + scrollY - innerHeight,behavior:'instant'}));
+  const icon = page.locator('[data-phone-app=yadda]');
+  await icon.click();
+  const dialog = page.locator('.phone-dialog');
+  await page.locator('.phone-dialog[data-phase=opening]').waitFor();
+  const root = page.locator('.yadda-case');
+  await root.waitFor();
+  assert.equal(await dialog.getAttribute('data-phase'), 'project');
+  await root.locator('.yadda-controls button').click();
+  await page.locator('.phone-dialog[data-phase=closing]').waitFor();
+  await page.locator('.phone-dialog[open]').waitFor({state:'hidden'});
+  await page.waitForFunction(() => document.activeElement?.dataset.phoneApp === 'yadda');
+  assert.equal(new URL(page.url()).hash, '#projetos');
+  assert.ok(await page.locator('.phone-projected').isVisible());
+  await icon.press('Enter');
+  await root.waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('.phone-dialog[open]').waitFor({state:'hidden'});
+  await page.waitForFunction(() => document.activeElement?.dataset.phoneApp === 'yadda');
+});
