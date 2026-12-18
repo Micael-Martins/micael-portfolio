@@ -38,6 +38,18 @@ const work = [
     'Fui o principal responsável pela interface do Modo Escuta, com exceção do orbe, criado por outro integrante da equipe. Também desenvolvi o motion da transição entre a tela inicial e a sessão de escuta.',
     'I was primarily responsible for the Listening Mode interface, except for the orb, which another team member created. I also developed the animated transition from the initial screen to the listening session.',
   ],
+  [
+    'Resolução de problemas em equipe',
+    'Solving problems together',
+    'Fui uma referência técnica para a equipe na investigação de problemas que as sugestões de IA não conseguiam resolver. Combinei essas ferramentas com análise própria para entender as causas, avaliar alternativas e ajudar os colegas a chegar a soluções.',
+    'I became a technical point of reference for teammates investigating problems that AI suggestions could not resolve. I combined these tools with my own analysis to understand causes, evaluate alternatives and help the team find solutions.',
+  ],
+  [
+    'Requisitos e regras de negócio',
+    'Requirements and business rules',
+    'Participei ativamente da definição de requisitos funcionais, não funcionais e regras de negócio. Essa participação ajudou a transformar as necessidades do projeto em comportamentos concretos do aplicativo.',
+    'I actively contributed to functional requirements, non-functional requirements and business rules. This helped turn the project’s needs into concrete application behavior.',
+  ],
 ] as const;
 
 function EventPhoto({ children, en, label }: { children: ReactNode; en: number; label: string }) {
