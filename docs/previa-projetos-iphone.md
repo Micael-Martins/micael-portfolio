@@ -48,3 +48,9 @@ Build, lint, 12 testes do projeto e quatro cenários de navegador em cada motor 
 Micael definiu o traço laranja animado como único fundo do dispositivo. PhoneProjects renderiza PhoneInk diretamente. A versão fria com linhas translúcidas e a seleção por parâmetro foram removidas. A vitrine usa /previa?iphone=1#projetos. Links antigos com fundo=tinta continuam abrindo o mesmo fundo.
 
 A ponta entra pela esquerda, forma o laço, passa atrás do aparelho e alcança a borda direita conforme o giro termina. Ao subir, o percurso se desfaz na ordem inversa. Com movimento reduzido, o desenho aparece completo.
+
+## Correção do retorno por histórico
+
+O retorno de um case podia iniciar uma rolagem nativa até a âncora #projetos enquanto a animação já encolhia para o ícone. Uma captura por quadro mostrou a rolagem variando de 3113 a 2170 px e o progresso do giro de 1 para 0,21 durante o fechamento. O pedido de redesenho ao final não corrigia essa disputa.
+
+PhoneLaunch agora preserva a posição de origem enquanto o diálogo está aberto, desativa temporariamente a restauração automática e a rolagem suave e redesenha a pose antes de medir o destino. As preferências anteriores de rolagem e histórico são restauradas ao fechar. O teste phone-return.test.mjs verifica rolagem e projeção a cada quadro nos quatro cases, usando botão, Escape e histórico.

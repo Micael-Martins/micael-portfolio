@@ -49,6 +49,13 @@ export default function PhoneLaunch({en,section,busy,onReturn}: {
     let backPending = false;
     let animation:ReturnType<typeof animate>|undefined;
     let oldOverflow = '';
+    let oldScrollBehavior = '';
+    let oldRestoration:ScrollRestoration = 'auto';
+    function restorePage() {
+      document.documentElement.style.overflow=oldOverflow;
+      document.documentElement.style.scrollBehavior=oldScrollBehavior;
+      history.scrollRestoration=oldRestoration;
+    }
     function set(next:Phase) {status=next;busy.current=next!=='home';setPhase(next);}
     function stop() {generation++;animation?.stop();}
     function homeButton() {
@@ -161,6 +168,10 @@ export default function PhoneLaunch({en,section,busy,onReturn}: {
       const flight=generation;
       if(!modal.open) {
         oldOverflow=document.documentElement.style.overflow;
+        oldScrollBehavior=document.documentElement.style.scrollBehavior;
+        oldRestoration=history.scrollRestoration;
+        history.scrollRestoration='manual';
+        document.documentElement.style.scrollBehavior='auto';
         document.documentElement.style.overflow='hidden';
         modal.showModal();
       }
@@ -181,9 +192,15 @@ export default function PhoneLaunch({en,section,busy,onReturn}: {
       if(status==='home' || (status==='closing' && !skipMotion))return;
       stop();
       const flight=generation;
-      const box=geometry();
       cancelMusic();
       set('closing');
+      // A history traversal can also navigate to #projetos. Cancel that
+      // scroll before measuring the OLED, and render its restored pose.
+      if(source)window.scrollTo({top:originScroll,behavior:'instant'});
+      onReturn();
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+      if(flight!==generation)return;
+      const box=geometry();
       if(!player.paused) {
         musicFade=animate(player.volume,0,{duration:.45,onUpdate:v=>{player.volume=v;}});
         await musicFade;
@@ -212,6 +229,7 @@ export default function PhoneLaunch({en,section,busy,onReturn}: {
       if(flight!==generation)return;
       (source?.isConnected ? source : homeButton())?.focus({preventScroll:true});
       source=null;
+      restorePage();
     }
     function sync() {
       backPending=false;
@@ -219,6 +237,11 @@ export default function PhoneLaunch({en,section,busy,onReturn}: {
       if(id && location.hash.startsWith('#app-')) {
         if(status==='home'||status==='closing'||current!==id) void open(id,false);
       } else void dismiss();
+    }
+    function keepOrigin() {
+      if(modal.open && source && status!=='home' && window.scrollY!==originScroll) {
+        window.scrollTo({top:originScroll,behavior:'instant'});
+      }
     }
     function click(e:MouseEvent) {
       const link=e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-phone-app], a[href="#app-flipp"], a[href="#app-moody"], a[href="#app-yadda"]') : null;
@@ -259,6 +282,7 @@ export default function PhoneLaunch({en,section,busy,onReturn}: {
     window.addEventListener('hashchange',sync);
     window.addEventListener('popstate',sync);
     window.addEventListener('resize',resize);
+    window.addEventListener('scroll',keepOrigin,true);
     queueMicrotask(()=>{if(modal.isConnected)sync();});
     return ()=>{
       cancelMusic();
@@ -269,7 +293,8 @@ export default function PhoneLaunch({en,section,busy,onReturn}: {
       window.removeEventListener('hashchange',sync);
       window.removeEventListener('popstate',sync);
       window.removeEventListener('resize',resize);
-      if(modal.open){modal.close();document.documentElement.style.overflow=oldOverflow;}
+      window.removeEventListener('scroll',keepOrigin,true);
+      if(modal.open){modal.close();restorePage();}
       busy.current=false;
     };
   },[busy,section,onReturn]);
