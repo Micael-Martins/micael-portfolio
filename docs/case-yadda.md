@@ -21,3 +21,9 @@ Nas aberturas de Orbeat e Flipp, o jogo circular e a tela vertical deixam bastan
 O [site do YADDA](https://github.com/manoeltelesps/yadda-site/tree/00ff770ee2847f50d31e6262344b164f46c69604) fornece ícone, prancha e tutorial. A frase falada segue a sequência de três botões do rodapé, com entrada em cascata e voz do navegador no idioma escolhido. A referência para o blob é ListeningBlob.swift e o grão de ListeningBlob.metal do app. A versão web adapta a forma e a paleta à rolagem.
 
 As fotos de Micael na PUCRS, da equipe e do telão foram convertidas para WebP. O vídeo vertical da apresentação preserva o áudio e tem reprodução manual. Os originais ficam fora do export.
+
+## Segunda rodada visual
+
+O mosaico inclinado recupera os 36 pictogramas e as cores por classe de palavra do site. O iPad acompanha o ponteiro e a borda do blob varia com quatro ondas sobrepostas. A animação da malha colorida é independente do contorno. O tutorial começa sem som quando 40% da área entra na tela e pausa ao sair. Com movimento reduzido, o tutorial tem início manual e a abertura fica estática.
+
+A prancha é uma demonstração com oito cartões, até doze escolhas e regras locais para os exemplos de conjugação. A fala depende das vozes do navegador. Confira “eu”, “querer”, “água” e “por favor”, apague a última palavra e acione “Falar”. As fotos da formatura podem ser ampliadas. Os créditos usam os quatro colegas listados no catálogo e encerram o case com a frase falada do site original.

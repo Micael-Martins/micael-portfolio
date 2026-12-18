@@ -7,9 +7,9 @@
 .yadda-case {
   --edge: max(5vw, 24px, env(safe-area-inset-left), env(safe-area-inset-right));
   --bar: calc(84px + env(safe-area-inset-top));
-  --paper: #fffaf5;
+  --paper: #fff;
   --ink: #1c1c1e;
-  --muted: #57514e;
+  --muted: #55555c;
   --orange: #ff8657;
   --case-divider: #29170e30;
   --case-chip: #ffffff6b;
@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: space-between;
   padding: env(safe-area-inset-top) var(--edge) 0;
-  background: #fffaf5e6;
+  background: #ffffffe0;
   backdrop-filter: blur(14px);
   border-bottom: 1px solid #29170e17;
 }
@@ -133,87 +133,6 @@
   height: auto;
   border-radius: 3% / 4%;
 }
-.yadda-blob {
-  position: fixed;
-  top: 14%;
-  right: 1.2%;
-  width: min(9vw, 158px);
-  aspect-ratio: 1;
-  pointer-events: none;
-  z-index: 2;
-  transform-origin: right center;
-}
-.yadda-blob .case-liquid {
-  position: absolute;
-  z-index: 0;
-  border-radius: 49% 51% 46% 54% / 54% 48% 52% 46%;
-  box-shadow: 0 12px 24px #ff86574a;
-  background: var(--orange);
-}
-.yadda-blob .case-liquid::after {
-  opacity: 0.24;
-  box-shadow:
-    inset 0 2px 4px white,
-    inset 0 -6px 9px white;
-  border-radius: inherit;
-}
-.yadda-blob span {
-  position: absolute;
-  inset: -16%;
-  background:
-    radial-gradient(ellipse at 55% 54%, #ffb700 2%, transparent 40%),
-    radial-gradient(at 50% 0, #ff6eb9 12%, transparent 48%),
-    radial-gradient(at 0 0, #d668e5 18%, transparent 47%),
-    radial-gradient(at 0 65%, #1cb5e3 14%, transparent 46%),
-    radial-gradient(at 50% 100%, #45bf59 12%, transparent 46%),
-    radial-gradient(at 100% 100%, #ffb700, transparent 44%), var(--orange);
-}
-.yadda-blob .case-liquid::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(at 42% 36%, transparent 35%, #220d0b33 79%);
-  box-shadow:
-    inset 1px 2px 4px #fffc,
-    inset 0 -3px 6px #fff9;
-}
-.yadda-blob span::after {
-  content: '';
-  position: absolute;
-  width: 9%;
-  height: 5%;
-  top: 30%;
-  left: 29%;
-  background: #fffe;
-  border-radius: 50%;
-  rotate: -32deg;
-  filter: blur(1px);
-  box-shadow: 5px 4px 14px 11px #fff8;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .yadda-blob .case-liquid {
-    animation: yadda-breathe 4s ease-in-out infinite alternate;
-  }
-  .yadda-blob span {
-    animation: yadda-flow 6s ease-in-out infinite alternate;
-  }
-}
-@keyframes yadda-breathe {
-  to {
-    border-radius: 54% 46% 55% 45% / 45% 56% 44% 55%;
-    transform: scale(0.95) rotate(9deg);
-  }
-}
-@keyframes yadda-flow {
-  from {
-    transform: translate(-5%, 3%);
-  }
-  to {
-    transform: translate(5%, -4%) rotate(-12deg);
-  }
-}
 .yadda-phrase {
   text-align: center;
   padding: 6vw 0;
@@ -279,11 +198,6 @@
     white-space: nowrap;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .yadda-blob {
-    position: absolute;
-  }
-}
 .yadda-inner {
   padding-block: clamp(70px, 8vw, 136px);
 }
@@ -328,7 +242,7 @@
   background: black;
 }
 .yadda-event {
-  background: #211c1b;
+  background: #1c1c1e;
   color: var(--paper);
   --muted: #dfd6d1;
   --case-divider: #fff3;
@@ -402,11 +316,6 @@
   margin: 0;
 }
 @media (max-width: 760px) {
-  .yadda-blob {
-    width: 15vw;
-    right: 1%;
-    top: 12%;
-  }
   .yadda-split,
   .yadda-listen,
   .yadda-work dl > div {
@@ -441,5 +350,255 @@
   }
   .yadda-work dl > div {
     gap: 12px;
+  }
+}
+.yadda-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #ff6eb9, #ff8657, #ffb700, #45bf59, #1cb5e3, #d668e5);
+}
+.yadda-demo {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: clamp(12px, 1.4vw, 22px);
+  margin: clamp(30px, 4vw, 68px) auto;
+}
+.yadda-pad,
+.yadda-voice {
+  border-radius: clamp(22px, 2.4vw, 36px);
+  padding: clamp(20px, 2.8vw, 42px);
+}
+.yadda-pad,
+.yadda-team {
+  background: #f5f5f7;
+}
+.yadda-pad h4,
+.yadda-team h3 {
+  font-size: clamp(23px, 2.1vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-bottom: 8px;
+}
+.yadda-pad > span {
+  color: var(--muted);
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+.yadda-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px);
+  margin-top: clamp(20px, 2vw, 32px);
+}
+.yadda-tiles button {
+  background-image: linear-gradient(#fff5, transparent);
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 1;
+  gap: 6%;
+  border-radius: 22%;
+  box-shadow:
+    0 8px 16px -9px #0004,
+    inset 0 1px 1px #fff7;
+  font-size: clamp(13px, 1.2vw, 19px);
+}
+.yadda-tiles img {
+  width: 54%;
+  height: 54%;
+  object-fit: contain;
+}
+.yadda-voice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  background: linear-gradient(#6cd1f3, #1cb5e3);
+}
+.yadda-voice > img {
+  width: 46%;
+  max-width: 160px;
+}
+.yadda-voice output {
+  display: grid;
+  align-items: center;
+  font-size: clamp(22px, 2.1vw, 36px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  min-height: 2.3em;
+}
+.yadda-voice > div {
+  display: flex;
+  gap: 8px;
+}
+.yadda-voice button {
+  border-radius: 32px;
+  padding: 0 18px;
+  background: #fff;
+  font-size: 16px;
+}
+.yadda-voice button:first-child {
+  background: #1c1c1e;
+  color: white;
+}
+.yadda-demo button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.yadda-team {
+  text-align: center;
+}
+.yadda-team .yadda-inner {
+  padding-block: clamp(52px, 6vw, 92px);
+}
+.yadda-team .yadda-label {
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.yadda-team h3 + p {
+  margin: 12px auto 0;
+  max-width: none;
+}
+.yadda-team .yadda-phrase {
+  padding: clamp(36px, 4vw, 60px) 0 0;
+}
+.yadda-team .yadda-phrase button {
+  background-image: linear-gradient(#ffffff38, transparent);
+}
+.yadda-controls a {
+  border-radius: 32px;
+  background: var(--orange);
+  padding-inline: 18px;
+}
+@media (max-width: 760px) {
+  .yadda-demo {
+    grid-template-columns: 1fr;
+    margin-bottom: 40px;
+  }
+  .yadda-tiles button {
+    font-size: clamp(10px, 2.8vw, 16px);
+    min-height: 60px;
+  }
+  .yadda-pad {
+    padding: 16px;
+  }
+  .yadda-voice {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    gap: 12px;
+    min-height: 154px;
+  }
+  .yadda-voice > img {
+    grid-row: span 2;
+    width: 100%;
+  }
+  .yadda-voice output {
+    font-size: 19px;
+  }
+  .yadda-voice > div {
+    justify-content: center;
+  }
+  .yadda-voice > span {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yadda-press a,
+  .yadda-press svg,
+  .yadda-voice button,
+  .yadda-controls a {
+    transition:
+      transform 0.35s ease,
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+  .yadda-press a:hover svg {
+    transform: translate(4px, -4px);
+  }
+  .yadda-voice button:enabled:hover,
+  .yadda-controls a:hover {
+    transform: translateY(-3px);
+  }
+  .yadda-voice[data-speaking='true'] > img {
+    animation: yadda-talk 0.42s ease-in-out infinite alternate;
+  }
+  @keyframes yadda-talk {
+    to {
+      transform: rotate(5deg) scale(1.09);
+    }
+  }
+}
+.yadda-case .yadda-photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  border-radius: clamp(12px, 1.4vw, 24px);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.yadda-photo svg,
+.yadda-case .yadda-lightbox button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  background: #111a;
+  color: white;
+  backdrop-filter: blur(12px);
+  border-radius: 50%;
+  padding: 10px;
+}
+.yadda-case .yadda-lightbox {
+  position: fixed;
+  margin: auto;
+  border: none;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #101013ef;
+  color: white;
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+}
+.yadda-case .yadda-lightbox button {
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  background: #29292d;
+  z-index: 1;
+}
+.yadda-case .yadda-lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.yadda-case:has(.yadda-lightbox[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yadda-photo img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .yadda-lightbox[open] img {
+    animation: yadda-zoom 0.36s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes yadda-zoom {
+    from {
+      transform: scale(0.94);
+      opacity: 0.35;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .yadda-photo:hover img {
+    transform: scale(1.04);
   }
 }

@@ -29,6 +29,19 @@ for (const mobile of [true, false]) {
     assert.equal(await page.locator('dialog[open]').count(), 1);
     assert.ok(await root.evaluate(el => el.scrollWidth <= el.clientWidth));
     await root.locator('.yadda-jump').click();
+    const tiles = root.locator('.yadda-tiles button');
+    for (const index of [0,1,2,3]) await tiles.nth(index).click();
+    assert.equal(await root.locator('.yadda-voice output').innerText(), 'Eu quero água, por favor');
+    await root.getByRole('button',{name:'Apagar última palavra'}).click();
+    await root.getByRole('button',{name:'Falar',exact:true}).click();
+    assert.deepEqual(await page.evaluate(() => window.spoken.pop()), ['Eu quero água', 'pt-BR']);
+    await root.getByRole('button',{name:'Parar',exact:true}).click();
+    await root.locator('.yadda-photo').first().click();
+    await root.locator('.yadda-lightbox[open]').waitFor();
+    await page.keyboard.press('Escape');
+    await root.locator('.yadda-lightbox[open]').waitFor({state:'hidden'});
+    assert.equal(await root.isVisible(),true);
+    assert.match(await root.locator('.yadda-team').innerText(), /Dara Cirielli, Linda Marie, Manoel Pedro e Marcos Albuquerque/);
     const words = root.locator('.yadda-phrase button');
     for (const button of await words.all()) {
       if (mobile) await button.tap();

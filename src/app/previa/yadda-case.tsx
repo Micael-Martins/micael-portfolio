@@ -1,12 +1,14 @@
 import Image from 'next/image';
-import { ArrowDown, ArrowLeft, ArrowUpRight, Volume2 } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { ArrowLeft, ArrowUpRight, Volume2, ZoomIn, X } from 'lucide-react';
+import { motion, useReducedMotion, useScroll } from 'motion/react';
+import { useEffect, useRef, type RefObject, type ReactNode } from 'react';
 import { asset } from './asset';
 import { projectById } from './catalog';
 import { useCaseReveal } from './case-motion';
 import { yaddaPress } from './yadda-press';
 import './yadda-case.css';
+import { YaddaBoard, useYaddaVoice } from './yadda-board';
+import { ListeningBlob, YaddaHero } from './yadda-art';
 
 const media = (file: string) => asset('iphone/yadda/' + file);
 const project = projectById('yadda');
@@ -44,45 +46,87 @@ const work = [
   ],
 ] as const;
 
-function ListeningBlob({ root }: { root: RefObject<HTMLElement | null> }) {
-  const reduced = useReducedMotion();
-  const { scrollY } = useScroll({ container: root });
-  const top = useTransform(scrollY, [0, 600], ['14%', '48%']);
-  const scale = useTransform(scrollY, [0, 600], [1, 0.3]);
+function EventPhoto({ children, en, label }: { children: ReactNode; en: number; label: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <motion.div className="yadda-blob" aria-hidden style={reduced ? undefined : { top, scale }}>
-      <div className="case-liquid">
-        <span />
-      </div>
-    </motion.div>
+    <>
+      <button
+        type="button"
+        className="yadda-photo"
+        aria-label={(en ? 'Enlarge photo of ' : 'Ampliar foto de ') + label}
+        onClick={() => dialog.current?.showModal()}
+      >
+        {children}
+        <ZoomIn aria-hidden />
+      </button>
+      <dialog
+        className="yadda-lightbox"
+        aria-label={label}
+        ref={dialog}
+        onCancel={(event) => event.stopPropagation()}
+        onClick={() => dialog.current?.close()}
+      >
+        <button type="button" aria-label={en ? 'Close photo' : 'Fechar foto'}>
+          <X />
+        </button>
+        {children}
+      </dialog>
+    </>
+  );
+}
+
+function Tutorial({ root, en }: { root: RefObject<HTMLElement | null>; en: number }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    let visible = false;
+    let resume = !reduced;
+    function pause() {
+      if (visible) resume = false;
+    }
+    function play() {
+      resume = true;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.4;
+        if (!visible) video.pause();
+        else if (resume)
+          void video.play().catch(() => {
+            resume = false;
+          });
+      },
+      { root: root.current, threshold: [0, 0.4] },
+    );
+    video.addEventListener('pause', pause);
+    video.addEventListener('play', play);
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener('pause', pause);
+      video.removeEventListener('play', play);
+      video.pause();
+    };
+  }, [root, reduced]);
+  return (
+    <video
+      ref={ref}
+      controls
+      muted
+      playsInline
+      preload="none"
+      poster={media(en ? 'escuta-en.jpg' : 'escuta.jpg')}
+      src={media('escuta-tutorial.mp4')}
+      aria-label={en ? 'Listening Mode walkthrough in Portuguese' : 'Demonstração do Modo Escuta'}
+    />
   );
 }
 
 function Phrase({ en }: { en: number }) {
   const reduced = useReducedMotion();
-  const [failed, setFailed] = useState(false);
-  const voice = useRef<SpeechSynthesisUtterance | null>(null);
-  useEffect(
-    () => () => {
-      if (voice.current) window.speechSynthesis.cancel();
-    },
-    [],
-  );
-  function speak(word: string) {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return setFailed(true);
-    window.speechSynthesis.cancel();
-    const line = new SpeechSynthesisUtterance(word);
-    voice.current = line;
-    line.lang = en ? 'en-US' : 'pt-BR';
-    line.onerror = () => {
-      if (voice.current === line) setFailed(true);
-    };
-    line.onend = () => {
-      if (voice.current === line) voice.current = null;
-    };
-    setFailed(false);
-    window.speechSynthesis.speak(line);
-  }
+  const { failed, speak } = useYaddaVoice(en);
   const words = en ? ['independence', 'to', 'communicate'] : ['autonomia', 'para', 'se comunicar'];
   return (
     <div className="yadda-phrase">
@@ -126,6 +170,7 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
   const root = useRef<HTMLElement>(null);
   const idea = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ container: root });
   useCaseReveal(root, en);
   return (
     <article className="yadda-case" lang={en ? 'en' : 'pt-BR'} ref={root}>
@@ -137,50 +182,13 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
         <a href={project.url}>
           App Store <ArrowUpRight size={16} />
         </a>
+        <motion.span className="yadda-progress" aria-hidden style={{ scaleX: scrollYProgress }} />
       </header>
       <ListeningBlob root={root} />
-      <div className="yadda-hero">
-        <div>
-          <p className="yadda-label">
-            {en ? 'AAC for iPad' : 'CAA para iPad'} <span /> 2026
-          </p>
-          <h2>YADDA</h2>
-          <p className="yadda-lead">
-            {en ? (
-              <>
-                An iPad app that turns pictures into speech. I helped build the{' '}
-                <strong>communication board</strong> and <strong>Listening Mode</strong>.
-              </>
-            ) : (
-              <>
-                Um app para iPad que transforma imagens em fala. Trabalhei na{' '}
-                <strong>prancha de comunicação</strong> e no <strong>Modo Escuta</strong>.
-              </>
-            )}
-          </p>
-          <button
-            className="yadda-jump"
-            onClick={() => idea.current?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })}
-          >
-            <ArrowDown size={18} />
-            {en ? 'Explore the project' : 'Explore o projeto'}
-          </button>
-        </div>
-        <figure className="yadda-ipad">
-          <Image
-            priority
-            unoptimized
-            src={media(en ? 'prancha-en.jpg' : 'prancha.jpg')}
-            width={1600}
-            height={1200}
-            alt={
-              en
-                ? 'The YADDA board with picture cards and a sentence ready to speak'
-                : 'Prancha do YADDA com cartões ilustrados e a frase “Eu quero água” pronta para falar'
-            }
-          />
-        </figure>
-      </div>
+      <YaddaHero
+        en={en}
+        onExplore={() => idea.current?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })}
+      />
       <div className="case-tech">
         <span>{en ? 'Technologies' : 'Tecnologias'}</span>
         <ul>
@@ -201,19 +209,11 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
               : 'O YADDA é um app de Comunicação Aumentativa e Alternativa (CAA). Na prancha, você pode escolher imagens, digitar palavras ou combinar as duas coisas. Quando a frase está pronta, o iPad lê em voz alta.'}
           </p>
         </div>
-        <Phrase en={en} />
+        <YaddaBoard en={en} />
       </section>
       <section className="yadda-inner yadda-listen">
         <figure className="yadda-ipad">
-          <video
-            controls
-            muted
-            playsInline
-            preload="none"
-            poster={media(en ? 'escuta-en.jpg' : 'escuta.jpg')}
-            src={media('escuta-tutorial.mp4')}
-            aria-label={en ? 'Listening Mode walkthrough in Portuguese' : 'Demonstração do Modo Escuta'}
-          />
+          <Tutorial root={root} en={en} />
         </figure>
         <div>
           <p className="yadda-label">{en ? 'Listening Mode' : 'Modo Escuta'}</p>
@@ -239,36 +239,42 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
             </p>
           </div>
           <figure className="yadda-stage">
-            <Image
-              unoptimized
-              src={media('palco.webp')}
-              width={2096}
-              height={1179}
-              alt={
-                en
-                  ? 'Graduates on stage under the five app icons, with YADDA in the center'
-                  : 'Formandos no palco diante dos cinco ícones de aplicativos, com o YADDA ao centro'
-              }
-            />
+            <EventPhoto en={en} label={en ? 'graduation' : 'formatura'}>
+              <Image
+                unoptimized
+                src={media('palco.webp')}
+                width={2096}
+                height={1179}
+                alt={
+                  en
+                    ? 'Graduates on stage under the five app icons, with YADDA in the center'
+                    : 'Formandos no palco diante dos cinco ícones de aplicativos, com o YADDA ao centro'
+                }
+              />
+            </EventPhoto>
           </figure>
           <div className="yadda-memories">
             <figure>
-              <Image
-                unoptimized
-                src={media('pucrs.webp')}
-                width={900}
-                height={1200}
-                alt={en ? 'Our group at PUCRS in Porto Alegre' : 'Nosso grupo na PUCRS, em Porto Alegre'}
-              />
+              <EventPhoto en={en} label={en ? 'our group' : 'nosso grupo'}>
+                <Image
+                  unoptimized
+                  src={media('pucrs.webp')}
+                  width={900}
+                  height={1200}
+                  alt={en ? 'Our group at PUCRS in Porto Alegre' : 'Nosso grupo na PUCRS, em Porto Alegre'}
+                />
+              </EventPhoto>
             </figure>
             <figure>
-              <Image
-                unoptimized
-                src={media('retrato.webp')}
-                width={675}
-                height={1200}
-                alt={en ? 'Micael at PUCRS' : 'Micael na PUCRS'}
-              />
+              <EventPhoto en={en} label={en ? 'Micael at PUCRS' : 'Micael na PUCRS'}>
+                <Image
+                  unoptimized
+                  src={media('retrato.webp')}
+                  width={675}
+                  height={1200}
+                  alt={en ? 'Micael at PUCRS' : 'Micael na PUCRS'}
+                />
+              </EventPhoto>
             </figure>
             <figure>
               <video
@@ -333,6 +339,17 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
           ))}
         </dl>
       </section>
+      <footer className="yadda-team">
+        <div className="yadda-inner">
+          <p className="yadda-label">{en ? 'Built together' : 'Construído em equipe'}</p>
+          <h3>Apple Developer Academy · UCB · 2026</h3>
+          <p>
+            {en ? 'With' : 'Com'}{' '}
+            {new Intl.ListFormat(en ? 'en' : 'pt-BR').format(project.team?.split(', ') ?? [])}.
+          </p>
+          <Phrase en={en} />
+        </div>
+      </footer>
     </article>
   );
 }
