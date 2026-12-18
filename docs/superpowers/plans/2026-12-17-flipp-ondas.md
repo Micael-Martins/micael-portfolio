@@ -6,6 +6,8 @@
 
 **Architecture:** Alterar somente o componente e CSS do Flipp. Usar curvas SVG ou CSS decorativas, sem interferir no scroll container e no motion compartilhado.
 
+**Revisão solicitada após a prévia:** substituir o fundo fixo por áreas de cor ligadas às seções, separadas por ondas que percorrem a janela na rolagem. Manter a composição alternada. Verificar desktop/mobile, transições nos dois sentidos, ausência de bordas retas e contraste; reaproveitar as verificações de vídeo/navegação e casos com movimento reduzido. Atualizar guia e entregar revisão ao agente GitHub após validação.
+
 **Tech Stack:** React, TypeScript, CSS, Next.js existentes.
 
 **Spec:** [Design](../specs/2026-12-17-flipp-ondas-design.md).
@@ -31,3 +33,7 @@ Verificar texto sobre curvas, legibilidade das imagens no celular, ausência de 
 Lint e build estático aprovados; mídia Flipp confirmada no export. Testes de navegador dos três cases: 6/6 aprovados. Conferência adicional do Flipp em 1440, 393, 320 e 852px: sem overflow, fechamento funcional e vídeo pausado com movimento reduzido; inglês e reprodução/pausa aprovados, sem erros JavaScript. Ondas estáticas; revelações existentes preservadas.
 
 Testes gerais: 11/12 aprovados. Falha preexistente em `tests/experience.test.mjs` (home procura `<Intro` em `src/app/page.tsx`). Ambos os arquivos permanecem idênticos ao HEAD base, que já não contém `<Intro`. Esse ajuste fora do escopo não foi feito. A nova composição continua pendente da avaliação visual de Micael.
+
+### Revisão após feedback — regiões durante a rolagem
+
+Fundo fixo substituído por regiões creme, dourado e creme quente ligadas às seções, com três transições SVG em ondas. Conferência em 1440px e 393px confirmou que cada onda se desloca com o conteúdo e retorna ao subir, e permanece visível com transparência reduzida. Capturas de todas as transições inspecionadas nos dois tamanhos. Conferência de navegação/vídeo em 1440/393/320/852px e inglês aprovada. Lint, build estático e 6/6 testes de navegador aprovados novamente. Teste de decoração ajustado para validar todos os elementos ocultos, agora que há várias ondas. A falha geral da home acima permanece fora deste escopo.

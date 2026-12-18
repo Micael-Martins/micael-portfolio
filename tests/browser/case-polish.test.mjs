@@ -11,7 +11,7 @@ for(const app of ['moody','flipp','orbeat'])for(const reducedMotion of ['reduce'
    const root=page.locator(`.${app}-case`);
    await root.waitFor();
    assert.equal(await root.locator('.case-tech li').allTextContents().then(items=>items.join(',')),({moody:'macOS,SwiftUI,SwiftData',flipp:'iOS,SwiftUI,SwiftData',orbeat:'iOS,Swift,UIKit,SpriteKit'})[app]);
-   if(app!=='orbeat')assert.equal(await root.locator('.case-liquid').getAttribute('aria-hidden'),'true');
+   if(app!=='orbeat')assert.ok(await root.locator('.case-liquid').evaluateAll(els=>els.length>0&&els.every(el=>el.getAttribute('aria-hidden')==='true')));
    const last=root.locator('dd').last();
    if(reducedMotion==='no-preference'){
     await page.waitForFunction(selector=>document.querySelector(selector)?.hasAttribute('data-case-reveal'),`.${app}-case dd:last-child`);

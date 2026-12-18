@@ -41,6 +41,17 @@ const work = [
   ],
 ] as const;
 
+function FlippWave() {
+  return (
+    <div className="case-liquid flipp-wave-transition" aria-hidden="true">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+        <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35 L1450 210 H-10Z" fill="currentColor" />
+        <path d="M-10 145 C230 12 440 25 710 110 S1190 185 1450 35" fill="none" stroke="#916a3c" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </div>
+  );
+}
+
 export default function FlippCase({
   en,
   onClose,
@@ -68,25 +79,6 @@ export default function FlippCase({
   }, []);
   return (
     <article className="flipp-case" ref={root}>
-      <div className="case-liquid flipp-waves" aria-hidden="true">
-        <svg viewBox="0 0 1440 1000" preserveAspectRatio="none" focusable="false">
-          <defs>
-            <linearGradient id="flipp-wave-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#ffda65" />
-              <stop offset="55%" stopColor="#f6c846" />
-              <stop offset="100%" stopColor="#ffe598" />
-            </linearGradient>
-            <linearGradient id="flipp-wave-light" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ffdc70" />
-              <stop offset="100%" stopColor="#fff0bb" />
-            </linearGradient>
-          </defs>
-          <path d="M-40 820 C220 620 440 660 710 760 S1190 850 1480 490 L1480 1040 H-40Z" fill="url(#flipp-wave-gold)" />
-          <path d="M-40 820 C220 620 440 660 710 760 S1190 850 1480 490" fill="none" stroke="#8a6031" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
-          <path d="M-40 970 C220 800 420 950 740 970 S1190 730 1480 860 L1480 1040 H-40Z" fill="url(#flipp-wave-light)" />
-          <path d="M-40 970 C220 800 420 950 740 970 S1190 730 1480 860" fill="none" stroke="#98713c" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
-        </svg>
-      </div>
       <header className="flipp-controls">
         <button onClick={onClose}>
           <ArrowLeft size={19} />
@@ -201,67 +193,81 @@ export default function FlippCase({
         ref={details}
         aria-labelledby="flipp-details-title"
       >
-        <div className="flipp-section-intro">
-          <p className="flipp-kicker">{en ? "The idea" : "A ideia"}</p>
-          <h3 id="flipp-details-title">
-            {en
-              ? "A reading habit with personality."
-              : "Um hábito de leitura com personalidade."}
-          </h3>
-          <p>
-            {en
-              ? "Flipp combines a reading timer, page-turn cues and a personal library. Sessions can be free or timed, with books organized into collections."
-              : "O Flipp combina um cronômetro de leitura, avisos para virar a página e uma biblioteca pessoal. As sessões podem ser livres ou cronometradas, com livros organizados em coleções."}
-          </p>
-        </div>
-        <div className="flipp-screens">
-          <section className="flipp-moment" aria-labelledby="flipp-library-title">
-            <div className="flipp-moment-copy">
-              <p className="flipp-kicker">{en ? "01 — Your library" : "01 — Sua biblioteca"}</p>
-              <h4 id="flipp-library-title">{en ? "A place for every book." : "Um lugar para cada livro."}</h4>
-              <p>{en
-                ? "Create collections, personalize your books and pick up where you left off. Your recent reads stay close at hand."
-                : "Crie coleções, personalize seus livros e retome de onde parou. Suas leituras recentes ficam sempre por perto."}</p>
+        <div className="flipp-region flipp-region-library">
+          <FlippWave />
+          <div className="flipp-inner">
+            <div className="flipp-section-intro">
+              <p className="flipp-kicker">{en ? "The idea" : "A ideia"}</p>
+              <h3 id="flipp-details-title">
+                {en
+                  ? "A reading habit with personality."
+                  : "Um hábito de leitura com personalidade."}
+              </h3>
+              <p>
+                {en
+                  ? "Flipp combines a reading timer, page-turn cues and a personal library. Sessions can be free or timed, with books organized into collections."
+                  : "O Flipp combina um cronômetro de leitura, avisos para virar a página e uma biblioteca pessoal. As sessões podem ser livres ou cronometradas, com livros organizados em coleções."}
+              </p>
             </div>
-            <figure>
-              <Image unoptimized width={640} height={1387} src={asset("flipp2.jpg")}
-                alt={en ? "Flipp library with recent books and personalized collections" : "Biblioteca do Flipp com livros recentes e coleções personalizadas"} />
-            </figure>
-          </section>
-          <section className="flipp-moment flipp-moment-reading" aria-labelledby="flipp-reading-title">
-            <div className="flipp-moment-copy">
-              <p className="flipp-kicker">{en ? "02 — Reading session" : "02 — Sessão de leitura"}</p>
-              <h4 id="flipp-reading-title">{en ? "Set the pace. Turn the page." : "Encontre o ritmo. Vire a página."}</h4>
-              <p>{en
-                ? "Choose a free or timed session. The animated book marks each Flipp while you keep your attention on reading."
-                : "Escolha uma sessão livre ou com tempo definido. O livro animado marca cada Flipp enquanto sua atenção continua na leitura."}</p>
+            <div className="flipp-screens">
+              <section className="flipp-moment" aria-labelledby="flipp-library-title">
+                <div className="flipp-moment-copy">
+                  <p className="flipp-kicker">{en ? "01 — Your library" : "01 — Sua biblioteca"}</p>
+                  <h4 id="flipp-library-title">{en ? "A place for every book." : "Um lugar para cada livro."}</h4>
+                  <p>{en
+                    ? "Create collections, personalize your books and pick up where you left off. Your recent reads stay close at hand."
+                    : "Crie coleções, personalize seus livros e retome de onde parou. Suas leituras recentes ficam sempre por perto."}</p>
+                </div>
+                <figure>
+                  <Image unoptimized width={640} height={1387} src={asset("flipp2.jpg")}
+                    alt={en ? "Flipp library with recent books and personalized collections" : "Biblioteca do Flipp com livros recentes e coleções personalizadas"} />
+                </figure>
+              </section>
             </div>
-            <figure>
-              <Image unoptimized width={640} height={1387} src={asset("flipp1.jpg")}
-                alt={en ? "Flipp reading session with animated pages, timer and Flipp count" : "Sessão de leitura do Flipp com páginas animadas, cronômetro e contagem de Flipps"} />
-            </figure>
-          </section>
+          </div>
         </div>
-        <div className="flipp-section-intro flipp-work">
-          <p className="flipp-kicker">{en ? "My work" : "Meu trabalho"}</p>
-          <h3>
-            {en ? "One product, end to end." : "Um produto, de ponta a ponta."}
-          </h3>
-          <p>
-            {en
-              ? "I owned every stage of this independent project, from the initial question and feature organization to the iOS implementation."
-              : "Fui responsável por cada etapa deste projeto independente: da pergunta inicial e organização das funcionalidades à implementação no iOS."}
-          </p>
+        <div className="flipp-region flipp-region-reading">
+          <FlippWave />
+          <div className="flipp-inner flipp-screens">
+            <section className="flipp-moment flipp-moment-reading" aria-labelledby="flipp-reading-title">
+              <div className="flipp-moment-copy">
+                <p className="flipp-kicker">{en ? "02 — Reading session" : "02 — Sessão de leitura"}</p>
+                <h4 id="flipp-reading-title">{en ? "Set the pace. Turn the page." : "Encontre o ritmo. Vire a página."}</h4>
+                <p>{en
+                  ? "Choose a free or timed session. The animated book marks each Flipp while you keep your attention on reading."
+                  : "Escolha uma sessão livre ou com tempo definido. O livro animado marca cada Flipp enquanto sua atenção continua na leitura."}</p>
+              </div>
+              <figure>
+                <Image unoptimized width={640} height={1387} src={asset("flipp1.jpg")}
+                  alt={en ? "Flipp reading session with animated pages, timer and Flipp count" : "Sessão de leitura do Flipp com páginas animadas, cronômetro e contagem de Flipps"} />
+              </figure>
+            </section>
+          </div>
         </div>
-        <dl>
-          {work.map(([titlePt, titleEn, copyPt, copyEn]) => (
-            <div className="flipp-work-row" key={titlePt}>
-              <dt>{en ? titleEn : titlePt}</dt>
-              <dd>{en ? copyEn : copyPt}</dd>
+        <div className="flipp-region flipp-region-work">
+          <FlippWave />
+          <div className="flipp-inner">
+            <div className="flipp-section-intro flipp-work">
+              <p className="flipp-kicker">{en ? "My work" : "Meu trabalho"}</p>
+              <h3>
+                {en ? "One product, end to end." : "Um produto, de ponta a ponta."}
+              </h3>
+              <p>
+                {en
+                  ? "I owned every stage of this independent project, from the initial question and feature organization to the iOS implementation."
+                  : "Fui responsável por cada etapa deste projeto independente: da pergunta inicial e organização das funcionalidades à implementação no iOS."}
+              </p>
             </div>
-          ))}
-        </dl>
-
+            <dl>
+              {work.map(([titlePt, titleEn, copyPt, copyEn]) => (
+                <div className="flipp-work-row" key={titlePt}>
+                  <dt>{en ? titleEn : titlePt}</dt>
+                  <dd>{en ? copyEn : copyPt}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </section>
     </article>
   );

@@ -13,7 +13,7 @@
   overflow-x: hidden;
   overscroll-behavior: contain;
   scroll-padding-top: var(--bar);
-  background: #fff9e5;
+  background: #fffbe3;
   color: #4f321e;
 }
 .flipp-case button {
@@ -62,7 +62,7 @@
   font-weight: 600;
 }
 .flipp-hero,
-.flipp-details {
+.flipp-inner {
   width: min(84%, 1380px);
   margin: auto;
 }
@@ -175,7 +175,8 @@
   white-space: nowrap;
 }
 .flipp-details {
-  padding: clamp(48px, 8vh, 100px) 0 max(80px, env(safe-area-inset-bottom));
+  width: 100%;
+  padding: 0;
 }
 .flipp-section-intro {
   display: grid;
@@ -203,8 +204,7 @@
 }
 .flipp-screens {
   display: grid;
-  gap: clamp(90px, 12vw, 180px);
-  margin: clamp(70px, 9vw, 140px) 0 clamp(90px, 12vw, 180px);
+  margin: clamp(70px, 9vw, 140px) 0 0;
 }
 .flipp-moment {
   display: grid;
@@ -251,8 +251,7 @@
   grid-row: 1;
 }
 .flipp-work {
-  border-top: 1px solid #cdbb9b;
-  padding-top: clamp(48px, 8vh, 100px);
+  padding-top: 0;
 }
 .flipp-details dl {
   margin: clamp(40px, 6vw, 90px) 0 0;
@@ -296,7 +295,7 @@
     --bar: calc(68px + env(safe-area-inset-top));
   }
   .flipp-hero,
-  .flipp-details {
+  .flipp-inner {
     width: calc(100% - 2 * var(--edge));
   }
   .flipp-hero {
@@ -368,22 +367,73 @@
 
 .flipp-case { position:relative;isolation:isolate;--liquid-edge:#b1956224;--liquid-light:#ffffff85;--liquid-shade:#cfa45310;--case-divider:#b1956240;--case-chip:#ffffff38; }
 
-/* The App Store artwork carries through the full reading surface. */
-.flipp-case .flipp-waves {
-  background: #fffbe3;
+/* Structural color regions travel with the content, including reduced motion. */
+.flipp-case .case-tech {
+  margin-bottom: clamp(200px, 19vw, 290px);
 }
-.flipp-waves svg {
+.flipp-region {
+  position: relative;
+  isolation: isolate;
+  background: var(--region-color);
+  padding: clamp(55px, 7vw, 105px) 0 clamp(210px, 19vw, 290px);
+}
+.flipp-region-library {
+  --region-color: #ffe29a;
+  background: linear-gradient(#ffe29a, #ffebbb);
+}
+.flipp-region-reading {
+  --region-color: #ffefd9;
+  background: linear-gradient(#ffefd9, #fff4e5);
+}
+.flipp-region-work {
+  --region-color: #fffbe3;
+  padding-bottom: max(90px, env(safe-area-inset-bottom));
+}
+.flipp-region > .flipp-inner {
+  position: relative;
+  z-index: 1;
+}
+.flipp-case .flipp-wave-transition {
+  display: block;
+  position: absolute;
+  inset: auto 0 auto;
+  top: -199px;
+  height: 200px;
+  z-index: 0;
+  overflow: visible;
+  color: var(--region-color);
+  pointer-events: none;
+}
+.flipp-case .flipp-wave-transition::after {
+  content: none;
+}
+.flipp-wave-transition svg {
   display: block;
   width: 100%;
   height: 100%;
 }
+.flipp-region-reading > .flipp-screens {
+  margin: 0 auto;
+}
 .flipp-case .flipp-kicker {
   color: #79542e;
 }
+.flipp-region-library .flipp-section-intro > p:last-child {
+  color: #65492f;
+}
 @media (max-width: 760px) {
-  .flipp-waves svg {
-    width: 210%;
-    max-width: none;
-    margin-left: -55%;
+  .flipp-case .case-tech {
+    margin-bottom: 165px;
+  }
+  .flipp-region {
+    padding-top: 35px;
+    padding-bottom: 175px;
+  }
+  .flipp-case .flipp-wave-transition {
+    top: -119px;
+    height: 120px;
+  }
+  .flipp-region-work {
+    padding-bottom: max(70px, env(safe-area-inset-bottom));
   }
 }
