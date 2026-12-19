@@ -45,4 +45,4 @@
 .ios .topbar .sound-particles {
  color:#c24416;--spark-start:24px;--spark-open:33px;--spark-fade:41px;--spark-end:46px;
 }
-.ios .topbar .sound-particles i { width:4px;height:4px;margin:-2px;box-shadow:0 0 0 1px #ffffff66; }
+.ios .topbar .sound-particles i { width:3px;height:3px;margin:-1.5px; }
