@@ -77,3 +77,5 @@ Implementação em prévia, aguardando avaliação visual. Flipp permanece prese
 | Participantes de YADDA e Moody. | Dados existentes em `src/app/previa/catalog.ts`, preservados nesta revisão. | Conteúdo previamente registrado; sem inferir funções individuais. |
 
 Comparação com a imagem enviada: preservar alinhamento à esquerda, divisória fina e respiro no encerramento do Orbeat; promover os nomes à hierarquia principal, mantendo instituição e ano em texto secundário. A referência orienta os créditos, sem copiar seu fundo para YADDA. A aprovação desta revisão ainda está pendente.
+
+Ajuste solicitado em 19/12/2026: nomes no rodapé do Orbeat usam a mesma escala de tamanho do Moody (`clamp(23px, 2.5vw, 38px)`).

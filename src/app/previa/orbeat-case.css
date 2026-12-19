@@ -116,7 +116,7 @@
 .orbeat-team { position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 100%,#ffffff0a,transparent 65%),#0a0a0a; }
 .orbeat-team-inner { position:relative;width:min(84%,1380px);margin:auto;border-top:1px solid #ffffff26;padding:clamp(48px,7vw,100px) 0 max(64px,env(safe-area-inset-bottom)); }
 .orbeat-team .orbeat-kicker { margin-bottom:28px; }
-.ios .orbeat-team h3 { font-size:clamp(26px,3.4vw,52px);line-height:1.18;letter-spacing:-.04em;max-width:32ch;text-wrap:balance; }
+.ios .orbeat-team h3 { font-size:clamp(23px,2.5vw,38px);line-height:1.18;letter-spacing:-.04em;max-width:32ch;text-wrap:balance; }
 .orbeat-team-inner>p:last-child { font-size:clamp(14px,1.15vw,18px);color:#999;line-height:1.6;margin-top:24px; }
 .orbeat-team-orbit { position:absolute;width:1000px;aspect-ratio:1;border:1px solid #ffffff16;border-radius:50%;right:-28%;top:-210%;transform:rotate(-25deg);box-shadow:0 0 50px #ffffff04,inset 0 0 40px #ffffff04;pointer-events:none;z-index:-1; }
 .orbeat-team-orbit::after { content:'';position:absolute;inset:50px;border:1px solid #ffffff0b;border-radius:50%; }
