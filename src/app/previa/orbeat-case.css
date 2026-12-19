@@ -14,7 +14,7 @@
   position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
   height:var(--bar);padding:env(safe-area-inset-top) var(--edge) 0;background:black;
 }
-.orbeat-controls button:first-child {border-radius:22px;padding:0 12px;margin-left:-12px}
+.orbeat-controls>button:first-child {border-radius:22px;padding:0 12px;margin-left:-12px}
 .orbeat-track {border:1px solid #383838;border-radius:24px;padding:0 18px}
 .orbeat-track:hover {background:#181818}
 .orbeat-track span {display:flex;gap:2px;align-items:center;height:20px}

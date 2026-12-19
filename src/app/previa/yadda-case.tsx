@@ -1,3 +1,4 @@
+import SoundToggle from './sound-toggle';
 import Image from 'next/image';
 import { ArrowLeft, ArrowUpRight, Volume2, ZoomIn, X } from 'lucide-react';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
@@ -185,9 +186,10 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
           <ArrowLeft size={19} />
           {en ? 'Projects' : 'Projetos'}
         </button>
+        <div className="case-actions"><SoundToggle en={en}/>
         <a href={project.url}>
           App Store <ArrowUpRight size={16} />
-        </a>
+        </a></div>
         <motion.span className="yadda-progress" aria-hidden style={{ scaleX: scrollYProgress }} />
       </header>
       <YaddaHero

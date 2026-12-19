@@ -1,3 +1,4 @@
+import SoundToggle from './sound-toggle';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { ArrowDown, ArrowLeft, Pause, Play } from 'lucide-react';
 import { asset } from './asset';
@@ -99,12 +100,13 @@ export default function OrbeatCase({en, audio, onClose}: {
       <button onClick={onClose} aria-label={en ? 'Back to apps' : 'Voltar aos aplicativos'}>
         <ArrowLeft size={19}/>{en ? 'Projects' : 'Projetos'}
       </button>
+      <div className="case-actions"><SoundToggle en={en}/>
       <button className="orbeat-track" onClick={() => toggle(audio.current)} aria-label={playing
         ? (en ? 'Pause Low Wave' : 'Pausar Low Wave') : (en ? 'Play Low Wave' : 'Tocar Low Wave')}>
         <span aria-hidden="true" data-playing={playing}><i/><i/><i/><i/><i/></span>
         Low Wave
         {playing ? <Pause size={13} fill="currentColor"/> : <Play size={13} fill="currentColor"/>}
-      </button>
+      </button></div>
     </header>
     <div className="orbeat-hero">
       <div className="orbeat-halo" aria-hidden="true"/>

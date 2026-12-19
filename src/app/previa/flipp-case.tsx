@@ -1,3 +1,4 @@
+import SoundToggle from './sound-toggle';
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowUpRight, Pause, Play } from "lucide-react";
@@ -110,11 +111,12 @@ export default function FlippCase({
           <ArrowLeft size={19} />
           {en ? "Projects" : "Projetos"}
         </button>
+        <div className="case-actions"><SoundToggle en={en}/>
         {store && (
           <a href={store}>
             App Store <ArrowUpRight size={16} />
           </a>
-        )}
+        )}</div>
       </header>
       <div className="flipp-hero">
         <div className="flipp-intro">

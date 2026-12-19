@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect, useRef, type FocusEvent, type PointerEvent } from 'react';
-import { Volume2, VolumeX, ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, X } from 'lucide-react';
+import { ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, X } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaReact, FaSwift } from 'react-icons/fa6';
 import { usePortfolioAudio } from './intro';
+import SoundToggle from './sound-toggle';
 import { HeaderMark } from './header-mark';
 import { Archive, Details, Features, Photo } from './gallery';
 import { events, heroProjects, projects, projectById } from './catalog';
@@ -26,7 +27,7 @@ function swap({currentTarget}:PointerEvent | FocusEvent) {
 }
 
 function Header({en,toggle,phoneStudy}: {en:number;toggle:()=>void;phoneStudy:boolean}) {
-  const {audible,unsupported,toggleSound,play,opening}=usePortfolioAudio();
+  const {play,opening}=usePortfolioAudio();
   const [active,setActive]=useState(0);
   const [open,setOpen]=useState(false);
   const menu = useRef<HTMLButtonElement>(null);
@@ -69,11 +70,7 @@ function Header({en,toggle,phoneStudy}: {en:number;toggle:()=>void;phoneStudy:bo
       </a>)}
     </nav>
     <div className="right">
-      <button className="sound-toggle" type="button" onClick={toggleSound} disabled={unsupported}
-        aria-pressed={audible} aria-label={en?'Sound effects':'Efeitos sonoros'}>
-        {opening && !unsupported && <span className="sound-hint" aria-hidden><i/><i/><i/><i/><i/></span>}
-        {audible?<Volume2 size={18}/>:<VolumeX size={18}/>}
-      </button>
+      <SoundToggle en={en} hint/>
       <button className="language" onClick={toggle} aria-label={en?'Mudar para português':'Switch to English'}><b>{en?'EN':'PT'}</b> / {en?'PT':'EN'}</button>
       <a className="talk" href="#contato">{en?'Get in touch':'Vamos conversar'} <ArrowUpRight size={17}/></a>
     </div>

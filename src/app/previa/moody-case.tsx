@@ -1,3 +1,4 @@
+import SoundToggle from './sound-toggle';
 import { useRef } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowLeft, ArrowUpRight, Monitor } from 'lucide-react';
@@ -32,7 +33,7 @@ export default function MoodyCase({en,onClose}:{en:number;onClose:()=>void}) {
     <div className="case-liquid" aria-hidden="true"><i/><i/><i/></div>
     <header className="moody-controls">
       <button onClick={onClose}><ArrowLeft size={18}/>{en?'Projects':'Projetos'}</button>
-      <a href="https://github.com/Ph-Alves/Challenge15" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a>
+      <div className="case-actions"><SoundToggle en={en}/><a href="https://github.com/Ph-Alves/Challenge15" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a></div>
     </header>
     <div className="moody-hero">
       <div className="moody-intro">

@@ -1,3 +1,4 @@
+import SoundToggle from './sound-toggle';
 import { asset } from './asset';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
@@ -150,7 +151,7 @@ export function Details({en}: {en:number}) {
     onCancel={e=>{e.preventDefault();close()}}
     onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}>
     {p && <>
-      <button className="close pill" onClick={close}>{en?'Close':'Fechar'} <X size={19}/></button>
+      <div className="case-actions detail-controls"><SoundToggle en={en}/><button className="close pill" onClick={close}>{en?'Close':'Fechar'} <X size={19}/></button></div>
       <div className="case-inner">
         <div className="case-gallery">
           <div className={'active-shot '+(p.screens?'':'artwork')} key={slide}
