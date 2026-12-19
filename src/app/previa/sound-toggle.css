@@ -31,12 +31,18 @@
 @media(prefers-reduced-motion:no-preference) {
  .sound-particles i { animation:sound-spark .8s ease-out both; }
  @keyframes sound-spark {
-  0% { opacity:0;transform:rotate(var(--angle)) translateX(14px) scale(.8); }
-  20% { opacity:.95;transform:rotate(var(--angle)) translateX(23px) scale(1); }
-  70% { opacity:.6;transform:rotate(var(--angle)) translateX(32px) scale(.85); }
-  100% { opacity:0;transform:rotate(var(--angle)) translateX(36px) scale(.6); }
+  0% { opacity:0;transform:rotate(var(--angle)) translateX(var(--spark-start,14px)) scale(.8); }
+  20% { opacity:.95;transform:rotate(var(--angle)) translateX(var(--spark-open,23px)) scale(1); }
+  70% { opacity:.6;transform:rotate(var(--angle)) translateX(var(--spark-fade,32px)) scale(.85); }
+  100% { opacity:0;transform:rotate(var(--angle)) translateX(var(--spark-end,36px)) scale(.6); }
  }
 }
 @media(prefers-reduced-motion:reduce) {
  .sound-particles { border:1px solid currentColor;opacity:.65; }
 }
+
+/* Home needs a stronger accent against its pale and translucent navigation. */
+.ios .topbar .sound-particles {
+ color:#c24416;--spark-start:24px;--spark-open:33px;--spark-fade:41px;--spark-end:46px;
+}
+.ios .topbar .sound-particles i { width:4px;height:4px;margin:-2px;box-shadow:0 0 0 1px #ffffff66; }
