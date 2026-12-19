@@ -74,3 +74,5 @@
 
 .moody-case { position:relative;isolation:isolate;--liquid-edge:#ffffff12;--liquid-light:#c2c6d00d;--liquid-shade:#06060833;--case-divider:#ffffff22;--case-chip:#ffffff06; }
 .ios .moody-team { min-height:0;text-align:left;border-radius:0;background:transparent;color:inherit;perspective:none; }
+
+.moody-team p.moody-team-names { font-size:clamp(23px,2.5vw,38px);line-height:1.35;letter-spacing:-.035em;color:#ececf0;max-width:38ch;margin-bottom:18px;text-wrap:balance; }

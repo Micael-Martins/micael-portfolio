@@ -102,3 +102,31 @@
 }
 @keyframes orbeat-arrive {from {opacity:0;transform:translateY(12px)}}
 @keyframes orbeat-meter {from {transform:scaleY(.35)}to {transform:scaleY(1.2)}}
+
+/* Orbital light stays attached to the content as the case scrolls. */
+.orbeat-hero { position:relative;isolation:isolate; }
+.orbeat-halo { position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 76% 46%,#ffffff0c,transparent 52%); }
+.orbeat-stage { filter:drop-shadow(0 0 36px #ffffff0b); }
+.orbeat-rings i { border-color:#ffffff24; }
+.orbeat-rings i:nth-child(2) { border-color:#ffffff17; }
+.orbeat-rings i:nth-child(3) { border-color:#ffffff0d; }
+.orbeat-contributions { position:relative; }
+.orbeat-contributions dl>div { transition:background-color .25s ease; }
+@media(hover:hover) { .orbeat-contributions dl>div:hover { background:#ffffff04; } }
+.orbeat-team { position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 100%,#ffffff0a,transparent 65%),#0a0a0a; }
+.orbeat-team-inner { position:relative;width:min(84%,1380px);margin:auto;border-top:1px solid #ffffff26;padding:clamp(48px,7vw,100px) 0 max(64px,env(safe-area-inset-bottom)); }
+.orbeat-team .orbeat-kicker { margin-bottom:28px; }
+.ios .orbeat-team h3 { font-size:clamp(26px,3.4vw,52px);line-height:1.18;letter-spacing:-.04em;max-width:32ch;text-wrap:balance; }
+.orbeat-team-inner>p:last-child { font-size:clamp(14px,1.15vw,18px);color:#999;line-height:1.6;margin-top:24px; }
+.orbeat-team-orbit { position:absolute;width:1000px;aspect-ratio:1;border:1px solid #ffffff16;border-radius:50%;right:-28%;top:-210%;transform:rotate(-25deg);box-shadow:0 0 50px #ffffff04,inset 0 0 40px #ffffff04;pointer-events:none;z-index:-1; }
+.orbeat-team-orbit::after { content:'';position:absolute;inset:50px;border:1px solid #ffffff0b;border-radius:50%; }
+@media(max-width:760px) {
+ .orbeat-team-inner { width:calc(100% - 2 * var(--edge)); }
+ .orbeat-team-orbit { width:650px;right:-130%;top:-100%; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .orbeat-rings i { animation:orbeat-orbit 65s linear infinite; }
+ .orbeat-rings i:nth-child(2) { animation-duration:90s;animation-direction:reverse; }
+ .orbeat-rings i:nth-child(3) { animation-duration:115s; }
+ @keyframes orbeat-orbit { to { rotate:360deg; } }
+}

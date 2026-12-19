@@ -347,11 +347,9 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
       <footer className="yadda-team">
         <div className="yadda-inner">
           <p className="yadda-label">{en ? 'Built together' : 'Construído em equipe'}</p>
-          <h3>Apple Developer Academy · UCB · 2026</h3>
-          <p>
-            {en ? 'With' : 'Com'}{' '}
+          <h3>
             {new Intl.ListFormat(en ? 'en' : 'pt-BR').format(project.team?.split(', ') ?? [])}.
-          </p>
+          </h3>
           <Phrase en={en} />
         </div>
       </footer>

@@ -107,6 +107,7 @@ export default function OrbeatCase({en, audio, onClose}: {
       </button>
     </header>
     <div className="orbeat-hero">
+      <div className="orbeat-halo" aria-hidden="true"/>
       <div className="orbeat-intro">
         <p className="orbeat-meta">{en ? 'iOS game' : 'Jogo para iOS'} <span/> 2025</p>
         <h2><span>O</span>rbeat</h2>
@@ -131,5 +132,13 @@ export default function OrbeatCase({en, audio, onClose}: {
         <dt>{en ? title : pt}</dt><dd>{en ? english : copy}</dd>
       </div>)}</dl>
     </section>
+    <footer className="orbeat-team">
+      <div className="orbeat-team-orbit" aria-hidden="true"/>
+      <div className="orbeat-team-inner">
+        <p className="orbeat-kicker">{en ? 'Built together' : 'Construído em equipe'}</p>
+        <h3>{new Intl.ListFormat(en ? 'en' : 'pt-BR').format(['Fabrício Tosta', 'Lucas Vasconcelos', 'Manoel Pedro', 'Paulo Henrique'])}.</h3>
+        <p>{en ? 'A rhythm game made together at Apple Developer Academy · UCB · 2025.' : 'Um jogo de ritmo criado em equipe na Apple Developer Academy · UCB · 2025.'}</p>
+      </div>
+    </footer>
   </article>;
 }

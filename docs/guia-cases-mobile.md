@@ -65,3 +65,15 @@ Use `rg` para localizar código e assets, `ffmpeg` e `ffprobe` para examinar e p
 ## Estrutura harmonizada dos três cases
 
 Orbeat, Flipp e Moody apresentam abertura com texto e mídia, faixa de tecnologias com uma única divisória superior, introdução em duas colunas e contribuições em linhas com título/descrição. No celular, as colunas se empilham. O Orbeat preserva preto, branco, órbitas, gameplay e trilha sonora; a estrutura compartilhada não exige repetir a decoração dos outros apps. As revelações utilizam `useCaseReveal`, com alternativa de movimento reduzido. Não repetir linhas imediatamente abaixo da faixa e acima da primeira seção. O Flipp retoma as ondas das peças da App Store em regiões presas ao conteúdo: abertura creme, ideia/biblioteca dourado suave, leitura em creme quente/pêssego claro e contribuições creme. Ondas largas com contorno marrom fino separam as cores e atravessam a tela com a rolagem; o fundo não fica fixo. Biblioteca e sessão de leitura aparecem em dois momentos alternados, com imagens inteiras. A composição, as cores e as transições por rolagem foram aprovadas por Micael. A nova ondulação do topo de cada região aguarda aceite visual: os caminhos SVG mudam de forma em ciclos completos de 14–16 segundos, deslocando cristas e vales com fases diferentes. Contorno e preenchimento pertencem ao mesmo caminho, com base fixa além do canvas e versão estática para movimento reduzido. A luz quente difusa se desloca lentamente na abertura e nas regiões. As cores estruturais permanecem com transparência reduzida; os créditos encerram o Moody sem links de histórico.
+
+
+## Revisão dos créditos e Orbeat — 19/12/2026
+
+Implementação em prévia, aguardando avaliação visual. Flipp permanece preservado. Orbeat mantém a composição preta e branca, com luz difusa atrás do gameplay, órbitas lentas (estáticas com movimento reduzido) e créditos no encerramento. Moody passa a destacar os nomes antes da instituição; YADDA promove os participantes ao título e retira a linha institucional do rodapé, preservando seus estilos.
+
+| Afirmação | Fonte | Certeza |
+| --- | --- | --- |
+| Orbeat tem autoria compartilhada entre Fabrício Tosta, Lucas Vasconcelos, Manoel Pedro, Micael Martins e Paulo Henrique. | [Descrição do repositório Rhythm-Challenge](https://github.com/Micael-Martins/Rhythm-Challenge), consultada em 19/12/2026. | Confirmada pela declaração de autoria no repositório. |
+| Participantes de YADDA e Moody. | Dados existentes em `src/app/previa/catalog.ts`, preservados nesta revisão. | Conteúdo previamente registrado; sem inferir funções individuais. |
+
+Comparação com a imagem enviada: preservar alinhamento à esquerda, divisória fina e respiro no encerramento do Orbeat; promover os nomes à hierarquia principal, mantendo instituição e ano em texto secundário. A referência orienta os créditos, sem copiar seu fundo para YADDA. A aprovação desta revisão ainda está pendente.
