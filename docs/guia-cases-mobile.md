@@ -80,4 +80,4 @@ Comparação com a imagem enviada: preservar alinhamento à esquerda, divisória
 
 Ajuste solicitado em 19/12/2026: nomes no rodapé do Orbeat usam a mesma escala de tamanho do Moody (`clamp(23px, 2.5vw, 38px)`).
 
-O controle global de efeitos sonoros deve permanecer acessível no cabeçalho de todos os cases e nas páginas do acervo, compartilhando o estado da home por `SoundToggle`. O controle da trilha Low Wave do Orbeat permanece uma ação própria.
+O controle global de som deve permanecer acessível no cabeçalho de todos os cases e nas páginas do acervo, com a mesma aparência e estado da home por `SoundToggle`. O mute abrange efeitos, vídeos, música Low Wave e todas as falas do YADDA; interrompe a fala em andamento e impede novas falas enquanto silenciado. Ao reativar, preserva a preferência de mute própria de cada vídeo. O play/pause de Low Wave permanece uma ação própria, subordinada ao mute global.

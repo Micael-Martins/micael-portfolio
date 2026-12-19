@@ -3,6 +3,7 @@
 import { createContext, useContext, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 import { createIntroSound } from './intro-sound';
+import { useGlobalMediaMute } from './global-media-mute';
 
 const AudioControls=createContext<{
   opening:ReactNode; audible:boolean; unsupported:boolean; toggleSound:()=>void;
@@ -18,6 +19,7 @@ export function Intro({children}:{children:ReactNode}) {
   const skipRequested=useRef(false);
   const [audible,setAudible]=useState(false);
   const [unsupported,setUnsupported]=useState(false);
+  useGlobalMediaMute(audible);
   function silence(){
     sound.current?.stop();
     sound.current=null;

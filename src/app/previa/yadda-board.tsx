@@ -3,6 +3,7 @@ import { Delete, Play, Square } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from './asset';
+import { usePortfolioAudio } from './intro';
 
 const tiles = [
   ['eu', 'eu', 'I', '#ffb700'],
@@ -31,6 +32,7 @@ function sentence(indices: number[], en: number) {
 }
 
 export function useYaddaVoice(en: number) {
+  const {audible}=usePortfolioAudio();
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const voice = useRef<SpeechSynthesisUtterance | null>(null);
@@ -49,7 +51,15 @@ export function useYaddaVoice(en: number) {
     },
     [],
   );
+  useEffect(()=>{
+    if(!audible && voice.current) {
+      voice.current=null;
+      window.speechSynthesis?.cancel();
+      setPlaying(false);
+    }
+  },[audible]);
   function speak(text: string) {
+    if(!audible)return;
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return setFailed(true);
     window.speechSynthesis.cancel();
     const line = new SpeechSynthesisUtterance(text);
