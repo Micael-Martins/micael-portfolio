@@ -286,6 +286,7 @@ export default function YaddaCase({ en, onClose }: { en: number; onClose: () => 
             <figure>
               <video
                 controls
+                data-sound-content
                 playsInline
                 preload="none"
                 src={media('graduation.mp4')}

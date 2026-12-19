@@ -4,6 +4,7 @@ import { createContext, useContext, type ReactNode, useCallback, useEffect, useR
 
 import { createIntroSound } from './intro-sound';
 import { useGlobalMediaMute } from './global-media-mute';
+import {signalSoundActivity, useMediaSoundActivity} from './sound-activity';
 
 const AudioControls=createContext<{
   opening:ReactNode; audible:boolean; unsupported:boolean; toggleSound:()=>void;
@@ -20,6 +21,7 @@ export function Intro({children}:{children:ReactNode}) {
   const [audible,setAudible]=useState(false);
   const [unsupported,setUnsupported]=useState(false);
   useGlobalMediaMute(audible);
+  useMediaSoundActivity();
   function silence(){
     sound.current?.stop();
     sound.current=null;
@@ -182,7 +184,7 @@ export function Intro({children}:{children:ReactNode}) {
       <noscript><style>{'.preview-opening{display:none}'}</style></noscript>
     </div>;
   return <AudioControls.Provider value={{opening,audible,unsupported,toggleSound,
-    play:(kind,index)=>sound.current?.interaction(kind,index)}}>
+    play:(kind,index)=>{signalSoundActivity();sound.current?.interaction(kind,index)}}}>
     {children}
   </AudioControls.Provider>;
 }

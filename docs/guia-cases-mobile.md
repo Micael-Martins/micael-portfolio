@@ -81,3 +81,8 @@ Comparação com a imagem enviada: preservar alinhamento à esquerda, divisória
 Ajuste solicitado em 19/12/2026: nomes no rodapé do Orbeat usam a mesma escala de tamanho do Moody (`clamp(23px, 2.5vw, 38px)`).
 
 O controle global de som deve permanecer acessível no cabeçalho de todos os cases e nas páginas do acervo, com a mesma aparência e estado da home por `SoundToggle`. O mute abrange efeitos, vídeos, música Low Wave e todas as falas do YADDA; interrompe a fala em andamento e impede novas falas enquanto silenciado. Ao reativar, preserva a preferência de mute própria de cada vídeo. O play/pause de Low Wave permanece uma ação própria, subordinada ao mute global.
+
+
+### Padrão global de indicação sonora
+
+O botão `SoundToggle` emite seis partículas breves nas ações com áudio, inclusive se o site estiver mudo, para indicar que aquela ação possui som disponível. Efeitos da home e todas as falas do YADDA passam por `signalSoundActivity()` no momento da ação. Novas interações com áudio personalizado devem usar essa mesma função, sem implementar partículas locais. Elementos `<audio>` são reconhecidos automaticamente; vídeos que possuem áudio devem declarar `data-sound-content`. Mídias em reprodução sinalizam ao iniciar e a cada 3 segundos (incluindo a trilha do Orbeat), cessando ao pausar, terminar ou sair do case. Vídeos silenciosos de demonstração não devem receber esse atributo. Apenas o botão da página/modal ativo reage. Com movimento reduzido, as partículas são substituídas por um contorno breve e estático. A indicação é visual e não altera o mute global, nem inicia áudio.

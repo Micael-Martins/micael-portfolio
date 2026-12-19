@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from './asset';
 import { usePortfolioAudio } from './intro';
+import {signalSoundActivity} from './sound-activity';
 
 const tiles = [
   ['eu', 'eu', 'I', '#ffb700'],
@@ -59,6 +60,7 @@ export function useYaddaVoice(en: number) {
     }
   },[audible]);
   function speak(text: string) {
+    signalSoundActivity();
     if(!audible)return;
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return setFailed(true);
     window.speechSynthesis.cancel();
