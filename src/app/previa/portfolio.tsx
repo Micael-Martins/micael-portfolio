@@ -186,7 +186,7 @@ function About({en}:{en:number}) {
   const [expanded,expand]=useState(false);
   const current=skills[selected];
   const project=projects.find(p=>p.id===current.id);
-  const copy=en?'I build iOS apps in Brasília. I am a Software Engineering graduate from UCB and an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.':'Desenvolvo apps para iOS em Brasília. Sou formado em Engenharia de Software pela UCB e Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.';
+  const copy=en?'I build iOS apps in Brasília. I am completing my Software Engineering degree at UCB and am an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.':'Desenvolvo apps para iOS em Brasília. Estou concluindo Engenharia de Software pela UCB e sou Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.';
   return <section className="about-ios inset" id="sobre">
     <h2 className="kicker"><Photo file="original.jpg" alt="Micael Martins" />{en?'About me':'Sobre mim'}</h2>
     <p className="bio"><span className="sr-only">{copy}</span>
@@ -236,7 +236,7 @@ export default function Portfolio() {
     </section>
     <section className="journey inset" id="trajetoria">
       <h2>{en?'Journey':'Trajetória'}</h2>
-      <ol>{events.map(event=><li key={event.date}>
+      <ol>{events.map(event=><li key={event.title[0]}>
         <small>{event.date}</small><strong>{event.title[en]}</strong><p>{event.description[en]}</p>
         {event.projectIds.length>0 && <div className="period-apps">
           {event.projectIds.map((id,i)=>{
