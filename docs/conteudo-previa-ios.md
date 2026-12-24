@@ -6,11 +6,11 @@ Rodada de 14/12/2026. Sol 6.1, esforço médio solicitado. Escopo autorizado ape
 
 Português aprovado para teste de conteúdo
 
-> Desenvolvo apps para iOS em Brasília. Sou formado em Engenharia de Software pela UCB e ex-participante da Apple Developer Academy. Busco alinhar meu trabalho às práticas de design e engenharia da Apple. Gosto de cuidar dos detalhes que você sente a cada toque.
+> Desenvolvo apps para iOS em Brasília. Sou formado em Engenharia de Software pela UCB e Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
 
 Inglês
 
-> I build iOS apps in Brasília. I am a Software Engineering graduate from UCB and an Apple Developer Academy alumnus. My work is guided by Apple’s design and engineering practices. I like working on the details you feel with each touch.
+> I build iOS apps in Brasília. I am a Software Engineering graduate from UCB and an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
 
 A frase final foi preservada literalmente nos dois idiomas. Formação concluída e saída da Academy seguem informação direta de Micael nesta rodada, que substitui o estado anterior do Notion. Não foi atribuída certificação ou aprovação da Apple.
 
