@@ -443,3 +443,8 @@ html:has(.ios),body:has(.ios) {
   .ios .scene {min-height:0}
   .ios .frame {min-height:0}
 }
+
+/* Keep the desktop journey headings on one line; mobile keeps natural wrapping. */
+@media(min-width:941px){
+ .ios .journey strong{font-size:clamp(22px,2.4vw,52px);white-space:nowrap}
+}

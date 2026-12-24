@@ -90,14 +90,14 @@ export const featuredProjects = [withIcon('flipp'), withIcon('yadda')];
 
 export const events = [
   {
-    "date": "2026",
+    "date": "2027",
     "title": [
-      "Formação em Engenharia de Software · UCB",
-      "Software Engineering education · UCB"
+      "Conclusão de curso",
+      "Degree completion"
     ],
     "description": [
-      "Estou concluindo minha formação em Engenharia de Software pela Universidade Católica de Brasília. Essa base orienta meu trabalho na criação de aplicativos, conectando decisões técnicas, qualidade de software e cuidado com a experiência de uso.",
-      "I am completing my Software Engineering degree at Universidade Católica de Brasília. This foundation guides my app development work, connecting technical decisions, software quality and care for the user experience."
+      "Com conclusão prevista para 2027, minha formação em Engenharia de Software pela Universidade Católica de Brasília fortalece a base do meu trabalho na criação de aplicativos, conectando decisões técnicas, qualidade de software e cuidado com a experiência de uso.",
+      "Expected to graduate in 2027, my Software Engineering education at Universidade Católica de Brasília strengthens the foundation of my app development work, connecting technical decisions, software quality and care for the user experience."
     ],
     "projectIds": []
   },
@@ -123,44 +123,20 @@ export const events = [
   {
     "date": "2025",
     "title": [
-      "Embaixador · Apple Developer Academy",
-      "Ambassador · Apple Developer Academy"
+      "Embaixador",
+      "Ambassador"
     ],
     "description": [
-      "Fui eleito embaixador da turma, representando os participantes e facilitando a comunicação com os facilitadores. Essa experiência abriu espaço para mobilizar colegas em torno de novas ideias e iniciativas.",
-      "I was elected cohort ambassador, representing participants and facilitating communication with the facilitators. This experience gave me the opportunity to bring colleagues together around new ideas and initiatives."
-    ],
-    "projectIds": []
-  },
-  {
-    "date": "—",
-    "title": [
-      "Tech Day · Idealizador",
-      "Tech Day · Founder"
-    ],
-    "description": [
-      "Criei o Tech Day para ajudar estudantes a conhecer possibilidades na tecnologia e enxergar caminhos para o próprio futuro. Como embaixador da Apple Developer Academy, convidei colegas a somar conhecimentos e experiências à iniciativa independente, que alcançou mais de 600 alunos de cinco escolas particulares.",
-      "I created Tech Day to help students explore opportunities in technology and see possible paths for their future. As an Apple Developer Academy ambassador, I invited colleagues to contribute their knowledge and experience to this independent initiative, which reached over 600 students at five private schools."
-    ],
-    "projectIds": []
-  },
-  {
-    "date": "2024",
-    "title": [
-      "Descoberta do desenvolvimento iOS",
-      "Discovering iOS development"
-    ],
-    "description": [
-      "A possibilidade de participar da Apple Developer Academy despertou minha curiosidade pelo desenvolvimento iOS. Comecei a estudar antes de entrar para conhecer a área e descobrir se aquele caminho fazia sentido para mim. Nesse contato, encontrei no mobile uma área que queria seguir.",
-      "The possibility of joining Apple Developer Academy sparked my curiosity about iOS development. I began studying before joining to explore the field and find out whether it was right for me. Through that experience, I discovered that mobile development was a path I wanted to pursue."
+      "Fui eleito embaixador da turma na Apple Developer Academy, representando os participantes e facilitando a comunicação com os facilitadores. Nessa posição, convidei colegas a participar do Tech Day, iniciativa independente que idealizei para apresentar áreas e carreiras em tecnologia a estudantes. Juntos, alcançamos mais de 600 alunos de cinco escolas particulares.",
+      "I was elected cohort ambassador at Apple Developer Academy, representing participants and facilitating communication with the facilitators. In this role, I invited colleagues to join Tech Day, an independent initiative I created to introduce students to technology fields and careers. Together, we reached over 600 students at five private schools."
     ],
     "projectIds": []
   },
   {
     "date": "2023",
     "title": [
-      "Freelancer em desenvolvimento front-end",
-      "Freelance front-end development"
+      "Freelancer · Front-end",
+      "Freelancer · Front-end"
     ],
     "description": [
       "No primeiro ano da faculdade, levei o que aprendia em front-end para meus primeiros sites como freelancer. Foi meu primeiro contato com o mercado e com a possibilidade de usar tecnologia para ajudar pessoas a apresentar suas marcas, seus produtos e dar forma às suas ideias.",
