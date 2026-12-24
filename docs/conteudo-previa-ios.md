@@ -31,7 +31,7 @@ A estrutura existente continua com cinco seletores, agora Swift, Arquiteturas, R
 
 O perfil [LinkedIn](https://www.linkedin.com/in/micaelmoura/) está no projeto, mas a consulta web não conseguiu abri-lo. Não foi possível conferir seu cronograma completo. A trajetória usa somente os períodos documentados no Notion e os projetos já comprovados.
 
-- Fevereiro de 2023 corresponde ao início da UCB. A conclusão é informação direta atual, sem inventar mês/ano do diploma.
+- O início da UCB foi corrigido para janeiro de 2023 na conferência abaixo. A graduação está em fase de conclusão, conforme informação direta de Micael em 23/12/2026; mês e ano do diploma não foram confirmados.
 - Meados de 2024 corresponde ao início dos estudos iOS informado em novembro de 2026.
 - 2025–2026 corresponde à Academy e à atuação no programa. Não preencher meses de entrada e saída sem fonte.
 - 2026 reúne YADDA, Choice Chamber, Game Stack, Amparo e TaskFlow. A associação é por ano de projeto, não data de início/fim de emprego.
@@ -71,9 +71,15 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 
 - iOS App Developer na Academy de fevereiro de 2025 a fevereiro de 2026.
 - Junior iOS Developer na Academy de março de 2026 até o momento, conforme o perfil. O término continua pendente. Prevalece a informação direta de que é ex-participante, sem publicar “atual”.
-- Embaixador de março de 2025 a março de 2026. Período e descrição incorporados à trajetória existente.
+- Embaixador somente em 2025, conforme correção direta de Micael em 23/12/2026, que substitui o período anteriormente extraído do LinkedIn.
 - Desenvolvedor trainee na Advancyn de maio a junho de 2023, com WordPress e Figma. Incorporado à trajetória.
-- UCB exibe janeiro de 2023–janeiro de 2027. Corrigido o início para janeiro de 2023, mantendo a declaração direta de graduação concluída. Não inserir janeiro de 2027 como conclusão efetiva.
+- UCB exibe janeiro de 2023–janeiro de 2027. O início foi em janeiro de 2023. Conforme correção direta de Micael em 23/12/2026, a graduação está em fase de conclusão. Não inserir janeiro de 2027 como conclusão efetiva.
 - [Publicação sobre testes](https://www.linkedin.com/feed/update/urn:li:activity:7439333479441592320/) confirma vídeo produzido por Micael sobre XCTest, Swift Testing e testes unitários. A descrição de Swift agora menciona compartilhamento de aprendizados, sem afirmar cobertura robusta dos apps. Essa evidência substitui a pendência anterior de Swift Testing.
 - Publicação em destaque informa início do YADDA em 8 de setembro de 2026. A vitrine permanece com os seis apps escolhidos. Orbeat e Moody citados no perfil não foram reinseridos.
 - Nenhuma mudança de UI, foto ou movimento nesta conferência.
+
+## Atualização de trajetória — 23/12/2026
+
+- Informação direta mais recente de Micael: formação em Engenharia de Software pela Universidade Católica de Brasília em fase de conclusão. Substitui a declaração anterior de formação já concluída; não há data exata confirmada. O marco de início da graduação foi substituído pelo de formação, situado em 2026 como estado atual.
+- Embaixadoria exercida somente em 2025, corrigindo o período anterior.
+- Nesta rodada foram atualizados somente esses dois marcos em português e inglês. Sobre mim e os demais marcos permanecem para integração/revisão posterior.
