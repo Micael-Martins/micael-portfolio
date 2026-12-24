@@ -96,8 +96,8 @@ export const events = [
       "Degree completion"
     ],
     "description": [
-      "Com conclusão prevista para 2027, minha formação em Engenharia de Software pela Universidade Católica de Brasília fortalece a base do meu trabalho na criação de aplicativos, conectando decisões técnicas, qualidade de software e cuidado com a experiência de uso.",
-      "Expected to graduate in 2027, my Software Engineering education at Universidade Católica de Brasília strengthens the foundation of my app development work, connecting technical decisions, software quality and care for the user experience."
+      "Concluí minha graduação em Engenharia de Software pela Universidade Católica de Brasília, consolidando uma base que conecta decisões técnicas, qualidade de software e cuidado com a experiência de uso. Essa formação fortaleceu minha maneira de pensar e desenvolver aplicativos.",
+      "I completed my Software Engineering degree at Universidade Católica de Brasília, building a foundation that connects technical decisions, software quality and care for the user experience. This education strengthened the way I think about and develop apps."
     ],
     "projectIds": []
   },
