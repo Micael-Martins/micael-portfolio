@@ -31,7 +31,7 @@ A estrutura existente continua com cinco seletores, agora Swift, Arquiteturas, R
 
 O perfil [LinkedIn](https://www.linkedin.com/in/micaelmoura/) está no projeto, mas a consulta web não conseguiu abri-lo. Não foi possível conferir seu cronograma completo. A trajetória usa somente os períodos documentados no Notion e os projetos já comprovados.
 
-- O início da UCB foi corrigido para janeiro de 2023 na conferência abaixo. A graduação está em fase de conclusão, conforme informação direta de Micael em 23/12/2026; mês e ano do diploma não foram confirmados.
+- O início da UCB foi corrigido para janeiro de 2023 na conferência abaixo. A graduação está em fase de conclusão, conforme informação direta de Micael em 23/12/2026; a conclusão está prevista para 2027, sem mês confirmado.
 - Meados de 2024 corresponde ao início dos estudos iOS informado em novembro de 2026.
 - 2025–2026 corresponde à Academy e à atuação no programa. Não preencher meses de entrada e saída sem fonte.
 - 2026 reúne YADDA, Choice Chamber, Game Stack, Amparo e TaskFlow. A associação é por ano de projeto, não data de início/fim de emprego.
@@ -80,14 +80,20 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 
 ## Atualização de trajetória — 23/12/2026
 
-- Informação direta mais recente de Micael: formação em Engenharia de Software pela Universidade Católica de Brasília em fase de conclusão. Substitui a declaração anterior de formação já concluída; não há data exata confirmada. O marco de início da graduação foi substituído pelo de formação, situado em 2026 como estado atual.
+- Informação direta mais recente de Micael: formação em Engenharia de Software pela Universidade Católica de Brasília em fase de conclusão. Substitui a declaração anterior de formação já concluída; a conclusão está prevista para 2027, sem mês confirmado. O marco de início da graduação foi substituído pelo de conclusão de curso prevista para 2027.
 - Embaixadoria exercida somente em 2025, corrigindo o período anterior.
 - Formação e embaixadoria foram atualizadas em português e inglês. A narrativa dos demais marcos e a consistência do Sobre mim foram concluídas na atualização registrada abaixo.
 
 ## Narrativa pessoal da trajetória — 23/12/2026
 
-- Aplicados seis marcos em PT/EN: formação, Academy, embaixadoria, Tech Day, descoberta do iOS e freelancer. Substituem o agrupamento genérico de projetos e o marco de início da graduação.
-- Tech Day é iniciativa independente idealizada por Micael, que convidou colegas por meio da embaixadoria. Alcance declarado: mais de 600 alunos de cinco escolas particulares. Data exata pendente; exibida como travessão para não inventar ano. Sua posição na lista é temática, junto à embaixadoria, não confirmação de data.
+- Após revisão de Micael, aplicados quatro marcos em PT/EN: conclusão de curso prevista para 2027, Academy, embaixadoria com Tech Day incorporado e freelancer. Removidos os marcos separados de Tech Day e descoberta do iOS.
+- Tech Day é iniciativa independente idealizada por Micael, que convidou colegas por meio da embaixadoria. Alcance declarado: mais de 600 alunos de cinco escolas particulares. Data exata do Tech Day pendente; o relato aparece no marco da embaixadoria, sem atribuir ao projeto um período próprio.
 - Freelancer situado em 2023 por informação direta: primeiro ano de faculdade. O relato prioriza primeiro contato com mercado, marcas, produtos e aplicação do front-end estudado.
 - Sobre mim alinhado ao estado atual de graduação em conclusão, preservando Alumni da Academy e foco em interfaces e experiência de uso.
 - Apps vinculados ao período amplo da Academy sem atribuir meses não conferidos. Históricos individuais ainda não concluídos: YADDA, Moody e Amparo (Velho Manager).
+
+## Revisão dos títulos e agrupamento — 23/12/2026
+
+- Conclusão de curso prevista para 2027 por informação direta de Micael. Título curto; a descrição identifica Engenharia de Software e Universidade Católica de Brasília.
+- Títulos: Conclusão de curso, Apple Developer Academy · UCB, Embaixador e Freelancer · Front-end. Academy identificada no texto da embaixadoria.
+- Fonte dos títulos reduzida somente no desktop para evitar quebra no Mac. No mobile, quebra natural preservada.
