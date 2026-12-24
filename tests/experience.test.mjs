@@ -6,10 +6,15 @@ const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'u
 
 test('home follows the approved visitor journey', () => {
   const home = source('src/app/page.tsx');
-  const sections = ['<Intro', 'id="inicio"', 'id="sobre"', '<TechnologyStrip', '<PhoneShowcase', 'id="trajetoria"', 'id="contato"'];
+  assert.match(home, /import PortfolioPresentation from '\.\/previa\/presentation'/);
+  assert.match(home, /<PortfolioPresentation\s*\/>/);
+  const presentation = source('src/app/previa/presentation.tsx');
+  assert.match(presentation, /<Intro><Portfolio\s*\/><\/Intro>/);
+  const portfolio = source('src/app/previa/portfolio.tsx').split('export default function Portfolio()')[1];
+  const sections = ['<Hero', '<About', '<PhoneProjects', 'id="trajetoria"', 'id="contato"'];
   let previous = -1;
   for (const section of sections) {
-    const position = home.indexOf(section);
+    const position = portfolio.indexOf(section);
     assert.ok(position > previous, `${section} must follow the previous section`);
     previous = position;
   }
