@@ -6,13 +6,13 @@ Rodada de 14/12/2026. Sol 6.1, esforço médio solicitado. Escopo autorizado ape
 
 Português aprovado para teste de conteúdo
 
-> Desenvolvo apps para iOS em Brasília. Sou formado em Engenharia de Software pela UCB e Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
+> Desenvolvo apps para iOS em Brasília. Estou concluindo Engenharia de Software pela UCB e sou Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
 
 Inglês
 
-> I build iOS apps in Brasília. I am a Software Engineering graduate from UCB and an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
+> I build iOS apps in Brasília. I am completing my Software Engineering degree at UCB and am an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
 
-A frase final foi preservada literalmente nos dois idiomas. Formação concluída e saída da Academy seguem informação direta de Micael nesta rodada, que substitui o estado anterior do Notion. Não foi atribuída certificação ou aprovação da Apple.
+A frase final foi preservada nos dois idiomas. A formação está em fase de conclusão, conforme informação direta mais recente de Micael em 23/12/2026. A apresentação usa Alumni da Academy. Não foi atribuída certificação ou aprovação da Apple.
 
 ## Tecnologias e nível de evidência
 
@@ -82,4 +82,12 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 
 - Informação direta mais recente de Micael: formação em Engenharia de Software pela Universidade Católica de Brasília em fase de conclusão. Substitui a declaração anterior de formação já concluída; não há data exata confirmada. O marco de início da graduação foi substituído pelo de formação, situado em 2026 como estado atual.
 - Embaixadoria exercida somente em 2025, corrigindo o período anterior.
-- Nesta rodada foram atualizados somente esses dois marcos em português e inglês. Sobre mim e os demais marcos permanecem para integração/revisão posterior.
+- Formação e embaixadoria foram atualizadas em português e inglês. A narrativa dos demais marcos e a consistência do Sobre mim foram concluídas na atualização registrada abaixo.
+
+## Narrativa pessoal da trajetória — 23/12/2026
+
+- Aplicados seis marcos em PT/EN: formação, Academy, embaixadoria, Tech Day, descoberta do iOS e freelancer. Substituem o agrupamento genérico de projetos e o marco de início da graduação.
+- Tech Day é iniciativa independente idealizada por Micael, que convidou colegas por meio da embaixadoria. Alcance declarado: mais de 600 alunos de cinco escolas particulares. Data exata pendente; exibida como travessão para não inventar ano. Sua posição na lista é temática, junto à embaixadoria, não confirmação de data.
+- Freelancer situado em 2023 por informação direta: primeiro ano de faculdade. O relato prioriza primeiro contato com mercado, marcas, produtos e aplicação do front-end estudado.
+- Sobre mim alinhado ao estado atual de graduação em conclusão, preservando Alumni da Academy e foco em interfaces e experiência de uso.
+- Apps vinculados ao período amplo da Academy sem atribuir meses não conferidos. Históricos individuais ainda não concluídos: YADDA, Moody e Amparo (Velho Manager).

@@ -89,11 +89,84 @@ export const heroProjects = [withIcon('flipp'), withIcon('yadda'), withIcon('cho
 export const featuredProjects = [withIcon('flipp'), withIcon('yadda')];
 
 export const events = [
-  {date:'2026',title:['Formação em Engenharia de Software · UCB','Software Engineering education · UCB'],description:['Estou concluindo minha formação em Engenharia de Software pela Universidade Católica de Brasília. Essa base orienta meu trabalho na criação de aplicativos, conectando decisões técnicas, qualidade de software e cuidado com a experiência de uso.','I am completing my Software Engineering degree at Universidade Católica de Brasília. This foundation guides my work in app development, connecting technical decisions, software quality and care for the user experience.'],projectIds:[]},
-  {date:'2026',title:['Projetos em equipe','Team projects'],description:['Trabalhei em equipe no desenvolvimento de interfaces e na lógica de apps.','I worked with teammates on interfaces and application logic across multiple apps.'],projectIds:['yadda','choice','gamestack','amparo','taskflow']},
-  {date:'02.2025–2026',title:['Apple Developer Academy · UCB','Apple Developer Academy · UCB'],description:['Formação prática em criação de produtos, desenvolvimento Apple e trabalho em equipe. Em 2025, publiquei o Flipp! para iPhone.','Practical training in product creation, Apple development and teamwork. In 2025, I released Flipp! for iPhone.'],projectIds:['flipp']},
-  {date:'2025',title:['Embaixador · Apple Developer Academy','Ambassador · Apple Developer Academy'],description:['Representei a turma, facilitei a comunicação entre participantes e facilitadores e organizei iniciativas como o Tech Day.','I represented the cohort, helped communication between participants and facilitators and organized initiatives such as Tech Day.'],projectIds:[]},
-  {date:'2024',title:['Primeiros passos no iOS','First steps in iOS'],description:['Comecei a estudar desenvolvimento iOS em meados de 2024.','I began studying iOS development in mid-2024.'],projectIds:[]},
-  {date:'05–06.2023',title:['Desenvolvedor trainee · Advancyn','Trainee developer · Advancyn'],description:['Criação e customização de sites com WordPress, colaboração em equipe e prototipagem de interfaces no Figma.','Website creation and customization with WordPress, team collaboration and interface prototyping in Figma.'],projectIds:[]},
+  {
+    "date": "2026",
+    "title": [
+      "Formação em Engenharia de Software · UCB",
+      "Software Engineering education · UCB"
+    ],
+    "description": [
+      "Estou concluindo minha formação em Engenharia de Software pela Universidade Católica de Brasília. Essa base orienta meu trabalho na criação de aplicativos, conectando decisões técnicas, qualidade de software e cuidado com a experiência de uso.",
+      "I am completing my Software Engineering degree at Universidade Católica de Brasília. This foundation guides my app development work, connecting technical decisions, software quality and care for the user experience."
+    ],
+    "projectIds": []
+  },
+  {
+    "date": "2025–2026",
+    "title": [
+      "Apple Developer Academy · UCB",
+      "Apple Developer Academy · UCB"
+    ],
+    "description": [
+      "Na Academy, aprendi a aprender: buscar conhecimento, experimentar e continuar evoluindo diante de novos desafios. Desenvolvendo aplicativos em equipe, ampliei minha capacidade de colaborar, resolver problemas e lidar com momentos de pressão.",
+      "At the Academy, I learned how to learn: seek knowledge, experiment and keep growing through new challenges. Building apps with a team strengthened my ability to collaborate, solve problems and handle pressure."
+    ],
+    "projectIds": [
+      "flipp",
+      "choice",
+      "yadda",
+      "gamestack",
+      "amparo",
+      "taskflow"
+    ]
+  },
+  {
+    "date": "2025",
+    "title": [
+      "Embaixador · Apple Developer Academy",
+      "Ambassador · Apple Developer Academy"
+    ],
+    "description": [
+      "Fui eleito embaixador da turma, representando os participantes e facilitando a comunicação com os facilitadores. Essa experiência abriu espaço para mobilizar colegas em torno de novas ideias e iniciativas.",
+      "I was elected cohort ambassador, representing participants and facilitating communication with the facilitators. This experience gave me the opportunity to bring colleagues together around new ideas and initiatives."
+    ],
+    "projectIds": []
+  },
+  {
+    "date": "—",
+    "title": [
+      "Tech Day · Idealizador",
+      "Tech Day · Founder"
+    ],
+    "description": [
+      "Criei o Tech Day para ajudar estudantes a conhecer possibilidades na tecnologia e enxergar caminhos para o próprio futuro. Como embaixador da Apple Developer Academy, convidei colegas a somar conhecimentos e experiências à iniciativa independente, que alcançou mais de 600 alunos de cinco escolas particulares.",
+      "I created Tech Day to help students explore opportunities in technology and see possible paths for their future. As an Apple Developer Academy ambassador, I invited colleagues to contribute their knowledge and experience to this independent initiative, which reached over 600 students at five private schools."
+    ],
+    "projectIds": []
+  },
+  {
+    "date": "2024",
+    "title": [
+      "Descoberta do desenvolvimento iOS",
+      "Discovering iOS development"
+    ],
+    "description": [
+      "A possibilidade de participar da Apple Developer Academy despertou minha curiosidade pelo desenvolvimento iOS. Comecei a estudar antes de entrar para conhecer a área e descobrir se aquele caminho fazia sentido para mim. Nesse contato, encontrei no mobile uma área que queria seguir.",
+      "The possibility of joining Apple Developer Academy sparked my curiosity about iOS development. I began studying before joining to explore the field and find out whether it was right for me. Through that experience, I discovered that mobile development was a path I wanted to pursue."
+    ],
+    "projectIds": []
+  },
+  {
+    "date": "2023",
+    "title": [
+      "Freelancer em desenvolvimento front-end",
+      "Freelance front-end development"
+    ],
+    "description": [
+      "No primeiro ano da faculdade, levei o que aprendia em front-end para meus primeiros sites como freelancer. Foi meu primeiro contato com o mercado e com a possibilidade de usar tecnologia para ajudar pessoas a apresentar suas marcas, seus produtos e dar forma às suas ideias.",
+      "In my first year at university, I applied what I was learning in front-end development to my first freelance websites. It was my first experience of the market and of using technology to help people present their brands and products and bring their ideas to life."
+    ],
+    "projectIds": []
+  }
 ] satisfies Array<{date:string; title:Copy; description:Copy; projectIds:ProjectId[]}>;
 
