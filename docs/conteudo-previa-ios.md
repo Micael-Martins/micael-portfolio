@@ -80,13 +80,13 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 
 ## Atualização de trajetória — 23/12/2026
 
-- Informação direta mais recente de Micael: formação em Engenharia de Software pela Universidade Católica de Brasília em fase de conclusão. Substitui a declaração anterior de formação já concluída; a conclusão está prevista para 2027, sem mês confirmado. O marco de início da graduação foi substituído pelo de conclusão de curso prevista para 2027.
+- Informação direta mais recente de Micael: formação em Engenharia de Software pela Universidade Católica de Brasília em fase de conclusão. Substitui a declaração anterior de formação já concluída; a conclusão está prevista para 2027, sem mês confirmado. O marco de início da graduação foi substituído pelo de conclusão de curso em 2027, com redação retrospectiva solicitada por Micael.
 - Embaixadoria exercida somente em 2025, corrigindo o período anterior.
 - Formação e embaixadoria foram atualizadas em português e inglês. A narrativa dos demais marcos e a consistência do Sobre mim foram concluídas na atualização registrada abaixo.
 
 ## Narrativa pessoal da trajetória — 23/12/2026
 
-- Após revisão de Micael, aplicados quatro marcos em PT/EN: conclusão de curso prevista para 2027, Academy, embaixadoria com Tech Day incorporado e freelancer. Removidos os marcos separados de Tech Day e descoberta do iOS.
+- Após revisão de Micael, aplicados quatro marcos em PT/EN: conclusão de curso em 2027, com redação retrospectiva solicitada por Micael, Academy, embaixadoria com Tech Day incorporado e freelancer. Removidos os marcos separados de Tech Day e descoberta do iOS.
 - Tech Day é iniciativa independente idealizada por Micael, que convidou colegas por meio da embaixadoria. Alcance declarado: mais de 600 alunos de cinco escolas particulares. Data exata do Tech Day pendente; o relato aparece no marco da embaixadoria, sem atribuir ao projeto um período próprio.
 - Freelancer situado em 2023 por informação direta: primeiro ano de faculdade. O relato prioriza primeiro contato com mercado, marcas, produtos e aplicação do front-end estudado.
 - Sobre mim alinhado ao estado atual de graduação em conclusão, preservando Alumni da Academy e foco em interfaces e experiência de uso.
@@ -94,6 +94,10 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 
 ## Revisão dos títulos e agrupamento — 23/12/2026
 
-- Conclusão de curso prevista para 2027 por informação direta de Micael. Título curto; a descrição identifica Engenharia de Software e Universidade Católica de Brasília.
+- Conclusão de curso em 2027 com redação retrospectiva, por pedido explícito de Micael. Título curto; a descrição identifica Engenharia de Software e Universidade Católica de Brasília.
 - Títulos: Conclusão de curso, Apple Developer Academy · UCB, Embaixador e Freelancer · Front-end. Academy identificada no texto da embaixadoria.
 - Fonte dos títulos reduzida somente no desktop para evitar quebra no Mac. No mobile, quebra natural preservada.
+
+## Redação retrospectiva de 2027
+
+Por pedido explícito de Micael, o parágrafo de 2027 usa “Concluí minha graduação” e tradução no passado. Trata-se de escolha editorial para apresentar esse marco como concluído, sem uma nova verificação de diploma. Substitui a redação de previsão somente nesse marco.
