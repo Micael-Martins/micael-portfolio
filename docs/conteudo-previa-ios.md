@@ -6,13 +6,13 @@ Rodada de 14/12/2026. Sol 6.1, esforço médio solicitado. Escopo autorizado ape
 
 Português aprovado para teste de conteúdo
 
-> Desenvolvo aplicativos mobile com Swift e React Native em Brasília. Estou concluindo Engenharia de Software pela UCB e sou Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
+> Desenvolvo aplicativos mobile com Swift e React Native em Brasília. Sou formado em Engenharia de Software pela Universidade Católica de Brasília e Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
 
 Inglês
 
-> I build mobile apps with Swift and React Native in Brasília. I am completing my Software Engineering degree at UCB and am an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
+> I build mobile apps with Swift and React Native in Brasília. I hold a degree in Software Engineering from Universidade Católica de Brasília and am an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
 
-A frase final foi preservada nos dois idiomas. A formação está em fase de conclusão, conforme informação direta mais recente de Micael em 23/12/2026. A apresentação usa Alumni da Academy. Não foi atribuída certificação ou aprovação da Apple.
+A frase final foi preservada nos dois idiomas. A formação é apresentada como concluída, conforme solicitação direta mais recente de Micael. A apresentação usa Alumni da Academy. Não foi atribuída certificação ou aprovação da Apple.
 
 ## Tecnologias e nível de evidência
 
@@ -31,7 +31,7 @@ A estrutura existente continua com cinco seletores, agora Swift, Arquiteturas, R
 
 O perfil [LinkedIn](https://www.linkedin.com/in/micaelmoura/) está no projeto, mas a consulta web não conseguiu abri-lo. Não foi possível conferir seu cronograma completo. A trajetória usa somente os períodos documentados no Notion e os projetos já comprovados.
 
-- O início da UCB foi corrigido para janeiro de 2023 na conferência abaixo. A graduação está em fase de conclusão, conforme informação direta de Micael em 23/12/2026; a conclusão está prevista para 2027, sem mês confirmado.
+- O início da UCB foi corrigido para janeiro de 2023 na conferência abaixo. A graduação é apresentada como concluída conforme solicitação direta mais recente de Micael; o marco de 2027 mantém a redação retrospectiva aprovada.
 - Meados de 2024 corresponde ao início dos estudos iOS informado em novembro de 2026.
 - 2025–2026 corresponde à Academy e à atuação no programa. Não preencher meses de entrada e saída sem fonte.
 - 2026 reúne YADDA, Choice Chamber, Game Stack, Amparo e TaskFlow. A associação é por ano de projeto, não data de início/fim de emprego.
@@ -73,14 +73,14 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 - Junior iOS Developer na Academy de março de 2026 até o momento, conforme o perfil. O término continua pendente. Prevalece a informação direta de que é ex-participante, sem publicar “atual”.
 - Embaixador somente em 2025, conforme correção direta de Micael em 23/12/2026, que substitui o período anteriormente extraído do LinkedIn.
 - Desenvolvedor trainee na Advancyn de maio a junho de 2023, com WordPress e Figma. Incorporado à trajetória.
-- UCB exibe janeiro de 2023–janeiro de 2027. O início foi em janeiro de 2023. Conforme correção direta de Micael em 23/12/2026, a graduação está em fase de conclusão. Não inserir janeiro de 2027 como conclusão efetiva.
+- UCB exibe janeiro de 2023–janeiro de 2027. O início foi em janeiro de 2023. A apresentação atual segue a solicitação direta de Micael de informar formação concluída, com marco de 2027. O mês de conclusão não foi confirmado.
 - [Publicação sobre testes](https://www.linkedin.com/feed/update/urn:li:activity:7439333479441592320/) confirma vídeo produzido por Micael sobre XCTest, Swift Testing e testes unitários. A descrição de Swift agora menciona compartilhamento de aprendizados, sem afirmar cobertura robusta dos apps. Essa evidência substitui a pendência anterior de Swift Testing.
 - Publicação em destaque informa início do YADDA em 8 de setembro de 2026. A vitrine permanece com os seis apps escolhidos. Orbeat e Moody citados no perfil não foram reinseridos.
 - Nenhuma mudança de UI, foto ou movimento nesta conferência.
 
 ## Atualização de trajetória — 23/12/2026
 
-- Informação direta mais recente de Micael: formação em Engenharia de Software pela Universidade Católica de Brasília em fase de conclusão. Substitui a declaração anterior de formação já concluída; a conclusão está prevista para 2027, sem mês confirmado. O marco de início da graduação foi substituído pelo de conclusão de curso em 2027, com redação retrospectiva solicitada por Micael.
+- Informação atual solicitada por Micael: formação concluída em Engenharia de Software pela Universidade Católica de Brasília. Substitui a redação de formação em conclusão. O marco de início da graduação foi substituído pelo de conclusão de curso em 2027, com redação retrospectiva solicitada por Micael.
 - Embaixadoria exercida somente em 2025, corrigindo o período anterior.
 - Formação e embaixadoria foram atualizadas em português e inglês. A narrativa dos demais marcos e a consistência do Sobre mim foram concluídas na atualização registrada abaixo.
 
@@ -89,7 +89,7 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 - Após revisão de Micael, aplicados quatro marcos em PT/EN: conclusão de curso em 2027, com redação retrospectiva solicitada por Micael, Academy, embaixadoria com Tech Day incorporado e freelancer. Removidos os marcos separados de Tech Day e descoberta do iOS.
 - Tech Day é iniciativa independente idealizada por Micael, que convidou colegas por meio da embaixadoria. Alcance declarado: mais de 600 alunos de cinco escolas particulares. Data exata do Tech Day pendente; o relato aparece no marco da embaixadoria, sem atribuir ao projeto um período próprio.
 - Freelancer situado em 2023 por informação direta: primeiro ano de faculdade. O relato prioriza primeiro contato com mercado, marcas, produtos e aplicação do front-end estudado.
-- Sobre mim alinhado ao estado atual de graduação em conclusão, preservando Alumni da Academy e foco em interfaces e experiência de uso.
+- Sobre mim alinhado à solicitação atual de apresentar a graduação como concluída, preservando Alumni da Academy e foco em interfaces e experiência de uso.
 - Apps vinculados ao período amplo da Academy sem atribuir meses não conferidos. Históricos individuais ainda não concluídos: YADDA, Moody e Amparo (Velho Manager).
 
 ## Revisão dos títulos e agrupamento — 23/12/2026
@@ -112,3 +112,7 @@ A apresentação profissional passa a Desenvolvedor Mobile / Mobile Developer. A
 - YADDA: participação no front-end/Modo Escuta e resultado pessoal de desempenho já descrito no case passam a aparecer no resumo.
 - Game Stack: exemplo concreto de testes Node.js com fonte no commit 7663d73, verificado por código e autoria registrada. Painel Testes e texto React Native explicam conversão, validação e soma de sessões; link direto ao arquivo histórico. XCTest/Swift Testing continuam descritos como estudo.
 - Fontes e limites de validação atualizados em [revisao-conteudo-mobile.md](revisao-conteudo-mobile.md).
+
+## Formação no Sobre mim — atualização direta de Micael
+
+Por solicitação explícita, o Sobre mim passa a apresentar “Sou formado em Engenharia de Software pela Universidade Católica de Brasília”, com tradução equivalente. Substitui a redação anterior de formação em conclusão. Alumni da Academy e o posicionamento mobile permanecem.

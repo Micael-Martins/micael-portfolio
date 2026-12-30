@@ -20,7 +20,7 @@ O problema principal não é ausência de experiências. É a diferença entre o
 | Seção | Evidência presente | Leitura para contratação e próximo ajuste sugerido |
 | --- | --- | --- |
 | Hero | Nome, função e Brasília | O novo título comunica o escopo. Sobre mim explicita Swift e React Native. O ícone Swift ainda sinaliza especialização Apple; uma troca visual é opcional e não foi implementada. |
-| Sobre mim | Formação, Academy, interfaces e experiência de uso | Tom pessoal e profissional coerente. A frase final é uma assinatura útil. Swift e React Native agora têm visibilidade imediata. Há uma inconsistência temporal: Sobre mim diz que a graduação está em conclusão e o marco 2027 fala no passado por pedido editorial explícito. Antes de publicação, alinhar ambos ao estado que Micael confirmar; não inferir a conclusão efetiva apenas pela virada do ano. |
+| Sobre mim | Formação, Academy, interfaces e experiência de uso | Tom pessoal e profissional coerente. A frase final é uma assinatura útil. Swift e React Native agora têm visibilidade imediata. O Sobre mim foi alinhado à solicitação direta mais recente de Micael para apresentar a formação como concluída e identificar a Universidade Católica de Brasília pelo nome completo. |
 | Swift | SwiftUI, UIKit, SwiftData, Dynamic Type, AnyLayout | Bom nível de concretude: descreve aplicação, não apenas enumera ferramentas. Preserve os exemplos de acessibilidade e integração SwiftUI/UIKit. |
 | Arquiteturas | MVVM no Amparo e Clean Architecture em macOS; exercícios MVC/VIPER | A distinção entre aplicação e exploração é positiva. A quantidade de padrões não deve substituir decisões concretas dos cases. Não elevar exercícios a experiência de produção. |
 | Testes | Exemplo real do Game Stack: Node.js para conversão de horas, entradas inválidas e soma de sessões; estudos de XCTest e Swift Testing mantidos como tal | Ajustado após consulta ao commit 7663d73, de autoria registrada de Micael. O painel Testes inclui link direto ao arquivo histórico. Não foi atribuída experiência com testes nativos além da evidência disponível. |
@@ -53,7 +53,7 @@ Além disso, `AppHome` em `phone-projects.tsx` transforma em links somente os ap
 1. Garantir que o visitante encontre os cases completos e os projetos React Native no percurso principal, sem depender de conhecer um parâmetro de URL.
 2. Dar a pelo menos um projeto React Native uma apresentação com autoria, decisão técnica e fluxo demonstrável. Confirmar as plataformas em que foi executado; não anunciar experiência Android nativa sem evidência.
 3. Exibir um e-mail profissional, após Micael indicar qual pode ser publicado. Acrescentar objetivo/disponibilidade somente se desejado e confirmado.
-4. Alinhar o estado da graduação antes de publicação e contextualizar a medição de desempenho do YADDA. Exemplo real de testes já acrescentado com fonte no Game Stack; evidência de testes nativos continua limitada aos estudos registrados.
+4. Contextualizar a medição de desempenho do YADDA. Exemplo real de testes já acrescentado com fonte no Game Stack; evidência de testes nativos continua limitada aos estudos registrados.
 
 Não é necessário transformar a trajetória em lista de métricas, encher o site de palavras-chave ou enfraquecer o tom pessoal. A candidatura ganha força com evidências acessíveis, responsabilidade delimitada e coerência entre os textos.
 
