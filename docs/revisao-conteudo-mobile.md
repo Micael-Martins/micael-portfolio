@@ -11,7 +11,7 @@ O problema principal não é ausência de experiências. É a diferença entre o
 ## Alterações aplicadas
 
 - Hero: **Desenvolvedor Mobile / Mobile Developer**.
-- Sobre mim: **Desenvolvo aplicativos mobile com Swift e React Native em Brasília.** / **I build mobile apps with Swift and React Native in Brasília.** Restante preservado.
+- Sobre mim: **Desenvolvo aplicativos mobile com Swift e React Native.** / **I build mobile apps with Swift and React Native.** Restante preservado.
 - Título e descrição dos metadados da home e da prévia alinhados ao posicionamento mobile.
 - Documentação de conteúdo alinhada. Menções a iOS, iPadOS e macOS nos projetos permanecem, pois identificam plataformas reais.
 
