@@ -116,3 +116,7 @@ A apresentação profissional passa a Desenvolvedor Mobile / Mobile Developer. A
 ## Formação no Sobre mim — atualização direta de Micael
 
 Por solicitação explícita, o Sobre mim passa a apresentar “Sou formado em Engenharia de Software pela Universidade Católica de Brasília”, com tradução equivalente. Substitui a redação anterior de formação em conclusão. Alumni da Apple Developer Academy e o posicionamento mobile permanecem.
+
+## Ícone da apresentação mobile
+
+Por solicitação de Micael, a hero usa um celular com quatro ícones de aplicativos no lugar do símbolo Swift. Mantidos cor, escala e alinhamento existentes. O ícone Swift permanece na tecnologia correspondente. O desenho é decorativo e não é anunciado por leitores de tela.

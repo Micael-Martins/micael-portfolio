@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, type FocusEvent, type PointerEvent } from 'react';
-import { Volume2, VolumeX, ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, X } from 'lucide-react';
+import { Volume2, VolumeX, ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, Smartphone, X } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaReact, FaSwift } from 'react-icons/fa6';
 import { usePortfolioAudio } from './intro';
 import { HeaderMark } from './header-mark';
@@ -107,7 +107,12 @@ function Hero({en}:{en:number}){
           </div>)}
         </div>
         <div className="bio-line">
-          <p><FaSwift/>{en?'Mobile Developer':'Desenvolvedor Mobile'}</p>
+          <p><Smartphone aria-hidden="true" strokeWidth={1.8}>
+            <rect x="8" y="6" width="3" height="3" rx=".6" fill="currentColor" stroke="none"/>
+            <rect x="13" y="6" width="3" height="3" rx=".6" fill="currentColor" stroke="none"/>
+            <rect x="8" y="11" width="3" height="3" rx=".6" fill="currentColor" stroke="none"/>
+            <rect x="13" y="11" width="3" height="3" rx=".6" fill="currentColor" stroke="none"/>
+          </Smartphone>{en?'Mobile Developer':'Desenvolvedor Mobile'}</p>
           <span>{en?'Brasília, Brazil':'Brasília, Brasil'}</span>
         </div>
         <a href="#sobre" className="drop" aria-label={en?'About me':'Sobre mim'}><ArrowDown/></a>
