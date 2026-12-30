@@ -125,4 +125,8 @@ Por solicitação de Micael, a hero usa o símbolo `iphone` do SF Symbols no lug
 
 O SF Symbol iphone muda de laranja para branco quando o campo de tinta laranja cobre a região do ícone; volta ao laranja quando a tinta drena. Transição de cor de 350 ms com ease-in-out. A detecção usa cinco amostras do mesmo campo de densidade do rastro, com margem entre entrada e saída para evitar oscilação na borda, sem leitura de pixels da GPU e sem novo loop de animação. Resize, fim do rastro, saída da hero e limpeza do efeito restauram o estado. Movimento reduzido mantém a versão sem rastro e sem transição.
 
-Verificação: três testes do helper (cobertura/drenagem, borda e região fora do canvas), TypeScript e ESLint. Safari permitiu leitura e captura da hero, mas a simulação do movimento do ponteiro falhou com noWindowsAvailable; validação visual completa da transição ainda depende da prévia.
+Verificação: quatro testes do helper (cobertura/drenagem, borda, região fora do canvas e independência dos dois alvos), TypeScript e ESLint. Safari permitiu leitura e captura da hero, mas a simulação do movimento do ponteiro falhou com noWindowsAvailable; validação visual completa da transição ainda depende da prévia.
+
+## Contraste do botão Ver projetos
+
+O círculo do botão Ver projetos também muda de laranja para branco quando o rastro cobre sua região e retorna ao laranja quando a tinta drena, com a mesma transição ease-in-out de 350 ms. Cada alvo (SF Symbol e botão) responde à tinta na própria posição. Mantidos seta escura, link e movimento de rotação/escala do hover. Movimento reduzido desativa a transição.

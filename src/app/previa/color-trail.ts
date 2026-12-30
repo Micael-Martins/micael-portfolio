@@ -29,20 +29,25 @@ function deposit(field:Float32Array, w:number, h:number, x:number, y:number, r:n
 function attach(host:HTMLElement) {
   const sky=host.querySelector<HTMLElement>('.sky')!;
   const dot=host.querySelector<HTMLElement>('.pointer-dot')!;
-  const device=sky.querySelector<HTMLElement>('.hero-device-symbol');
-  let onInk=false;
-  function setIconContrast(covered:boolean){
-    if(covered===onInk)return;
-    onInk=covered;
-    device?.toggleAttribute('data-on-ink',covered);
+  const contrastTargets=Array.from(sky.querySelectorAll<HTMLElement>('.hero-device-symbol,.show-work > span'))
+    .map(element=>({element,onInk:false}));
+  function setContrast(target:typeof contrastTargets[number],covered:boolean){
+    if(covered===target.onInk)return;
+    target.onInk=covered;
+    target.element.toggleAttribute('data-on-ink',covered);
   }
-  function updateIconContrast(bounds:DOMRect){
-    if(!device || bounds.width<=0 || bounds.height<=0){setIconContrast(false);return}
-    const box=device.getBoundingClientRect();
-    setIconContrast(trailCoversIcon(field,surface.width,surface.height,{
-      left:(box.left-bounds.left)/bounds.width,top:(box.top-bounds.top)/bounds.height,
-      width:box.width/bounds.width,height:box.height/bounds.height,
-    },onInk));
+  function resetContrast(){
+    for(const target of contrastTargets)setContrast(target,false);
+  }
+  function updateContrast(bounds:DOMRect){
+    if(bounds.width<=0 || bounds.height<=0){resetContrast();return}
+    for(const target of contrastTargets){
+      const box=target.element.getBoundingClientRect();
+      setContrast(target,trailCoversIcon(field,surface.width,surface.height,{
+        left:(box.left-bounds.left)/bounds.width,top:(box.top-bounds.top)/bounds.height,
+        width:box.width/bounds.width,height:box.height/bounds.height,
+      },target.onInk));
+    }
   }
   const frameBox=sky.querySelector<HTMLElement>('.hero-photo')!;
   const layer=frameBox.querySelector<HTMLElement>('[data-depth]')!;
@@ -86,7 +91,7 @@ function attach(host:HTMLElement) {
     radius=1.4*Math.min(86,Math.max(49,w*.052));
     points=[];
     last=undefined;
-    setIconContrast(false);
+    resetContrast();
   }
 
   function flow(now:number,bounds:DOMRect){
@@ -111,7 +116,7 @@ function attach(host:HTMLElement) {
       top=Math.min(top,Math.floor(cy-size));
       bottom=Math.max(bottom,Math.ceil(cy+size));
     }
-    updateIconContrast(bounds);
+    updateContrast(bounds);
     left=Math.max(0,left);
     right=Math.min(w,right+1);
     top=Math.max(0,top);
@@ -159,7 +164,7 @@ function attach(host:HTMLElement) {
     y+=(targetY-y)*.36;
     dot.style.transform='translate3d('+x+'px,'+y+'px,0)';
     if(Math.hypot(targetX-x,targetY-y)>.3) requestFrame();
-    if(!points.length){setIconContrast(false);return}
+    if(!points.length){resetContrast();return}
     while(points.length && now-points[0].time>=hold+drain)points.shift();
     const bounds=sky.getBoundingClientRect();
     if(bounds.bottom<=0 || bounds.top>=innerHeight){
@@ -168,7 +173,7 @@ function attach(host:HTMLElement) {
     }
     bg.clearRect(0,0,wash.width,wash.height);
     fg.clearRect(0,0,reveal.width,reveal.height);
-    if(!points.length){setIconContrast(false);return}
+    if(!points.length){resetContrast();return}
     flow(now,bounds);
     requestFrame();
   }
@@ -218,7 +223,7 @@ function attach(host:HTMLElement) {
   window.addEventListener('resize',resize);
   return ()=>{
     hide();
-    setIconContrast(false);
+    resetContrast();
     photo.removeEventListener('load',measurePortrait);
     cancelAnimationFrame(frame);
     window.removeEventListener('pointermove',move);
