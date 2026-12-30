@@ -120,3 +120,9 @@ Por solicitação explícita, o Sobre mim passa a apresentar “Sou formado em E
 ## Ícone da apresentação mobile
 
 Por solicitação de Micael, a hero usa o símbolo `iphone` do SF Symbols no lugar do símbolo Swift. Mantidos cor, escala e alinhamento existentes. O ícone Swift permanece na tecnologia correspondente. O desenho é decorativo e não é anunciado por leitores de tela. O símbolo foi renderizado pelo AppKit do macOS em PNG transparente de 256 × 256, peso semibold, e recebe a cor da interface por máscara CSS. Fonte: https://developer.apple.com/sf-symbols/. Não depende da instalação de fontes Apple no navegador de quem visita.
+
+## Contraste do ícone sobre o rastro
+
+O SF Symbol iphone muda de laranja para branco quando o campo de tinta laranja cobre a região do ícone; volta ao laranja quando a tinta drena. Transição de cor de 350 ms com ease-in-out. A detecção usa cinco amostras do mesmo campo de densidade do rastro, com margem entre entrada e saída para evitar oscilação na borda, sem leitura de pixels da GPU e sem novo loop de animação. Resize, fim do rastro, saída da hero e limpeza do efeito restauram o estado. Movimento reduzido mantém a versão sem rastro e sem transição.
+
+Verificação: três testes do helper (cobertura/drenagem, borda e região fora do canvas), TypeScript e ESLint. Safari permitiu leitura e captura da hero, mas a simulação do movimento do ponteiro falhou com noWindowsAvailable; validação visual completa da transição ainda depende da prévia.

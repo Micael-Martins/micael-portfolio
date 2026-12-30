@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { portraitFit, portraitMask } from './portrait-fit';
+import { trailCoversIcon } from './trail-contrast';
 import { useEffect, type RefObject } from 'react';
 
 type Point = { x:number; y:number; time:number };
@@ -28,6 +29,21 @@ function deposit(field:Float32Array, w:number, h:number, x:number, y:number, r:n
 function attach(host:HTMLElement) {
   const sky=host.querySelector<HTMLElement>('.sky')!;
   const dot=host.querySelector<HTMLElement>('.pointer-dot')!;
+  const device=sky.querySelector<HTMLElement>('.hero-device-symbol');
+  let onInk=false;
+  function setIconContrast(covered:boolean){
+    if(covered===onInk)return;
+    onInk=covered;
+    device?.toggleAttribute('data-on-ink',covered);
+  }
+  function updateIconContrast(bounds:DOMRect){
+    if(!device || bounds.width<=0 || bounds.height<=0){setIconContrast(false);return}
+    const box=device.getBoundingClientRect();
+    setIconContrast(trailCoversIcon(field,surface.width,surface.height,{
+      left:(box.left-bounds.left)/bounds.width,top:(box.top-bounds.top)/bounds.height,
+      width:box.width/bounds.width,height:box.height/bounds.height,
+    },onInk));
+  }
   const frameBox=sky.querySelector<HTMLElement>('.hero-photo')!;
   const layer=frameBox.querySelector<HTMLElement>('[data-depth]')!;
   const photo=layer.querySelector('img')!;
@@ -70,9 +86,10 @@ function attach(host:HTMLElement) {
     radius=1.4*Math.min(86,Math.max(49,w*.052));
     points=[];
     last=undefined;
+    setIconContrast(false);
   }
 
-  function flow(now:number){
+  function flow(now:number,bounds:DOMRect){
     const w=surface.width,h=surface.height;
     const width=wash.width,height=wash.height;
     let left=w,top=h,right=0,bottom=0;
@@ -94,6 +111,7 @@ function attach(host:HTMLElement) {
       top=Math.min(top,Math.floor(cy-size));
       bottom=Math.max(bottom,Math.ceil(cy+size));
     }
+    updateIconContrast(bounds);
     left=Math.max(0,left);
     right=Math.min(w,right+1);
     top=Math.max(0,top);
@@ -141,7 +159,7 @@ function attach(host:HTMLElement) {
     y+=(targetY-y)*.36;
     dot.style.transform='translate3d('+x+'px,'+y+'px,0)';
     if(Math.hypot(targetX-x,targetY-y)>.3) requestFrame();
-    if(!points.length)return;
+    if(!points.length){setIconContrast(false);return}
     while(points.length && now-points[0].time>=hold+drain)points.shift();
     const bounds=sky.getBoundingClientRect();
     if(bounds.bottom<=0 || bounds.top>=innerHeight){
@@ -150,8 +168,8 @@ function attach(host:HTMLElement) {
     }
     bg.clearRect(0,0,wash.width,wash.height);
     fg.clearRect(0,0,reveal.width,reveal.height);
-    if(!points.length)return;
-    flow(now);
+    if(!points.length){setIconContrast(false);return}
+    flow(now,bounds);
     requestFrame();
   }
 
@@ -200,6 +218,7 @@ function attach(host:HTMLElement) {
   window.addEventListener('resize',resize);
   return ()=>{
     hide();
+    setIconContrast(false);
     photo.removeEventListener('load',measurePortrait);
     cancelAnimationFrame(frame);
     window.removeEventListener('pointermove',move);

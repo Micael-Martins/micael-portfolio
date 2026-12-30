@@ -450,3 +450,7 @@ html:has(.ios),body:has(.ios) {
 }
 
 .ios .hero-device-symbol{display:inline-block;flex:none;width:1.23em;height:1.23em;background:var(--orange);mask-position:center;mask-size:contain;mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat}
+
+.ios .hero-device-symbol{transition:background-color .35s ease-in-out}
+.ios .hero-device-symbol[data-on-ink]{background:#fff}
+@media(prefers-reduced-motion:reduce){.ios .hero-device-symbol{transition:none}}
