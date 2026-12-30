@@ -8,6 +8,7 @@ import { HeaderMark } from './header-mark';
 import { Archive, Details, Features, Photo } from './gallery';
 import { events, heroProjects, projects, projectById } from './catalog';
 import { useColorTrail } from './color-trail';
+import { asset } from './asset';
 import { useScene } from './motion';
 
 const links = [
@@ -107,7 +108,7 @@ function Hero({en}:{en:number}){
           </div>)}
         </div>
         <div className="bio-line">
-          <p><FaSwift/>{en?'iOS Developer':'Desenvolvedor iOS'}</p>
+          <p><span className="hero-device-symbol" aria-hidden="true" style={{maskImage:`url("${asset('icons/sf-iphone.png')}")`,WebkitMaskImage:`url("${asset('icons/sf-iphone.png')}")`}}/>{en?'Mobile Developer':'Desenvolvedor Mobile'}</p>
           <span>{en?'Brasília, Brazil':'Brasília, Brasil'}</span>
         </div>
         <a href="#sobre" className="drop" aria-label={en?'About me':'Sobre mim'}><ArrowDown/></a>
@@ -125,8 +126,8 @@ const swiftTopics = [
     'Uso SwiftData para definir modelos, salvar registros no dispositivo e consultar os dados que aparecem na tela. Também explorei Core Data e estou aprofundando meus estudos de Foundation para trabalhar com arquivos, URLs e comunicação com serviços.',
     'I use SwiftData to define models, save records on the device and query the data shown on screen. I’ve also explored Core Data and am studying Foundation to work with files, URLs and networking.'],
   ['Testes','Testing',
-    'Estudo testes unitários com XCTest e Swift Testing. Meu foco é isolar uma regra, escolher entradas que cubram o comportamento esperado e os casos de erro e verificar o resultado. Compartilhei parte desse aprendizado em um vídeo sobre os dois frameworks.',
-    'I study unit testing with XCTest and Swift Testing. I focus on isolating one rule, choosing inputs for both expected behavior and error cases, and checking the result. I shared some of what I learned in a video about both frameworks.'],
+    'No Game Stack, feito em React Native, escrevi testes automatizados com Node.js para converter horas em minutos, rejeitar entradas inválidas e somar sessões ao total registrado. Para o desenvolvimento nativo, aprofundo meus estudos de XCTest e Swift Testing e compartilhei esse aprendizado em um vídeo sobre os dois frameworks.',
+    'In Game Stack, built with React Native, I wrote automated Node.js tests to convert hours to minutes, reject invalid inputs and add sessions to the recorded total. For native development, I am deepening my knowledge of XCTest and Swift Testing and shared what I learned in a video about both frameworks.'],
   ['Mais','More',
     'Em projetos e experimentos, explorei Core ML para executar modelos no dispositivo e Vision para analisar imagens. Também tive contato com HealthKit para dados de saúde e App Intents para disponibilizar ações de um app ao sistema.',
     'In projects and experiments, I explored Core ML for running models on device and Vision for image analysis. I also worked with HealthKit for health data and explored how App Intents exposes app actions to the system.'],
@@ -158,8 +159,8 @@ const skills = [
     'Escolho como organizar o código de acordo com o estado das telas, as regras que elas compartilham e a origem dos dados. Apliquei MVVM e Clean Architecture em equipe e explorei outras formas de dividir essas responsabilidades.',
     'I organize code around screen state, shared rules and where the data comes from. I’ve used MVVM and Clean Architecture in team projects and explored other ways of splitting those responsibilities.']},
   {name:'React Native',symbol:FaReact,id:'gamestack',copy:[
-    'Desenvolvo apps com React Native, TypeScript e Expo. No Game Stack, trabalhei na organização da biblioteca de jogos e no registro de horas jogadas. No TaskFlow, conectei tarefas, sessões de foco e progresso. Esses projetos me deram prática com componentes reutilizáveis, navegação, armazenamento local e integração com serviços.',
-    'I build apps with React Native, TypeScript and Expo. On Game Stack, I worked on organizing a game library and tracking playtime. On TaskFlow, I connected tasks, focus sessions and progress. These projects gave me practice with reusable components, navigation, local storage and service integration.']},
+    'Desenvolvo apps com React Native, TypeScript e Expo, com prática em componentes reutilizáveis, navegação, armazenamento local e integração com serviços. No Game Stack, implementei o registro de horas e testes automatizados com Node.js para conversão de tempo, entradas inválidas e soma das sessões. No TaskFlow, trabalhei nas telas de login, criação de tarefas e Pomodoro.',
+    'I build apps with React Native, TypeScript and Expo, working with reusable components, navigation, local storage and service integration. On Game Stack, I implemented time logging and automated Node.js tests for time conversion, invalid inputs and session totals. On TaskFlow, I worked on the login, task creation and Pomodoro screens.']},
   {name:'Python',symbol:Database,copy:[
     'Estou retomando Python a partir de projetos da graduação. Usei CustomTkinter para criar interfaces desktop e SQLite para armazenar e consultar registros. Também fiz experimentos de aprendizado de máquina. Agora reviso como organizar a lógica em funções menores e aprofundo meu contato inicial com testes em pytest.',
     'I’m returning to Python through projects from university. I used CustomTkinter for desktop interfaces and SQLite to store and query records. I also experimented with machine learning. I’m now revisiting how to split logic into smaller functions and building on my initial experience with pytest.']},
@@ -177,6 +178,7 @@ function TopicPanel({en,topics,label}:{en:number;topics:string[][];label:string}
       {topics.map((item,i)=><button key={item[0]} aria-pressed={topic===i} onClick={()=>{play('topic',i);select(i)}}>{item[en]}</button>)}
     </div>
     <p aria-live="polite"><span key={topic}>{topics[topic][en+2]}</span></p>
+    {topics===swiftTopics && topic===2 && <a className="outbound" href="https://github.com/Micael-Martins/GameStack/blob/7663d73b0bc943dbf991fb96e2ca35b3e490cf2c/tests/registroHoras.test.mjs" target="_blank" rel="noreferrer">{en?'View tests on GitHub':'Ver testes no GitHub'} <ArrowUpRight size={18}/></a>}
   </div>;
 }
 
@@ -186,7 +188,7 @@ function About({en}:{en:number}) {
   const [expanded,expand]=useState(false);
   const current=skills[selected];
   const project=projects.find(p=>p.id===current.id);
-  const copy=en?'I build iOS apps in Brasília. I am a Software Engineering graduate from UCB and an Apple Developer Academy alumnus. My work is guided by Apple’s design and engineering practices. I like working on the details you feel with each touch.':'Desenvolvo apps para iOS em Brasília. Sou formado em Engenharia de Software pela UCB e ex-participante da Apple Developer Academy. Busco alinhar meu trabalho às práticas de design e engenharia da Apple. Gosto de cuidar dos detalhes que você sente a cada toque.';
+  const copy=en?'I build mobile apps with Swift and React Native. I hold a degree in Software Engineering from Universidade Católica de Brasília and am an Apple Developer Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.':'Desenvolvo aplicativos mobile com Swift e React Native. Sou formado em Engenharia de Software pela Universidade Católica de Brasília e Alumni da Apple Developer Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.';
   return <section className="about-ios inset" id="sobre">
     <h2 className="kicker"><Photo file="original.jpg" alt="Micael Martins" />{en?'About me':'Sobre mim'}</h2>
     <p className="bio"><span className="sr-only">{copy}</span>
@@ -236,7 +238,7 @@ export default function Portfolio() {
     </section>
     <section className="journey inset" id="trajetoria">
       <h2>{en?'Journey':'Trajetória'}</h2>
-      <ol>{events.map(event=><li key={event.date}>
+      <ol>{events.map(event=><li key={event.title[0]}>
         <small>{event.date}</small><strong>{event.title[en]}</strong><p>{event.description[en]}</p>
         {event.projectIds.length>0 && <div className="period-apps">
           {event.projectIds.map((id,i)=>{
