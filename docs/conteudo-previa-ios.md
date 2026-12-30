@@ -6,11 +6,11 @@ Rodada de 14/12/2026. Sol 6.1, esforço médio solicitado. Escopo autorizado ape
 
 Português aprovado para teste de conteúdo
 
-> Desenvolvo apps para iOS em Brasília. Estou concluindo Engenharia de Software pela UCB e sou Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
+> Desenvolvo aplicativos mobile com Swift e React Native em Brasília. Estou concluindo Engenharia de Software pela UCB e sou Alumni da Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
 
 Inglês
 
-> I build iOS apps in Brasília. I am completing my Software Engineering degree at UCB and am an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
+> I build mobile apps with Swift and React Native in Brasília. I am completing my Software Engineering degree at UCB and am an Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
 
 A frase final foi preservada nos dois idiomas. A formação está em fase de conclusão, conforme informação direta mais recente de Micael em 23/12/2026. A apresentação usa Alumni da Academy. Não foi atribuída certificação ou aprovação da Apple.
 
@@ -101,3 +101,7 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 ## Redação retrospectiva de 2027
 
 Por pedido explícito de Micael, o parágrafo de 2027 usa “Concluí minha graduação” e tradução no passado. Trata-se de escolha editorial para apresentar esse marco como concluído, sem uma nova verificação de diploma. Substitui a redação de previsão somente nesse marco.
+
+## Posicionamento mobile — 30/12/2026
+
+A apresentação profissional passa a Desenvolvedor Mobile / Mobile Developer. A abertura do Sobre mim explicita Swift e React Native, com suporte nos projetos já descritos. Metadados da home e da prévia seguem o posicionamento. Referências a iOS nos aplicativos e frameworks permanecem específicas às plataformas reais. A auditoria editorial está em [revisao-conteudo-mobile.md](revisao-conteudo-mobile.md).

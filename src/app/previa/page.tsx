@@ -4,8 +4,8 @@ import Portfolio from './portfolio';
 import './preview.css';
 
 export const metadata: Metadata = {
-  title: 'Micael Martins — Desenvolvedor iOS',
-  description: 'Apps para iPhone e iPad por Micael Martins, desenvolvedor iOS em Brasília.',
+  title: 'Micael Martins — Desenvolvedor Mobile',
+  description: 'Desenvolvedor mobile em Brasília, com projetos em Swift e React Native e atenção às interfaces e à experiência de uso.',
   robots: { index: false, follow: false },
 };
 
