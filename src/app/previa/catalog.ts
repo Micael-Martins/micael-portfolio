@@ -32,14 +32,14 @@ const entries = defineProjects([
     url: 'https://apps.apple.com/br/app/flipp/id6746952518', color: '#ffdc84', symbol: BookOpen,
     icon: 'flipp0.jpg', screens: gallery('flipp', 5),
     summary: ['Um app para criar o hábito de ler. Organize livros em coleções e escolha entre ler livremente ou marcar o tempo da sessão.', 'A reading habit app. Group your books into collections and choose between a timed session and reading at your own pace.'],
-    contribution: ['Desenvolvi o app na Apple Developer Academy da UCB, com orientação de Julio Santos. As sessões funcionam offline e terminam com uma resposta sonora e visual.', 'I developed the app at Apple Developer Academy UCB with guidance from Julio Santos. Reading sessions work offline and end with sound and animation.'],
+    contribution: ['Criei, desenhei e desenvolvi o Flipp!, da interface em SwiftUI à persistência com SwiftData e publicação na App Store. Após o lançamento, ampliei a personalização dos livros e refinei a experiência de leitura.', 'I created, designed and developed Flipp!, from the SwiftUI interface and SwiftData persistence to its App Store release. After launch, I expanded book customization and refined the reading experience.'],
   },
   {
     id: 'yadda', name: 'YADDA', year: 2026, groups: ['iPadOS'], tech: 'iPadOS · CAA', techEn: 'iPadOS · AAC',
     url: 'https://apps.apple.com/br/app/yadda-caa-inteligente/id6828025204', color: '#ffa47a', symbol: MessagesSquare,
     icon: 'yadda0.jpg', screens: gallery('yadda', 8), wide: true,
     summary: ['Uma prancha de comunicação para iPad. Com poucos toques em cartões, a pessoa forma uma frase e pode ouvi-la em voz alta.', 'A communication board for iPad. Tap a few tiles to build a complete sentence and hear it spoken aloud.'],
-    contribution: ['Participei do desenvolvimento na Apple Developer Academy da UCB. No Modo Escuta, o app usa o contexto da conversa para sugerir palavras de resposta.', 'I helped develop YADDA at Apple Developer Academy UCB. In Listening Mode, the app uses the conversation to suggest words for a reply.'],
+    contribution: ['Fui um dos principais responsáveis pelo front-end do YADDA, incluindo a interface do Modo Escuta. Também trabalhei no desempenho da prancha e da inteligência local: nos meus testes, o tempo de resposta caiu de cerca de 15–16 segundos para uma média de 1,5 segundo.', 'I was one of the main contributors to YADDA’s front end, including the Listening Mode interface. I also worked on board performance and on-device intelligence: in my tests, response time dropped from roughly 15–16 seconds to an average of 1.5 seconds.'],
     team: 'Dara Cirielli, Linda Marie, Manoel Pedro, Marcos Albuquerque',
   },
   {
@@ -52,7 +52,7 @@ const entries = defineProjects([
     id: 'gamestack', name: 'Game Stack', year: 2026, groups: ['React Native'], tech: 'React Native · Expo',
     url: github('GameStack'), color: '#d5c3ff', symbol: Gamepad2, screens: [2,4,0,1,3].map(n => 'GameStack'+n+'.png'),
     summary: ['Uma biblioteca de jogos para organizar a fila, registrar horas e descobrir novos títulos.', 'A game library to manage your backlog, log playtime and discover new titles.'],
-    contribution: ['Implementei o registro de horas, a persistência das preferências e parte da integração com a API RAWG.', 'I implemented time tracking, saved preferences and part of the RAWG API integration.'],
+    contribution: ['Implementei o registro de horas, a persistência das preferências e parte da integração com a API RAWG. No fluxo de horas, escrevi testes automatizados com Node.js para conversão em minutos, rejeição de entradas inválidas e soma das sessões ao total registrado.', 'I implemented time tracking, saved preferences and part of the RAWG API integration. For time logging, I wrote automated Node.js tests for conversion to minutes, rejection of invalid inputs and adding sessions to the recorded total.'],
     team: 'Agatha Karenne, BrunnoCC, Débora Cristina',
   },
   {

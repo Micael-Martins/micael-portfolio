@@ -23,7 +23,7 @@ O problema principal não é ausência de experiências. É a diferença entre o
 | Sobre mim | Formação, Academy, interfaces e experiência de uso | Tom pessoal e profissional coerente. A frase final é uma assinatura útil. Swift e React Native agora têm visibilidade imediata. Há uma inconsistência temporal: Sobre mim diz que a graduação está em conclusão e o marco 2027 fala no passado por pedido editorial explícito. Antes de publicação, alinhar ambos ao estado que Micael confirmar; não inferir a conclusão efetiva apenas pela virada do ano. |
 | Swift | SwiftUI, UIKit, SwiftData, Dynamic Type, AnyLayout | Bom nível de concretude: descreve aplicação, não apenas enumera ferramentas. Preserve os exemplos de acessibilidade e integração SwiftUI/UIKit. |
 | Arquiteturas | MVVM no Amparo e Clean Architecture em macOS; exercícios MVC/VIPER | A distinção entre aplicação e exploração é positiva. A quantidade de padrões não deve substituir decisões concretas dos cases. Não elevar exercícios a experiência de produção. |
-| Testes | Estudo de XCTest e Swift Testing e compartilhamento em vídeo | Transparente, mas ainda não demonstra uma regra testada em um app, cenário de erro ou integração à rotina da equipe. Acrescentar um exemplo real quando houver; não afirmar cobertura ou experiência de produção sem evidência. |
+| Testes | Exemplo real do Game Stack: Node.js para conversão de horas, entradas inválidas e soma de sessões; estudos de XCTest e Swift Testing mantidos como tal | Ajustado após consulta ao commit 7663d73, de autoria registrada de Micael. O painel Testes inclui link direto ao arquivo histórico. Não foi atribuída experiência com testes nativos além da evidência disponível. |
 | React Native | TypeScript, Expo, componentes, navegação, dados e serviços; Game Stack e TaskFlow | Sustenta o posicionamento mobile, porém falta um case tão convincente quanto os de Swift: responsabilidade própria, decisão técnica, fluxo demonstrável e execução nas plataformas efetivamente testadas. |
 | Python e Java | Retomada de estudos e experiência acadêmica | Não são desmoralizantes, mas têm peso semelhante às competências centrais na interface. Podem ficar como formação complementar em revisão futura. Não há motivo para fingir domínio ou removê-las automaticamente. |
 | Trajetória | Formação, Academy, embaixadoria/Tech Day, freelancer | Cumpre a intenção aprovada de contar fases da vida. Manter narrativa humana; os detalhes técnicos ficam nos cases. Tech Day comunica autoria, mobilização e alcance concreto de mais de 600 alunos em cinco escolas particulares. Alcance não comprova mudança de carreira dos participantes. |
@@ -33,8 +33,8 @@ O problema principal não é ausência de experiências. É a diferença entre o
 
 | Projeto | O que favorece contato | O que falta ou pode ficar mais claro |
 | --- | --- | --- |
-| Flipp! | Autoria integral, SwiftUI/SwiftData, ciclo de vida da sessão, publicação e atualizações 1.1/1.15 | O case detalhado é forte. O resumo do catálogo fala mais do programa e do comportamento do app que da responsabilidade ponta a ponta. Sugerir resumo centrado em autoria, interface, persistência e publicação, preservando a orientação recebida. Não acrescentar usuários ou retenção sem dados. |
-| YADDA | Interface do Modo Escuta, componentes, requisitos, desempenho e inteligência local; App Store | Já existe resultado técnico: de cerca de 15–16 s para média de 1,5 s nos testes relatados por Micael. Acrescentar dispositivo, versão, cenários e forma de medição quando disponíveis. Não apresentá-lo como benchmark validado nem resultado de toda a base de usuários. O resumo genérico “Participei” subestima a autoria descrita no case. |
+| Flipp! | Autoria integral, SwiftUI/SwiftData, ciclo de vida da sessão, publicação e atualizações 1.1/1.15 | O case detalhado é forte. Resumo do catálogo atualizado para destacar autoria, SwiftUI, SwiftData, publicação e evolução após o lançamento. Não acrescentar usuários ou retenção sem dados. |
+| YADDA | Interface do Modo Escuta, componentes, requisitos, desempenho e inteligência local; App Store | Já existe resultado técnico: de cerca de 15–16 s para média de 1,5 s nos testes relatados por Micael. Acrescentar dispositivo, versão, cenários e forma de medição quando disponíveis. Não apresentá-lo como benchmark validado nem resultado de toda a base de usuários. Resumo genérico substituído por responsabilidade de front-end/Modo Escuta e medição pessoal já presente no case. |
 | Moody | Entidade UsageTime, ViewModel, visualizações diária/semanal e tratamento da meia-noite | Mostra raciocínio técnico concreto, além da interface. macOS é evidência complementar de Swift, não um aplicativo mobile. Evitar que ele seja a única ou principal prova ao apresentar o perfil mobile. |
 | Orbeat | UIKit, jogabilidade, integração de anúncios e organização da equipe; autoria delimitada | Contribuições técnicas e colaboração bem separadas. Música é um diferencial pessoal secundário. Não atribuir a lógica de encerramento à versão final: o case já informa que ficou fora. |
 | Game Stack | Registro de horas, persistência e integração com RAWG | Bom candidato a aprofundamento React Native. Descrever uma decisão real sobre dados/estado/erros e o fluxo que Micael implementou. Plataformas e publicação ainda não estão demonstradas pelo texto. |
@@ -51,9 +51,22 @@ Além disso, `AppHome` em `phone-projects.tsx` transforma em links somente os ap
 ## Prioridades propostas, ainda não implementadas
 
 1. Garantir que o visitante encontre os cases completos e os projetos React Native no percurso principal, sem depender de conhecer um parâmetro de URL.
-2. Ajustar os resumos de Flipp! e YADDA para refletir as responsabilidades já demonstradas nos cases.
-3. Dar a pelo menos um projeto React Native uma apresentação com autoria, decisão técnica e fluxo demonstrável. Confirmar as plataformas em que foi executado; não anunciar experiência Android nativa sem evidência.
-4. Exibir um e-mail profissional, após Micael indicar qual pode ser publicado. Acrescentar objetivo/disponibilidade somente se desejado e confirmado.
-5. Alinhar o estado da graduação antes de publicação e contextualizar a medição de desempenho do YADDA. Demonstrar um teste real quando houver material.
+2. Dar a pelo menos um projeto React Native uma apresentação com autoria, decisão técnica e fluxo demonstrável. Confirmar as plataformas em que foi executado; não anunciar experiência Android nativa sem evidência.
+3. Exibir um e-mail profissional, após Micael indicar qual pode ser publicado. Acrescentar objetivo/disponibilidade somente se desejado e confirmado.
+4. Alinhar o estado da graduação antes de publicação e contextualizar a medição de desempenho do YADDA. Exemplo real de testes já acrescentado com fonte no Game Stack; evidência de testes nativos continua limitada aos estudos registrados.
 
 Não é necessário transformar a trajetória em lista de métricas, encher o site de palavras-chave ou enfraquecer o tom pessoal. A candidatura ganha força com evidências acessíveis, responsabilidade delimitada e coerência entre os textos.
+
+## Ajustes dos pontos 2 e 3 — 30/12/2026
+
+Aplicados resumos mais específicos de Flipp! e YADDA, e exemplo concreto de testes no Game Stack, no resumo do projeto, descrição React Native e painel Testes. A afirmação sobre XCTest/Swift Testing permanece em nível de estudo.
+
+| Afirmação | Fonte | Certeza |
+| --- | --- | --- |
+| Flipp! tem autoria integral, SwiftUI, SwiftData, publicação e evolução pós-lançamento | Case existente, confirmação direta anterior de Micael e histórico registrado no guia | Confirmada anteriormente; não foi atribuída cobertura de testes |
+| Micael contribuiu com front-end, Modo Escuta e desempenho no YADDA | Case existente e docs/case-yadda.md | Confirmada nos materiais existentes; métrica de 15–16 s para média de 1,5 s é autorrelato de testes pessoais |
+| Há testes de conversão de horas, entradas inválidas e soma de sessões em commit de autoria registrada de Micael no Game Stack | [Commit 7663d73](https://github.com/Micael-Martins/GameStack/commit/7663d73b0bc943dbf991fb96e2ca35b3e490cf2c) e [arquivo dos testes](https://github.com/Micael-Martins/GameStack/blob/7663d73b0bc943dbf991fb96e2ca35b3e490cf2c/tests/registroHoras.test.mjs) | Código e autoria do commit conferidos pelo conector GitHub |
+| Testes usam node:test e node:assert/strict | Mesmo arquivo no commit 7663d73 | Confirmada por leitura |
+| Os testes evoluíram depois com colaboração | Histórico do arquivo, commit 959bbe4 de BrunnoCC | Não atribuir a Micael todas as alterações da versão atual |
+
+Verificação: modelo e testes originais do commit 7663d73 copiados sem alterações para uma pasta temporária; os três testes passaram com Node 24.24.0. Isso verifica aquele exemplo histórico isolado, não a suíte atual inteira do aplicativo, cobertura, CI ou XCTest. O arquivo FlippTests.swift consultado contém somente um exemplo vazio gerado pelo projeto; não foi usado como prova de testes Swift implementados.

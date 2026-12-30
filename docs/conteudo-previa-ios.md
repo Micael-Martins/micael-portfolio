@@ -105,3 +105,10 @@ Por pedido explícito de Micael, o parágrafo de 2027 usa “Concluí minha grad
 ## Posicionamento mobile — 30/12/2026
 
 A apresentação profissional passa a Desenvolvedor Mobile / Mobile Developer. A abertura do Sobre mim explicita Swift e React Native, com suporte nos projetos já descritos. Metadados da home e da prévia seguem o posicionamento. Referências a iOS nos aplicativos e frameworks permanecem específicas às plataformas reais. A auditoria editorial está em [revisao-conteudo-mobile.md](revisao-conteudo-mobile.md).
+
+## Resumos e evidência de testes — 30/12/2026
+
+- Flipp!: autoria integral, SwiftUI, SwiftData, publicação e evolução pós-lançamento em destaque no resumo de participação.
+- YADDA: participação no front-end/Modo Escuta e resultado pessoal de desempenho já descrito no case passam a aparecer no resumo.
+- Game Stack: exemplo concreto de testes Node.js com fonte no commit 7663d73, verificado por código e autoria registrada. Painel Testes e texto React Native explicam conversão, validação e soma de sessões; link direto ao arquivo histórico. XCTest/Swift Testing continuam descritos como estudo.
+- Fontes e limites de validação atualizados em [revisao-conteudo-mobile.md](revisao-conteudo-mobile.md).
