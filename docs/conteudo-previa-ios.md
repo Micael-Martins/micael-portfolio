@@ -94,8 +94,8 @@ Em 14/12/2026, Micael autorizou a consulta à aba do navegador interno. Fonte [p
 
 ## Revisão dos títulos e agrupamento — 23/12/2026
 
-- Conclusão de curso em 2027 com redação retrospectiva, por pedido explícito de Micael. Título curto; a descrição identifica Engenharia de Software e Universidade Católica de Brasília.
-- Títulos: Conclusão de curso, Apple Developer Academy · UCB, Embaixador e Freelancer · Front-end. Academy identificada no texto da embaixadoria.
+- Conclusão de curso em 2027 com redação retrospectiva, por pedido explícito de Micael. Título vigente: Graduação em Engenharia de Software (Software Engineering degree em inglês); a descrição identifica a Universidade Católica de Brasília.
+- Títulos: Graduação em Engenharia de Software, Apple Developer Academy · UCB, Embaixador e Freelancer · Front-end. Academy identificada no texto da embaixadoria.
 - Fonte dos títulos reduzida somente no desktop para evitar quebra no Mac. No mobile, quebra natural preservada.
 
 ## Redação retrospectiva de 2027

@@ -92,8 +92,8 @@ export const events = [
   {
     "date": "2027",
     "title": [
-      "Conclusão de curso",
-      "Degree completion"
+      "Graduação em Engenharia de Software",
+      "Software Engineering degree"
     ],
     "description": [
       "Concluí minha graduação em Engenharia de Software pela Universidade Católica de Brasília, consolidando uma base que conecta decisões técnicas, qualidade de software e cuidado com a experiência de uso. Essa formação fortaleceu minha maneira de pensar e desenvolver aplicativos.",
