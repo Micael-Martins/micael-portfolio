@@ -6,11 +6,11 @@ Rodada de 14/12/2026. Sol 6.1, esforço médio solicitado. Escopo autorizado ape
 
 Português aprovado para teste de conteúdo
 
-> Desenvolvo aplicativos mobile com Swift e React Native em Brasília. Sou formado em Engenharia de Software pela Universidade Católica de Brasília e Alumni da Apple Developer Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
+> Desenvolvo aplicativos mobile com Swift e React Native. Sou formado em Engenharia de Software pela Universidade Católica de Brasília e Alumni da Apple Developer Academy. Meu trabalho une desenvolvimento, cuidado com as interfaces e atenção à experiência de uso. Gosto de cuidar dos detalhes que você sente a cada toque.
 
 Inglês
 
-> I build mobile apps with Swift and React Native in Brasília. I hold a degree in Software Engineering from Universidade Católica de Brasília and am an Apple Developer Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
+> I build mobile apps with Swift and React Native. I hold a degree in Software Engineering from Universidade Católica de Brasília and am an Apple Developer Academy alumnus. My work brings together development, thoughtful interfaces and attention to the user experience. I like working on the details you feel with each touch.
 
 A frase final foi preservada nos dois idiomas. A formação é apresentada como concluída, conforme solicitação direta mais recente de Micael. A apresentação usa Alumni da Apple Developer Academy. Não foi atribuída certificação ou aprovação da Apple.
 
