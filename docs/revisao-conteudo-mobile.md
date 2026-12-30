@@ -19,7 +19,7 @@ O problema principal não é ausência de experiências. É a diferença entre o
 
 | Seção | Evidência presente | Leitura para contratação e próximo ajuste sugerido |
 | --- | --- | --- |
-| Hero | Nome, função e Brasília | O novo título comunica o escopo. Sobre mim explicita Swift e React Native. O ícone da hero foi substituído por um celular com quatro aplicativos, reforçando o posicionamento mobile. |
+| Hero | Nome, função e Brasília | O novo título comunica o escopo. Sobre mim explicita Swift e React Native. O ícone da hero foi substituído pelo símbolo iphone do SF Symbols, reforçando o posicionamento mobile. |
 | Sobre mim | Formação, Academy, interfaces e experiência de uso | Tom pessoal e profissional coerente. A frase final é uma assinatura útil. Swift e React Native agora têm visibilidade imediata. O Sobre mim foi alinhado à solicitação direta mais recente de Micael para apresentar a formação como concluída e identificar a Universidade Católica de Brasília pelo nome completo. |
 | Swift | SwiftUI, UIKit, SwiftData, Dynamic Type, AnyLayout | Bom nível de concretude: descreve aplicação, não apenas enumera ferramentas. Preserve os exemplos de acessibilidade e integração SwiftUI/UIKit. |
 | Arquiteturas | MVVM no Amparo e Clean Architecture em macOS; exercícios MVC/VIPER | A distinção entre aplicação e exploração é positiva. A quantidade de padrões não deve substituir decisões concretas dos cases. Não elevar exercícios a experiência de produção. |

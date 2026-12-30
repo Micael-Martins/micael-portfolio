@@ -119,4 +119,4 @@ Por solicitação explícita, o Sobre mim passa a apresentar “Sou formado em E
 
 ## Ícone da apresentação mobile
 
-Por solicitação de Micael, a hero usa um celular com quatro ícones de aplicativos no lugar do símbolo Swift. Mantidos cor, escala e alinhamento existentes. O ícone Swift permanece na tecnologia correspondente. O desenho é decorativo e não é anunciado por leitores de tela.
+Por solicitação de Micael, a hero usa o símbolo `iphone` do SF Symbols no lugar do símbolo Swift. Mantidos cor, escala e alinhamento existentes. O ícone Swift permanece na tecnologia correspondente. O desenho é decorativo e não é anunciado por leitores de tela. O símbolo foi renderizado pelo AppKit do macOS em PNG transparente de 256 × 256, peso semibold, e recebe a cor da interface por máscara CSS. Fonte: https://developer.apple.com/sf-symbols/. Não depende da instalação de fontes Apple no navegador de quem visita.
