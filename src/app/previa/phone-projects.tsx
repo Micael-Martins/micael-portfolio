@@ -86,7 +86,7 @@ export default function PhoneProjects({en}:{en:number}) {
           light.style.setProperty('--turn',String(value));
           resume();
         };
-        const scroll=ScrollTrigger.create({trigger:host,start:'top 30%',end:'top -65%',onUpdate:self=>update(self.progress)});
+        const scroll=ScrollTrigger.create({trigger:host,start:'top 30%',end:'top -131.5%',onUpdate:self=>update(self.progress)});
         update(scroll.progress);
         return ()=>{entrance.revert();scroll.kill();update(1);};
       });

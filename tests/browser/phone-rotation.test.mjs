@@ -22,11 +22,11 @@ test('the 3D scene becomes ready after mounting and turns after the fade',async(
   await page.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.phone-studio')).opacity)>.99);
   const first=await page.locator('.phone-projected').evaluate(el=>el.style.getPropertyValue('--projection'));
   assert.match(first,/matrix3d/);
-  await move(-.175);
+  await move(-.5075);
   await page.waitForFunction(()=>document.querySelector('.phone-projected')?.style.getPropertyValue('--screen-visibility')==='hidden');
   const back=await page.locator('.phone-projected').evaluate(el=>el.style.getPropertyValue('--projection'));
   assert.notEqual(first,back);
-  await move(-.65);
+  await move(-1.315);
   await page.waitForFunction(()=>document.querySelector('.phone-projected')?.style.getPropertyValue('--screen-visibility')==='visible');
   const last=await page.locator('.phone-projected').evaluate(el=>el.style.getPropertyValue('--projection'));
   assert.notEqual(back,last);
