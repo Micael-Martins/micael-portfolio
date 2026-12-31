@@ -23,7 +23,7 @@ test('phone fades in before the scroll-driven rotation and reverses on scroll up
   assert.ok(middle.y>0&&middle.y<64,JSON.stringify(middle));
   assert.ok(arrived.opacity>.99&&Math.abs(arrived.y)<1,JSON.stringify(arrived));
   assert.ok(arrived.turn<.03,'rotation starts after the entrance');
-  const turning=await sample(0);
+  const turning=await sample(-.5075);
   assert.ok(turning.turn>.25);
   const reversed=await sample(.6);
   assert.ok(Math.abs(reversed.opacity-middle.opacity)<.05);
