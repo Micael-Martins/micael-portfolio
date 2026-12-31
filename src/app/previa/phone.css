@@ -81,6 +81,7 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .phone-work {height:100svh}
+  .phone-studio {opacity:1 !important;transform:none !important}
   .phone-instruction {display:none}
 }
 @media(max-width:767px) {

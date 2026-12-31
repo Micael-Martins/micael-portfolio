@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {chromium} from 'playwright';
 
-const base = (process.env.PREVIEW_ORIGIN || 'http://127.0.0.1:3043') + '/previa?iphone=1';
+const base = (process.env.PREVIEW_ORIGIN || 'http://127.0.0.1:3043') + '/previa';
 for (const mobile of [true, false]) {
   test('YADDA • ' + (mobile ? 'toque, voz e histórico' : 'link direto, teclado e movimento'), async t => {
     const browser = await chromium.launch();

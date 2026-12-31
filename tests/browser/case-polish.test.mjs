@@ -7,7 +7,7 @@ for(const app of ['moody','flipp','orbeat'])for(const reducedMotion of ['reduce'
   const browser=await chromium.launch();
   try {
    const page=await browser.newPage({viewport:{width:393,height:852},reducedMotion});
-   await page.goto(base+'/previa?iphone=1#app-'+app);
+   await page.goto(base+'/previa#app-'+app);
    const root=page.locator(`.${app}-case`);
    await root.waitFor();
    assert.equal(await root.locator('.case-tech li').allTextContents().then(items=>items.join(',')),({moody:'macOS,SwiftUI,SwiftData',flipp:'iOS,SwiftUI,SwiftData',orbeat:'iOS,Swift,UIKit,SpriteKit'})[app]);

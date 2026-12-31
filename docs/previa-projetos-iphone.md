@@ -45,7 +45,7 @@ Build, lint, 12 testes do projeto e quatro cenários de navegador em cada motor 
 
 ## Fundo aprovado da vitrine
 
-Micael definiu o traço laranja animado como único fundo do dispositivo. PhoneProjects renderiza PhoneInk diretamente. A versão fria com linhas translúcidas e a seleção por parâmetro foram removidas. A vitrine usa /previa?iphone=1#projetos. Links antigos com fundo=tinta continuam abrindo o mesmo fundo.
+Micael definiu o traço laranja animado como único fundo do dispositivo. PhoneProjects renderiza PhoneInk diretamente. A versão fria com linhas translúcidas e a seleção por parâmetro foram removidas. A vitrine usa /previa#projetos. Links antigos com fundo=tinta continuam abrindo o mesmo fundo.
 
 A ponta entra pela esquerda, forma o laço, passa atrás do aparelho e alcança a borda direita conforme o giro termina. Ao subir, o percurso se desfaz na ordem inversa. Com movimento reduzido, o desenho aparece completo.
 

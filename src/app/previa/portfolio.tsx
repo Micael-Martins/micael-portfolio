@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin, FaReact, FaSwift } from 'react-icons/fa6';
 import { usePortfolioAudio } from './intro';
 import SoundToggle from './sound-toggle';
 import { HeaderMark } from './header-mark';
-import { Archive, Details, Features, Photo } from './gallery';
+import { Details, Photo } from './gallery';
 import { events, heroProjects, projects, projectById } from './catalog';
 import { useColorTrail } from './color-trail';
 import PhoneProjects from './phone-projects';
@@ -26,7 +26,7 @@ function swap({currentTarget}:PointerEvent | FocusEvent) {
   });
 }
 
-function Header({en,toggle,phoneStudy}: {en:number;toggle:()=>void;phoneStudy:boolean}) {
+function Header({en,toggle}: {en:number;toggle:()=>void}) {
   const {play,opening}=usePortfolioAudio();
   const [active,setActive]=useState(0);
   const [open,setOpen]=useState(false);
@@ -55,7 +55,7 @@ function Header({en,toggle,phoneStudy}: {en:number;toggle:()=>void;phoneStudy:bo
       window.removeEventListener('scroll',update);
       window.removeEventListener('resize',measure);
     };
-  },[phoneStudy]);
+  },[]);
   return <header className={'topbar '+(active?'compact ':'')+(open?'expanded':'')}
     onKeyDown={e=>{if(!opening && e.key==='Escape'){setOpen(false);menu.current?.focus()}}}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
@@ -217,24 +217,15 @@ export default function Portfolio() {
   const {play}=usePortfolioAudio();
   const root=useRef<HTMLElement>(null);
   const [en,setEn]=useState(0);
-  const [phoneStudy,setPhoneStudy]=useState(false);
-  useEffect(()=>setPhoneStudy(new URLSearchParams(location.search).get('iphone') === '1'),[]);
-  useScene(root,en,phoneStudy);
+  useScene(root,en);
   useColorTrail(root);
   return <div className="ios" lang={en?'en':'pt-BR'}>
-    <Header en={en} phoneStudy={phoneStudy} toggle={()=>setEn(1-en)}/>
+    <Header en={en} toggle={()=>setEn(1-en)}/>
     <main id="preview-content" ref={root}>
     <span className="pointer-dot" aria-hidden/>
     <Hero en={en}/>
     <About en={en}/>
-    {phoneStudy ? <PhoneProjects en={en}/> : <section className="work" id="projetos">
-      <div className="work-title inset">
-        <h2>{en?'Projects':'Projetos'}</h2>
-        <a className="outbound" href="#acervo">{en?'All projects':'Ver acervo'} ({projects.length}) <ArrowDown size={19}/></a>
-      </div>
-      <Features en={en}/>
-      <Archive en={en}/>
-    </section>}
+    <PhoneProjects en={en}/>
     <section className="journey inset" id="trajetoria">
       <h2>{en?'Journey':'Trajetória'}</h2>
       <ol>{events.map(event=><li key={event.title[0]}>

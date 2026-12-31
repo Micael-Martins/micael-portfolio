@@ -104,7 +104,7 @@ export function Details({en}: {en:number}) {
 
   useEffect(()=>{
     function sync() {
-      const customCase = ['#app-flipp', '#app-moody', '#app-yadda'].includes(location.hash) && new URLSearchParams(location.search).get('iphone') === '1';
+      const customCase = ['#app-flipp', '#app-moody', '#app-yadda'].includes(location.hash);
       const found=!customCase ? projects.find(p=>'#app-'+p.id===location.hash) : undefined;
       setSlide(0);
       setProject(found);

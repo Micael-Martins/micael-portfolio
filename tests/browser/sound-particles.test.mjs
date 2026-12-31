@@ -17,7 +17,7 @@ test('home and YADDA sound actions signal only while muted',async()=>{
  try {
   const page=await browser.newPage({viewport:{width:393,height:900},reducedMotion:'no-preference'});
   await page.addInitScript(()=>sessionStorage.setItem('previa-orbe-v1','true'));
-  await page.goto(base+'/previa?iphone=1');
+  await page.goto(base+'/previa');
   await page.getByRole('link',{name:'Abrir Orbeat',exact:true}).waitFor();
   const home=page.locator('.topbar .sound-toggle');
   await mute(home);
@@ -48,7 +48,7 @@ test('Orbeat signals every 3s during playback and stops on pause; reduced motion
  const browser=await chromium.launch();
  try {
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
-  await page.goto(base+'/previa?iphone=1#app-orbeat');
+  await page.goto(base+'/previa#app-orbeat');
   const control=page.locator('.orbeat-case .sound-toggle');await control.waitFor();
   await mute(control);
   await page.evaluate(()=>{window.soundSignals=0;window.addEventListener('portfolio-sound-activity',()=>window.soundSignals++)});

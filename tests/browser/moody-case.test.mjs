@@ -9,7 +9,7 @@ for(const reducedMotion of ['reduce','no-preference']) {
    const page=await browser.newPage({viewport:{width:393,height:852},reducedMotion});
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(base+'/previa?iphone=1#projetos');
+   await page.goto(base+'/previa#projetos');
    const icon=page.getByRole('link',{name:'Abrir Moody',exact:true});
    await icon.focus();await icon.press('Enter');
    await page.locator('.phone-dialog[data-project="moody"][data-phase="project"]').waitFor();
@@ -34,7 +34,7 @@ test('Moody uses English copy and assets and handles a resized deep link',async(
  try {
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await page.addInitScript(()=>sessionStorage.setItem('previa-orbe-v1','true'));
-  await page.goto(base+'/previa?iphone=1');
+  await page.goto(base+'/previa');
   await page.getByRole('button',{name:'Switch to English',exact:true}).click();
   await page.evaluate(()=>{location.hash='app-moody';});
   await page.locator('.moody-case').waitFor();

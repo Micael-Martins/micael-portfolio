@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // All pinned effects use native sticky layout. ScrollTrigger only samples progress.
-export function useScene(root: RefObject<HTMLElement | null>, lang: number, phoneStudy: boolean) {
+export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
@@ -75,5 +75,5 @@ export function useScene(root: RefObject<HTMLElement | null>, lang: number, phon
       };
     }, host);
     return () => mm.revert();
-  }, [root,lang,phoneStudy]);
+  }, [root,lang]);
 }

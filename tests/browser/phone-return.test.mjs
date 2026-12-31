@@ -11,7 +11,7 @@ for(const app of ['yadda','flipp','moody','orbeat']){
   t.after(()=>browser.close());
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
   page.setDefaultTimeout(25000);
-  await page.goto(base+'/previa?iphone=1#projetos');
+  await page.goto(base+'/previa#projetos');
   await page.locator('.phone-work').waitFor();
   if(!await page.evaluate(()=>!!document.createElement('canvas').getContext('webgl2'))){
     t.skip('WebGL unavailable');return;

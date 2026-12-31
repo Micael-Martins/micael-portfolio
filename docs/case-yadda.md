@@ -1,6 +1,6 @@
 # YADDA — fontes e decisões do case
 
-A prévia abre em `/previa?iphone=1#app-yadda`. O case usa a navegação do iPhone e mantém a galeria da versão sem esse parâmetro.
+A prévia abre em `/previa#app-yadda`. O case usa a navegação do iPhone.
 
 | Afirmação | Fonte | Certeza |
 | --- | --- | --- |
@@ -40,6 +40,6 @@ Micael também confirmou participação efetiva na definição de requisitos fun
 
 ## Integração à base de projetos
 
-Versão aprovada integrada à linha feature/projetosApp após validação da expansão pelo ícone na tela projetada do iPhone 3D, retorno ao mesmo ícone e reabertura por teclado. O case utiliza o fluxo compartilhado de phone-launch.tsx. O teste de integração exige WebGL e registra quando o navegador não permite validar o modelo. A rota de avaliação da vitrine continua sendo /previa?iphone=1#projetos.
+Versão aprovada integrada à linha feature/projetosApp após validação da expansão pelo ícone na tela projetada do iPhone 3D, retorno ao mesmo ícone e reabertura por teclado. O case utiliza o fluxo compartilhado de phone-launch.tsx. O teste de integração exige WebGL e registra quando o navegador não permite validar o modelo. A rota da vitrine é /previa#projetos.
 
 Na verificação com o modelo carregado, o retorno por histórico podia restaurar a rolagem enquanto a renderização sob demanda ainda estava suspensa. O fechamento agora libera o estado ocupado, solicita um novo quadro do iPhone e espera esse quadro antes de restaurar o foco ao ícone. A verificação cobre fechar, reabrir pelo teclado e fechar com Escape.

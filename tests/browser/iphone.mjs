@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 
 const engine = process.env.BROWSER === 'webkit' ? webkit : chromium;
-const base = new URL('/previa?iphone=1', process.env.PREVIEW_ORIGIN || 'http://127.0.0.1:3000');
+const base = new URL('/previa', process.env.PREVIEW_ORIGIN || 'http://127.0.0.1:3000');
 let browser;
 
 before(async () => {

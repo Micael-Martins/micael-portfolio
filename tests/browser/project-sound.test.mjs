@@ -8,7 +8,7 @@ for(const width of [393,1440])test(`project sound control shares the home state 
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
   page.setDefaultTimeout(10000);
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(base+'/previa?iphone=1#projetos');
+  await page.goto(base+'/previa#projetos');
   await page.getByRole('link',{name:'Abrir Orbeat',exact:true}).waitFor();
   for(const app of ['orbeat','moody','flipp','yadda','choice','gamestack','amparo','taskflow']){
    await page.evaluate(id=>{location.hash='app-'+id},app);
@@ -40,7 +40,7 @@ test('global mute silences music and native video controls, then restores their 
  const browser=await chromium.launch();
  try {
   const page=await browser.newPage({reducedMotion:'reduce'});
-  await page.goto(base+'/previa?iphone=1#app-orbeat');
+  await page.goto(base+'/previa#app-orbeat');
   const control=page.locator('.orbeat-case .sound-toggle');await control.waitFor();
   if(await control.getAttribute('aria-pressed')!=='true')await control.click();
   await page.waitForFunction(()=>document.querySelector('.orbeat-case .sound-toggle')?.getAttribute('aria-pressed')==='true');
@@ -71,7 +71,7 @@ test('global mute cancels YADDA speech and blocks both phrase and board speech u
    window.voiceCalls={speak:0,cancel:0};
    Object.defineProperty(window,'speechSynthesis',{value:{speak(){window.voiceCalls.speak++},cancel(){window.voiceCalls.cancel++}}});
   });
-  await page.goto(base+'/previa?iphone=1#app-yadda');
+  await page.goto(base+'/previa#app-yadda');
   const control=page.locator('.yadda-case .sound-toggle');await control.waitFor();
   if(await control.getAttribute('aria-pressed')!=='true')await control.click();
   const phrase=page.locator('.yadda-phrase button').first();
