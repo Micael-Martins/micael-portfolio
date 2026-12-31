@@ -40,14 +40,14 @@ const entries = defineProjects([
     url: 'https://apps.apple.com/br/app/flipp/id6746952518', color: '#ffdc84', symbol: BookOpen,
     icon: 'flipp0.jpg', screens: gallery('flipp', 5),
     summary: ['Um app para criar o hábito de ler. Organize livros em coleções e escolha entre ler livremente ou marcar o tempo da sessão.', 'A reading habit app. Group your books into collections and choose between a timed session and reading at your own pace.'],
-    contribution: ['Desenvolvi o app na Apple Developer Academy da UCB, com orientação de Julio Santos. As sessões funcionam offline e terminam com uma resposta sonora e visual.', 'I developed the app at Apple Developer Academy UCB with guidance from Julio Santos. Reading sessions work offline and end with sound and animation.'],
+    contribution: ['Criei, desenhei e desenvolvi o Flipp!, da interface em SwiftUI à persistência com SwiftData e publicação na App Store. Após o lançamento, ampliei a personalização dos livros e refinei a experiência de leitura.', 'I created, designed and developed Flipp!, from the SwiftUI interface and SwiftData persistence to its App Store release. After launch, I expanded book customization and refined the reading experience.'],
   },
   {
     id: 'yadda', name: 'YADDA', year: 2026, groups: ['iPadOS'], tech: 'iPadOS · CAA', techEn: 'iPadOS · AAC',
     url: 'https://apps.apple.com/br/app/yadda-caa-inteligente/id6828025204', color: '#ffa47a', symbol: MessagesSquare,
     icon: 'iphone/yadda/icone.png', screens: gallery('yadda', 8), wide: true,
     summary: ['Uma prancha de comunicação para iPad. Com poucos toques em cartões, a pessoa forma uma frase e pode ouvi-la em voz alta.', 'A communication board for iPad. Tap a few tiles to build a complete sentence and hear it spoken aloud.'],
-    contribution: ['Participei do desenvolvimento na Apple Developer Academy da UCB. No Modo Escuta, o app usa o contexto da conversa para sugerir palavras de resposta.', 'I helped develop YADDA at Apple Developer Academy UCB. In Listening Mode, the app uses the conversation to suggest words for a reply.'],
+    contribution: ['Fui um dos principais responsáveis pelo front-end do YADDA, incluindo a interface do Modo Escuta. Também trabalhei no desempenho da prancha e da inteligência local: nos meus testes, o tempo de resposta caiu de cerca de 15–16 segundos para uma média de 1,5 segundo.', 'I was one of the main contributors to YADDA’s front end, including the Listening Mode interface. I also worked on board performance and on-device intelligence: in my tests, response time dropped from roughly 15–16 seconds to an average of 1.5 seconds.'],
     team: 'Dara Cirielli, Linda Marie, Manoel Pedro, Marcos Albuquerque',
   },
   {
@@ -60,7 +60,7 @@ const entries = defineProjects([
     id: 'gamestack', name: 'Game Stack', year: 2026, groups: ['React Native'], tech: 'React Native · Expo',
     url: github('GameStack'), color: '#d5c3ff', symbol: Gamepad2, screens: [2,4,0,1,3].map(n => 'GameStack'+n+'.png'),
     summary: ['Uma biblioteca de jogos para organizar a fila, registrar horas e descobrir novos títulos.', 'A game library to manage your backlog, log playtime and discover new titles.'],
-    contribution: ['Implementei o registro de horas, a persistência das preferências e parte da integração com a API RAWG.', 'I implemented time tracking, saved preferences and part of the RAWG API integration.'],
+    contribution: ['Implementei o registro de horas, a persistência das preferências e parte da integração com a API RAWG. No fluxo de horas, escrevi testes automatizados com Node.js para conversão em minutos, rejeição de entradas inválidas e soma das sessões ao total registrado.', 'I implemented time tracking, saved preferences and part of the RAWG API integration. For time logging, I wrote automated Node.js tests for conversion to minutes, rejection of invalid inputs and adding sessions to the recorded total.'],
     team: 'Agatha Karenne, BrunnoCC, Débora Cristina',
   },
   {
@@ -97,12 +97,61 @@ export const heroProjects = [withIcon('flipp'), withIcon('yadda'), withIcon('cho
 export const featuredProjects = [withIcon('flipp'), withIcon('yadda')];
 
 export const events = [
-  {date:'2026',title:['Projetos em equipe','Team projects'],description:['Trabalhei em equipe no desenvolvimento de interfaces e na lógica de apps.','I worked with teammates on interfaces and application logic across multiple apps.'],projectIds:['yadda','choice','gamestack','amparo','taskflow']},
-  {date:'02.2025–2026',title:['Apple Developer Academy · UCB','Apple Developer Academy · UCB'],description:['Formação prática em criação de produtos, desenvolvimento Apple e trabalho em equipe. Em 2025, publiquei o Flipp! para iPhone.','Practical training in product creation, Apple development and teamwork. In 2025, I released Flipp! for iPhone.'],projectIds:['flipp']},
-  {date:'03.2025–03.2026',title:['Embaixador · Apple Developer Academy','Ambassador · Apple Developer Academy'],description:['Representei a turma, facilitei a comunicação entre participantes e facilitadores e organizei iniciativas como o Tech Day.','I represented the cohort, helped communication between participants and facilitators and organized initiatives such as Tech Day.'],projectIds:[]},
-  {date:'2024',title:['Primeiros passos no iOS','First steps in iOS'],description:['Comecei a estudar desenvolvimento iOS em meados de 2024.','I began studying iOS development in mid-2024.'],projectIds:[]},
-  {date:'05–06.2023',title:['Desenvolvedor trainee · Advancyn','Trainee developer · Advancyn'],description:['Criação e customização de sites com WordPress, colaboração em equipe e prototipagem de interfaces no Figma.','Website creation and customization with WordPress, team collaboration and interface prototyping in Figma.'],projectIds:[]},
-  {date:'01.2023',title:['Engenharia de Software · UCB','Software Engineering · UCB'],description:['Iniciei a graduação na Universidade Católica de Brasília. Hoje sou formado em Engenharia de Software.','I began my degree at Universidade Católica de Brasília. I am now a Software Engineering graduate.'],projectIds:[]},
+  {
+    "date": "2027",
+    "title": [
+      "Graduação em Engenharia de Software",
+      "Software Engineering degree"
+    ],
+    "description": [
+      "Concluí minha graduação em Engenharia de Software pela Universidade Católica de Brasília, consolidando uma base que conecta decisões técnicas, qualidade de software e cuidado com a experiência de uso. Essa formação fortaleceu minha maneira de pensar e desenvolver aplicativos.",
+      "I completed my Software Engineering degree at Universidade Católica de Brasília, building a foundation that connects technical decisions, software quality and care for the user experience. This education strengthened the way I think about and develop apps."
+    ],
+    "projectIds": []
+  },
+  {
+    "date": "2025–2026",
+    "title": [
+      "Apple Developer Academy · UCB",
+      "Apple Developer Academy · UCB"
+    ],
+    "description": [
+      "Na Academy, aprendi a aprender: buscar conhecimento, experimentar e continuar evoluindo diante de novos desafios. Desenvolvendo aplicativos em equipe, ampliei minha capacidade de colaborar, resolver problemas e lidar com momentos de pressão.",
+      "At the Academy, I learned how to learn: seek knowledge, experiment and keep growing through new challenges. Building apps with a team strengthened my ability to collaborate, solve problems and handle pressure."
+    ],
+    "projectIds": [
+      "flipp",
+      "choice",
+      "yadda",
+      "gamestack",
+      "amparo",
+      "taskflow"
+    ]
+  },
+  {
+    "date": "2025",
+    "title": [
+      "Embaixador",
+      "Ambassador"
+    ],
+    "description": [
+      "Fui eleito embaixador da turma na Apple Developer Academy, representando os participantes e facilitando a comunicação com os facilitadores. Nessa posição, convidei colegas a participar do Tech Day, iniciativa independente que idealizei para apresentar áreas e carreiras em tecnologia a estudantes. Juntos, alcançamos mais de 600 alunos de cinco escolas particulares.",
+      "I was elected cohort ambassador at Apple Developer Academy, representing participants and facilitating communication with the facilitators. In this role, I invited colleagues to join Tech Day, an independent initiative I created to introduce students to technology fields and careers. Together, we reached over 600 students at five private schools."
+    ],
+    "projectIds": []
+  },
+  {
+    "date": "2023",
+    "title": [
+      "Freelancer · Front-end",
+      "Freelancer · Front-end"
+    ],
+    "description": [
+      "No primeiro ano da faculdade, levei o que aprendia em front-end para meus primeiros sites como freelancer. Foi meu primeiro contato com o mercado e com a possibilidade de usar tecnologia para ajudar pessoas a apresentar suas marcas, seus produtos e dar forma às suas ideias.",
+      "In my first year at university, I applied what I was learning in front-end development to my first freelance websites. It was my first experience of the market and of using technology to help people present their brands and products and bring their ideas to life."
+    ],
+    "projectIds": []
+  }
 ] satisfies Array<{date:string; title:Copy; description:Copy; projectIds:ProjectId[]}>;
 
 
