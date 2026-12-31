@@ -3,6 +3,8 @@
 import { createContext, useContext, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 import { createIntroSound } from './intro-sound';
+import { useGlobalMediaMute } from './global-media-mute';
+import {signalSoundActivity, useMediaSoundActivity} from './sound-activity';
 
 const AudioControls=createContext<{
   opening:ReactNode; audible:boolean; unsupported:boolean; toggleSound:()=>void;
@@ -18,6 +20,8 @@ export function Intro({children}:{children:ReactNode}) {
   const skipRequested=useRef(false);
   const [audible,setAudible]=useState(false);
   const [unsupported,setUnsupported]=useState(false);
+  useGlobalMediaMute(audible);
+  useMediaSoundActivity();
   function silence(){
     sound.current?.stop();
     sound.current=null;
@@ -65,7 +69,7 @@ export function Intro({children}:{children:ReactNode}) {
     const root = document.getElementById('preview-content');
     // The real header button stays interactive and keeps its layout during the reveal.
     const locked = document.querySelectorAll<HTMLElement>(
-      '#preview-content, .ios .topbar > :is(.mi,.menu,nav), .ios .right > :not(.sound-toggle)'
+      '#preview-content, .ios .topbar > :is(.mi,.menu-slot), .ios .right > :not(.sound-toggle)'
     );
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let disposed = false, finished = false, ready = false;
@@ -124,6 +128,7 @@ export function Intro({children}:{children:ReactNode}) {
       if (disposed || finished) return;
       clearTimeout(timeout);
       ready = true;
+      window.dispatchEvent(new Event('mi-prepare-phone'));
       // Decode the first spread in parallel with the remaining animation.
       root?.querySelectorAll<HTMLImageElement>('.chapter:first-child .stack img').forEach(image=>{
         image.loading='eager';
@@ -177,7 +182,7 @@ export function Intro({children}:{children:ReactNode}) {
       <noscript><style>{'.preview-opening{display:none}'}</style></noscript>
     </div>;
   return <AudioControls.Provider value={{opening,audible,unsupported,toggleSound,
-    play:(kind,index)=>sound.current?.interaction(kind,index)}}>
+    play:(kind,index)=>{signalSoundActivity();sound.current?.interaction(kind,index)}}}>
     {children}
   </AudioControls.Provider>;
 }

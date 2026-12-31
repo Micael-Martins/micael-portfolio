@@ -1,14 +1,15 @@
 'use client';
 
 import { useState, useEffect, useRef, type FocusEvent, type PointerEvent } from 'react';
-import { Volume2, VolumeX, ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, X } from 'lucide-react';
+import { ChevronDown, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, Layers, Network, Menu, Database, X } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaReact, FaSwift } from 'react-icons/fa6';
 import { usePortfolioAudio } from './intro';
+import SoundToggle from './sound-toggle';
 import { HeaderMark } from './header-mark';
-import { Archive, Details, Features, Photo } from './gallery';
+import { Details, Photo } from './gallery';
 import { events, heroProjects, projects, projectById } from './catalog';
 import { useColorTrail } from './color-trail';
-import { asset } from './asset';
+import PhoneProjects from './phone-projects';
 import { useScene } from './motion';
 
 const links = [
@@ -26,7 +27,7 @@ function swap({currentTarget}:PointerEvent | FocusEvent) {
 }
 
 function Header({en,toggle}: {en:number;toggle:()=>void}) {
-  const {audible,unsupported,toggleSound,play,opening}=usePortfolioAudio();
+  const {play,opening}=usePortfolioAudio();
   const [active,setActive]=useState(0);
   const [open,setOpen]=useState(false);
   const menu = useRef<HTMLButtonElement>(null);
@@ -60,20 +61,20 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
     {opening}
     <HeaderMark onActivate={()=>{setOpen(false);play('logo',0)}}/>
-    <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>} Menu</button>
-    <nav id="sections" aria-label={en?'Sections':'Seções'}>
-      {links.map(([id,...label],i)=><a key={id} href={'#'+id} aria-current={active===i?'location':undefined}
-        onPointerEnter={swap} onFocus={swap} onClick={()=>setOpen(false)}>
-        <span className="swap" aria-hidden>{[...label[en]].map((s,k)=><i key={k} data-letter={s}>{s}</i>)}</span>
-        <span className="sr-only">{label[en]}</span>
-      </a>)}
-    </nav>
-    <div className="right">
-      <button className="sound-toggle" type="button" onClick={toggleSound} disabled={unsupported}
-        aria-pressed={audible} aria-label={en?'Sound effects':'Efeitos sonoros'}>
-        {opening && !unsupported && <span className="sound-hint" aria-hidden><i/><i/><i/><i/><i/></span>}
-        {audible?<Volume2 size={18}/>:<VolumeX size={18}/>}
+    <div className="menu-slot"><div className="menu-shell">
+      <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>setOpen(open=>!open)}>
+        <span className="menu-icon" aria-hidden><Menu/><X/></span> Menu
       </button>
+      <nav id="sections" aria-label={en?'Sections':'Seções'}>
+        {links.map(([id,...label],i)=><a key={id} href={'#'+id} aria-current={active===i?'location':undefined}
+          onPointerEnter={swap} onFocus={swap} onClick={()=>setOpen(false)}>
+          <span className="swap" aria-hidden>{[...label[en]].map((s,k)=><i key={k} data-letter={s}>{s}</i>)}</span>
+          <span className="sr-only">{label[en]}</span>
+        </a>)}
+      </nav>
+    </div></div>
+    <div className="right">
+      <SoundToggle en={en} hint/>
       <button className="language" onClick={toggle} aria-label={en?'Mudar para português':'Switch to English'}><b>{en?'EN':'PT'}</b> / {en?'PT':'EN'}</button>
       <a className="talk" href="#contato">{en?'Get in touch':'Vamos conversar'} <ArrowUpRight size={17}/></a>
     </div>
@@ -108,7 +109,7 @@ function Hero({en}:{en:number}){
           </div>)}
         </div>
         <div className="bio-line">
-          <p><span className="hero-device-symbol" aria-hidden="true" style={{maskImage:`url("${asset('icons/sf-iphone.png')}")`,WebkitMaskImage:`url("${asset('icons/sf-iphone.png')}")`}}/>{en?'Mobile Developer':'Desenvolvedor Mobile'}</p>
+          <p><FaSwift/>{en?'Mobile Developer':'Desenvolvedor Mobile'}</p>
           <span>{en?'Brasília, Brazil':'Brasília, Brasil'}</span>
         </div>
         <a href="#sobre" className="drop" aria-label={en?'About me':'Sobre mim'}><ArrowDown/></a>
@@ -228,14 +229,7 @@ export default function Portfolio() {
     <span className="pointer-dot" aria-hidden/>
     <Hero en={en}/>
     <About en={en}/>
-    <section className="work" id="projetos">
-      <div className="work-title inset">
-        <h2>{en?'Projects':'Projetos'}</h2>
-        <a className="outbound" href="#acervo">{en?'All projects':'Ver acervo'} ({projects.length}) <ArrowDown size={19}/></a>
-      </div>
-      <Features en={en}/>
-      <Archive en={en}/>
-    </section>
+    <PhoneProjects en={en}/>
     <section className="journey inset" id="trajetoria">
       <h2>{en?'Journey':'Trajetória'}</h2>
       <ol>{events.map(event=><li key={event.title[0]}>

@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize:true});
     const mm = gsap.matchMedia();
     const host = root.current!;
     const q = gsap.utils.selector(host);
@@ -45,9 +46,15 @@ export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
         scrollTrigger:{trigger:q('.journey ol')[0],start:'top 70%',end:'bottom 60%',scrub:.2}});
       gsap.from(q('.invitation'),{rotationX:38,yPercent:24,ease:'none',
         scrollTrigger:{trigger:q('.invitation')[0], start:'top bottom',end:'top 55%',scrub:.3}});
-      const refresh = new ResizeObserver(() => ScrollTrigger.refresh());
+      let refreshDelay: ReturnType<typeof setTimeout> | undefined;
+      const refresh = new ResizeObserver(() => {
+        if (ScrollTrigger.isTouch) {
+          clearTimeout(refreshDelay);
+          refreshDelay=setTimeout(() => ScrollTrigger.refresh(),220);
+        } else ScrollTrigger.refresh();
+      });
       refresh.observe(host);
-      return () => refresh.disconnect();
+      return () => {refresh.disconnect();clearTimeout(refreshDelay)};
     },host);
     mm.add('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)', () => {
       const sky = q('.sky')[0] as HTMLElement;

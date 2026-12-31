@@ -61,3 +61,15 @@ Fontes consultadas
 - https://fantinel.dev/blog/safari-floating-url-bar-background
 
 A conferência em iPhone com Safari permanece pendente.
+
+## Entrada do dispositivo ao alcançar a tela · 17/12/2026
+
+Prévia solicitada por Micael a partir de captura no Safari: o topo do aparelho já aparecia abaixo das tecnologias, ainda imóvel e opaco, antes do início do giro. A nova fase revela o conjunto do dispositivo, incluindo tela e sombra, com opacidade de 0 a 1 e aproximação vertical de 64 px a 0 conforme a seção passa de 95% para 30% da viewport. A rotação existente começa no fim dessa fase. Ao subir, a entrada reverte com o scroll.
+
+Aplicação restrita ao desktop com movimento normal. No mobile e com movimento reduzido, a home permanece visível sem essa entrada. Trocar a preferência ou redimensionar remove os estilos da animação. As linhas laranjas e o percurso do giro permanecem existentes; esta prévia não restaura nem amplia o deslocamento vertical interno do modelo.
+
+Teste de regressão reproduziu o estado anterior (opacidade 1 antes do giro) e passou após a alteração. Verificados progresso intermediário, sequência entrada/giro, reversão, movimento reduzido dinâmico e mobile; os testes dos três cases também passaram. Build estático e lint passaram. Capturas em Chromium mostram entrada parcial e aparelho totalmente revelado antes do giro. Avaliação visual final pendente de Micael.
+
+No WebKit automático, a primeira verificação confirmou o fade, mas deixou pendente a cena 3D. O relato posterior de Micael mostrou que a versão estática continuava aparecendo nesse navegador. O rastreamento identificou uma remontagem dos efeitos que cancelava o callback de prontidão do primeiro frame, mantendo a flag de notificação como concluída. Assim, o conjunto não voltava a avisar o componente pai e a prévia permanecia na representação estática.
+
+A limpeza do efeito agora reinicia essa flag junto ao cancelamento do frame. Um teste de regressão falhou antes e passou depois no WebKit, exigindo a ativação de `.phone-projected`, mudança efetiva da matriz de projeção, ocultação da tela quando o aparelho mostra as costas e retorno da frente ao fim do giro. A sequência completa foi capturada nesse motor. O fade e seu comportamento reversível foram preservados. Build, lint, testes do projeto e navegação dos cases passaram. O aceite visual no Safari real continua com Micael.

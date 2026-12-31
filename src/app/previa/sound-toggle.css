@@ -1,0 +1,48 @@
+.case-actions { display:flex;align-items:center;gap:12px; }
+.ios .case-actions .sound-toggle {
+  display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;min-height:40px;
+  padding:0;margin:0;border:0;border-radius:50%;color:inherit;
+  background:transparent;
+}
+.ios .case-actions .sound-toggle:hover { background:#fafaf9ed;color:var(--coal); }
+.ios .case-actions .sound-toggle:focus-visible { outline:2px solid currentColor;outline-offset:4px; }
+.ios .case-actions .sound-toggle:disabled { opacity:.45;cursor:default; }
+.ios .detail-controls { position:fixed;top:calc(22px + var(--safe-top));right:var(--edge-right);z-index:5; }
+.ios .detail-controls .close { position:static; }
+@media(max-width:700px) {
+ .case-actions { gap:8px; }
+ .ios .case-actions .sound-toggle {
+  width:44px;height:44px;min-height:44px;color:var(--coal);
+  background:rgba(249,249,246,.55);border:1px solid rgba(255,255,255,.65);
+ }
+}
+@media(prefers-reduced-transparency:reduce) {
+ .ios .case-actions .sound-toggle { background:#f4f4f1;color:var(--coal); }
+}
+
+/* Six short sparks, anchored to the shared control, inherit each page's ink. */
+.sound-particles { position:absolute;inset:0;pointer-events:none;border-radius:inherit; }
+.sound-particles i { position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:currentColor;opacity:0;--angle:0deg; }
+.sound-particles i:nth-child(2) { --angle:60deg; }
+.sound-particles i:nth-child(3) { --angle:120deg; }
+.sound-particles i:nth-child(4) { --angle:180deg; }
+.sound-particles i:nth-child(5) { --angle:240deg; }
+.sound-particles i:nth-child(6) { --angle:300deg; }
+@media(prefers-reduced-motion:no-preference) {
+ .sound-particles i { animation:sound-spark .8s ease-out both; }
+ @keyframes sound-spark {
+  0% { opacity:0;transform:rotate(var(--angle)) translateX(var(--spark-start,14px)) scale(.8); }
+  20% { opacity:.95;transform:rotate(var(--angle)) translateX(var(--spark-open,23px)) scale(1); }
+  70% { opacity:.6;transform:rotate(var(--angle)) translateX(var(--spark-fade,32px)) scale(.85); }
+  100% { opacity:0;transform:rotate(var(--angle)) translateX(var(--spark-end,36px)) scale(.6); }
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ .sound-particles { border:1px solid currentColor;opacity:.65; }
+}
+
+/* Home needs a stronger accent against its pale and translucent navigation. */
+.ios .topbar .sound-particles {
+ color:#c24416;--spark-start:24px;--spark-open:33px;--spark-fade:41px;--spark-end:46px;
+}
+.ios .topbar .sound-particles i { width:3px;height:3px;margin:-1.5px; }

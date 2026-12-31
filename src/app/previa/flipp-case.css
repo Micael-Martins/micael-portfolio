@@ -1,0 +1,494 @@
+.phone-dialog[data-project="flipp"] {
+  clip-path: none;
+}
+.launch-surface:has(.flipp-case) {
+  display: block;
+}
+.flipp-case {
+  --edge: max(5vw, 24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --bar: calc(84px + env(safe-area-inset-top));
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-top: var(--bar);
+  background: #fffbe3;
+  color: #4f321e;
+}
+.flipp-case button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ios .flipp-case :focus-visible {
+  outline: 2px solid #4f321e;
+  outline-offset: 3px;
+}
+.flipp-case ::selection {
+  color: #4f321e;
+  background: #ffd561;
+}
+.flipp-controls {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: env(safe-area-inset-top) var(--edge) 0;
+  background: #fff9e5ee;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #4f321e19;
+}
+.flipp-controls button {
+  border-radius: 22px;
+  padding: 0 12px;
+  margin-left: -12px;
+}
+.flipp-controls button:hover {
+  background: #f6e9cb;
+}
+.flipp-controls a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.flipp-hero,
+.flipp-inner {
+  width: min(84%, 1380px);
+  margin: auto;
+}
+.flipp-hero {
+  min-height: calc(100svh - var(--bar));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3vw;
+  padding: 2vh 0 8vh;
+}
+.flipp-intro {
+  position: relative;
+  z-index: 1;
+}
+.flipp-meta,
+.flipp-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.flipp-meta span {
+  width: 38px;
+  height: 1px;
+  background: #8d6e4e;
+}
+.ios .flipp-intro h2 {
+  font-size: min(12.55vw, 202px);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 1.1;
+  margin: 0.05em 0 0.21em -0.055em;
+}
+.flipp-intro h2 span {
+  color: #f5b93b;
+}
+.flipp-lead {
+  font-size: clamp(18px, 1.72vw, 29px);
+  line-height: 1.5;
+  max-width: 35ch;
+  color: #876c50;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.flipp-lead strong {
+  color: #4f321e;
+  font-weight: 650;
+}
+.flipp-jump {
+  margin-top: clamp(22px, 5vh, 58px);
+}
+.flipp-jump svg {
+  border-radius: 50%;
+  border: 1px solid #af9676;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+}
+.flipp-jump:hover svg {
+  background: #4f321e;
+  color: #fff9e5;
+}
+.flipp-media {
+  min-width: 0;
+  margin: 0;
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.flipp-media video {
+  position: relative;
+  display: block;
+  height: clamp(356px, min(68svh, 51vw), 920px);
+  max-width: 100%;
+  aspect-ratio: 1180/2310;
+  object-fit: contain;
+  border-radius: 24px;
+  box-shadow: 0 0 0 6px #fffcf4, 0 0 0 7px #cbbda444, 0 24px 55px #67421f25;
+  background: #fff;
+}
+.flipp-media figcaption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 300px);
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #72583c;
+}
+.flipp-media figcaption button {
+  justify-content: center;
+  width: 44px;
+  flex-shrink: 0;
+}
+.flipp-media input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  accent-color: #76502b;
+  cursor: pointer;
+}
+.flipp-media figcaption span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.flipp-details {
+  width: 100%;
+  padding: 0;
+}
+.flipp-section-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3vw;
+  align-items: start;
+}
+.flipp-kicker {
+  grid-column: 1/-1;
+  color: #9c7449;
+  margin: 0 0 22px;
+}
+.ios .flipp-section-intro h3 {
+  font-size: clamp(32px, 4.5vw, 72px);
+  max-width: 12ch;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+}
+.flipp-section-intro > p:last-child {
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.6;
+  color: #80674d;
+  max-width: 43ch;
+  margin: 0.35em 0;
+}
+.flipp-screens {
+  display: grid;
+  margin: clamp(70px, 9vw, 140px) 0 0;
+}
+.flipp-moment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 8vw, 120px);
+}
+.flipp-moment-copy {
+  max-width: 440px;
+}
+.ios .flipp-moment h4 {
+  font-size: clamp(36px, 4.2vw, 66px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  margin: 0 0 26px;
+}
+.flipp-moment-copy > p:last-child {
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.6;
+  color: #65492f;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.flipp-screens figure {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 22px 65px #67421f15, 0 0 0 1px #8a60311a;
+}
+.flipp-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.flipp-moment-reading figure {
+  grid-column: 1;
+  grid-row: 1;
+}
+.flipp-moment-reading .flipp-moment-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.flipp-work {
+  padding-top: 0;
+}
+.flipp-details dl {
+  margin: clamp(40px, 6vw, 90px) 0 0;
+}
+.flipp-work-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  border-top: 1px solid #d9c7a9;
+  padding: 26px 0;
+}
+.flipp-work-row dt {
+  font-size: clamp(20px, 1.7vw, 28px);
+  font-weight: 650;
+}
+.flipp-work-row dd {
+  margin: 0;
+  color: #80674d;
+  font-size: clamp(16px, 1.3vw, 21px);
+  line-height: 1.55;
+  max-width: 51ch;
+}
+.flipp-stack {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 60px;
+}
+.flipp-stack span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ad8f69;
+}
+@media (max-width: 760px) {
+  .flipp-case {
+    --bar: calc(68px + env(safe-area-inset-top));
+  }
+  .flipp-hero,
+  .flipp-inner {
+    width: calc(100% - 2 * var(--edge));
+  }
+  .flipp-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 2.6svh 0 5svh;
+  }
+  .flipp-meta {
+    font-size: 10px;
+  }
+  .ios .flipp-intro h2 {
+    font-size: min(26vw, 144px);
+    margin-bottom: 0.14em;
+  }
+  .flipp-lead {
+    font-size: 17px;
+    max-width: 40ch;
+  }
+  .flipp-jump {
+    margin-top: 12px;
+  }
+  .flipp-media video {
+    height: clamp(360px, min(52svh, 118vw), 590px);
+    border-radius: 18px;
+  }
+  .flipp-section-intro {
+    grid-template-columns: 1fr;
+  }
+  .flipp-section-intro > p:last-child {
+    margin-top: 22px;
+  }
+  .flipp-screens {
+    gap: 80px;
+    margin-top: 60px;
+  }
+  .flipp-moment {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .flipp-moment-reading figure,
+  .flipp-moment-reading .flipp-moment-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .flipp-screens figure {
+    width: min(100%, 390px);
+    border-radius: 18px;
+  }
+  .flipp-work-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flipp-case {
+    scroll-behavior: smooth;
+  }
+  .flipp-intro,
+  .flipp-media {
+    animation: flipp-arrive 0.6s ease-out both;
+  }
+}
+@keyframes flipp-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.flipp-case { position:relative;isolation:isolate;--liquid-edge:#b1956224;--liquid-light:#ffffff85;--liquid-shade:#cfa45310;--case-divider:#b1956240;--case-chip:#ffffff38; }
+
+/* Structural color regions travel with the content, including reduced motion. */
+.flipp-case .case-tech {
+  margin-bottom: clamp(200px, 19vw, 290px);
+}
+.flipp-region {
+  position: relative;
+  isolation: isolate;
+  background: var(--region-color);
+  padding: clamp(55px, 7vw, 105px) 0 clamp(210px, 19vw, 290px);
+}
+.flipp-region-library {
+  --region-color: #ffe29a;
+  background: linear-gradient(#ffe29a, #ffebbb);
+}
+.flipp-region-reading {
+  --region-color: #ffefd9;
+  background: linear-gradient(#ffefd9, #fff4e5);
+}
+.flipp-region-work {
+  --region-color: #fffbe3;
+  padding-bottom: max(90px, env(safe-area-inset-bottom));
+}
+.flipp-region > .flipp-inner {
+  position: relative;
+  z-index: 1;
+}
+.flipp-case .flipp-wave-transition {
+  display: block;
+  position: absolute;
+  inset: auto 0 auto;
+  top: -199px;
+  height: 200px;
+  z-index: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  color: var(--region-color);
+  pointer-events: none;
+}
+.flipp-case .flipp-wave-transition::after {
+  content: none;
+}
+.flipp-wave-transition svg {
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.flipp-region-reading > .flipp-screens {
+  margin: 0 auto;
+}
+.flipp-case .flipp-kicker {
+  color: #79542e;
+}
+.flipp-region-library .flipp-section-intro > p:last-child {
+  color: #65492f;
+}
+@media (max-width: 760px) {
+  .flipp-case .case-tech {
+    margin-bottom: 165px;
+  }
+  .flipp-region {
+    padding-top: 35px;
+    padding-bottom: 175px;
+  }
+  .flipp-case .flipp-wave-transition {
+    top: -119px;
+    height: 120px;
+  }
+  .flipp-region-work {
+    padding-bottom: max(70px, env(safe-area-inset-bottom));
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .flipp-hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .flipp-hero::before,
+  .flipp-region::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: min(74vw, 860px);
+    height: min(70svh, 680px);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #ffce5880, #ffe7a738 42%, transparent 70%);
+    animation: flipp-warmth-drift 16s ease-in-out infinite alternate;
+  }
+  .flipp-hero::before {
+    z-index: -1;
+    right: 6vw;
+    top: 8%;
+  }
+  .flipp-region::before {
+    z-index: 0;
+    left: 3%;
+    top: 12%;
+    background: radial-gradient(ellipse, #fffbe3b3, #fff3cf40 45%, transparent 70%);
+    animation-duration: 19s;
+    animation-delay: -6s;
+  }
+  .flipp-region-reading::before {
+    left: auto;
+    right: 6%;
+    animation-delay: -12s;
+  }
+}
+@keyframes flipp-warmth-drift {
+  from {
+    opacity: 0.35;
+    transform: translate(-4%, 3%) scale(0.94);
+  }
+  to {
+    opacity: 0.8;
+    transform: translate(5%, -4%) scale(1.04);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .flipp-hero::before,
+  .flipp-region::before {
+    display: none;
+  }
+}

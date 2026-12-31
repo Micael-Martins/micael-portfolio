@@ -1,11 +1,11 @@
-import { BookOpen, Gamepad2, HandHeart, ListChecks, MessagesSquare, Shapes, type LucideIcon } from 'lucide-react';
+import { BookOpen, Gamepad2, HandHeart, ListChecks, Music2, MessagesSquare, Shapes, type LucideIcon } from 'lucide-react';
 
 export type Copy = [string, string];
 export type Project = {
   id: string;
   name: string;
   year: number;
-  groups: ReadonlyArray<'iOS' | 'iPadOS' | 'React Native'>;
+  groups: ReadonlyArray<'iOS' | 'iPadOS' | 'macOS' | 'React Native'>;
   tech: string;
   techEn?: string;
   url?: string;
@@ -28,6 +28,14 @@ function defineProjects<const Id extends string>(items: (Project & { id: Id })[]
 
 const entries = defineProjects([
   {
+    id: 'moody', name: 'Moody', year: 2026, groups: ['macOS'], tech: 'macOS · SwiftUI · SwiftData',
+    url: github('Ph-Alves/Challenge15'), color: '#1c1c1e', symbol: ListChecks,
+    icon: 'moody/icon.webp', screens: ['moody/pt-1.webp','moody/pt-3.webp','moody/pt-4.webp'], wide: true,
+    summary: ['Ambientes personalizados para cada momento no Mac, com modos de uso, atalhos e acompanhamento do tempo.', 'Personalized environments for every moment on the Mac, with usage modes, shortcuts and time tracking.'],
+    contribution: ['Fui o principal desenvolvedor de front-end e desenvolvi a feature de cálculo de tempo, do modelo de dados aos gráficos diários e semanais.', 'I was the main front-end developer and built the time calculation feature, from the data model to daily and weekly charts.'],
+    team: 'Débora Cristina, Júlia Clovandi, Paulo Henrique, Paulo Marinho',
+  },
+  {
     id: 'flipp', name: 'Flipp!', year: 2025, groups: ['iOS'], tech: 'iPhone · iOS',
     url: 'https://apps.apple.com/br/app/flipp/id6746952518', color: '#ffdc84', symbol: BookOpen,
     icon: 'flipp0.jpg', screens: gallery('flipp', 5),
@@ -37,7 +45,7 @@ const entries = defineProjects([
   {
     id: 'yadda', name: 'YADDA', year: 2026, groups: ['iPadOS'], tech: 'iPadOS · CAA', techEn: 'iPadOS · AAC',
     url: 'https://apps.apple.com/br/app/yadda-caa-inteligente/id6828025204', color: '#ffa47a', symbol: MessagesSquare,
-    icon: 'yadda0.jpg', screens: gallery('yadda', 8), wide: true,
+    icon: 'iphone/yadda/icone.png', screens: gallery('yadda', 8), wide: true,
     summary: ['Uma prancha de comunicação para iPad. Com poucos toques em cartões, a pessoa forma uma frase e pode ouvi-la em voz alta.', 'A communication board for iPad. Tap a few tiles to build a complete sentence and hear it spoken aloud.'],
     contribution: ['Fui um dos principais responsáveis pelo front-end do YADDA, incluindo a interface do Modo Escuta. Também trabalhei no desempenho da prancha e da inteligência local: nos meus testes, o tempo de resposta caiu de cerca de 15–16 segundos para uma média de 1,5 segundo.', 'I was one of the main contributors to YADDA’s front end, including the Listening Mode interface. I also worked on board performance and on-device intelligence: in my tests, response time dropped from roughly 15–16 seconds to an average of 1.5 seconds.'],
     team: 'Dara Cirielli, Linda Marie, Manoel Pedro, Marcos Albuquerque',
@@ -146,3 +154,12 @@ export const events = [
   }
 ] satisfies Array<{date:string; title:Copy; description:Copy; projectIds:ProjectId[]}>;
 
+
+// Projects share the launch sequence while keeping their own case identity.
+export const phoneApps = [
+  projectById('moody'),
+  { ...projectById('flipp'), icon: 'iphone/flipp.webp' },
+  projectById('yadda'),
+  { id: 'orbeat', name: 'Orbeat', color: '#a0efd9', icon: 'iphone/orbeat.webp', symbol: Music2 },
+  projectById('choice'), projectById('amparo'), projectById('gamestack'), projectById('taskflow'),
+];
