@@ -69,7 +69,7 @@ export function Intro({children}:{children:ReactNode}) {
     const root = document.getElementById('preview-content');
     // The real header button stays interactive and keeps its layout during the reveal.
     const locked = document.querySelectorAll<HTMLElement>(
-      '#preview-content, .ios .topbar > :is(.mi,.menu,nav), .ios .right > :not(.sound-toggle)'
+      '#preview-content, .ios .topbar > :is(.mi,.menu-slot), .ios .right > :not(.sound-toggle)'
     );
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let disposed = false, finished = false, ready = false;

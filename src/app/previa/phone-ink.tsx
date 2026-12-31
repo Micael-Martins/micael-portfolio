@@ -141,16 +141,13 @@ export default function PhoneInk() {
     if(!ctx)return;
     const motion=matchMedia('(prefers-reduced-motion:no-preference)');
     const mobile=matchMedia('(hover:none) and (pointer:coarse)');
-    let frame=0,elapsed=0,last=0,lastPaint=0;
+    let frame=0,elapsed=0,last=0;
     const draw=(now:number)=>{
       frame=0;
       const playing=motion.matches && host.hasAttribute('data-playing');
       if(playing && last)elapsed+=Math.min(60,now-last);
       last=playing?now:0;
-      if(!playing || !mobile.matches || now-lastPaint>=1000/45){
-        paint(ctx,elapsed/1000,motion.matches?Number(host.style.getPropertyValue('--turn')||1):1);
-        lastPaint=now;
-      }
+      paint(ctx,elapsed/1000,motion.matches?Number(host.style.getPropertyValue('--turn')||1):1);
       if(playing)frame=requestAnimationFrame(draw);
     };
     const refresh=()=>{
@@ -162,13 +159,21 @@ export default function PhoneInk() {
       ctx.setTransform(surface.width/1600,0,0,surface.height/900,0,0);
       draw(performance.now());
     };
-    const size=new ResizeObserver(refresh);
+    let resizeDelay: ReturnType<typeof setTimeout> | undefined;
+    const size=new ResizeObserver(()=>{
+      if(mobile.matches){
+        clearTimeout(resizeDelay);
+        resizeDelay=setTimeout(refresh,160);
+      }else refresh();
+    });
+    refresh();
     size.observe(surface);
     const visibility=new MutationObserver(refresh);
     visibility.observe(host,{attributes:true,attributeFilter:['data-playing']});
     motion.addEventListener('change',refresh);
     return ()=>{
       cancelAnimationFrame(frame);
+      clearTimeout(resizeDelay);
       visibility.disconnect();
       size.disconnect();
       motion.removeEventListener('change',refresh);

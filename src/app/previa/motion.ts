@@ -10,7 +10,7 @@ export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
     const mm = gsap.matchMedia();
     const host = root.current!;
     const q = gsap.utils.selector(host);
-    mm.add('(min-width:768px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       const scene = q('.scene')[0];
       const panel = q('.sky')[0];
       const icons = q('.satellite');
@@ -27,13 +27,6 @@ export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
       const bio = q('.bio')[0];
       gsap.fromTo(q('.bio i'), {opacity:.24}, {opacity:1, stagger:.014, duration:.18, ease:'none',
         scrollTrigger:{trigger:bio, start:'top 82%', end:'bottom 48%', scrub:.2}});
-    });
-    mm.add('(max-width:767px) and (prefers-reduced-motion: no-preference)', () => {
-      const bio=q('.bio')[0];
-      gsap.fromTo(bio,{opacity:.62},{opacity:1,ease:'none',
-        scrollTrigger:{trigger:bio,start:'top 82%',end:'bottom 48%',scrub:.2}});
-    });
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(q('.tools button'), {rotationX:65, y:48}, {rotationX:0,y:0,stagger:.09,
         scrollTrigger:{trigger:q('.tools')[0],start:'top 98%',end:'top 70%',scrub:.3}});
       q('.chapter').forEach((chapter: HTMLElement) => {

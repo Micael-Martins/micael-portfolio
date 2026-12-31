@@ -33,6 +33,7 @@
   transition:padding .6s var(--glide);font-size:14px;font-weight:700;
 }
 .ios .topbar :is(a,button,nav){pointer-events:auto}
+.ios :is(.menu-slot,.menu-shell){display:contents}
 .ios .mi {width:46px;height:48px;display:grid;align-items:center;transition:opacity .38s ease,visibility 0s}
 .ios .mi svg{width:100%}
 .ios .topbar nav,.ios .right,.ios .talk,.ios .pill,.ios .outbound,.ios .show-work,.ios .actions,.ios .socials,.ios .filters {display:flex;align-items:center}
@@ -239,18 +240,41 @@
  .ios .show-work{font-size:15px}
 }
 @media(max-width:700px){
- .ios .menu{display:flex;position:relative;z-index:2;align-items:center;gap:6px;padding:10px 16px;border-radius:30px;background:var(--paper);color:var(--coal)}
- .ios .topbar nav{
-   display:flex;position:absolute;top:calc(100% - 8px);left:50%;translate:-50%;flex-direction:column;
-   border-radius:26px;background:#fafaf9f5;padding:10px;width:min(88vw,320px);
-   clip-path:inset(0 27% calc(100% - 44px) 27% round 28px);
-   opacity:0;visibility:hidden;pointer-events:none;
-   transition:clip-path .52s var(--glide),opacity .25s ease,visibility 0s .52s;
+ .ios .topbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .ios .right{position:relative;z-index:3}
+ .ios .menu-slot{
+   display:block;position:relative;grid-column:2;width:108px;height:46px;
  }
- .ios .topbar.expanded nav{clip-path:inset(0 0 0 0 round 26px);opacity:1;visibility:visible;pointer-events:auto;transition:clip-path .52s var(--glide),opacity .25s ease,visibility 0s}
- .ios .topbar nav a{opacity:0;transform:translateY(-8px);transition:opacity .22s ease,transform .36s var(--glide),color .3s,background .35s}
- .ios .topbar.expanded nav a{opacity:1;transform:translateY(0);transition-delay:.14s}
- .ios .topbar nav a{width:100%;justify-content:center;height:45px}
+ .ios .menu-shell{
+   display:block;position:absolute;top:0;left:50%;translate:-50%;box-sizing:border-box;
+   width:108px;height:46px;border-radius:30px;pointer-events:auto;
+   background:rgba(249,249,246,.55);border:1px solid rgba(255,255,255,.65);
+   -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);
+   box-shadow:inset 0 1px 0 #fff9,0 5px 18px #15151412;
+   transition:width .34s cubic-bezier(.25,.7,.3,1),height .34s cubic-bezier(.25,.7,.3,1),border-radius .34s ease;
+ }
+ .ios .topbar.expanded .menu-shell{
+   width:min(320px,calc(100vw - 2 * max(var(--edge-left),var(--edge-right))));
+   height:min(308px,calc(100dvh - 32px - var(--safe-top) - var(--safe-bottom)));
+   border-radius:26px;transition-duration:.44s;
+ }
+ .ios .menu{display:flex;position:relative;z-index:1;align-items:center;justify-content:center;gap:8px;width:106px;height:44px;margin-inline:auto;padding:0 12px;color:var(--coal)}
+ .ios .menu-icon{display:grid;width:22px;height:22px}
+ .ios .menu-icon svg{grid-area:1 / 1;width:100%;height:100%;transition:opacity .18s ease,transform .3s var(--glide)}
+ .ios .menu-icon svg:last-child{opacity:0;transform:rotate(-30deg) scale(.8)}
+ .ios .expanded .menu-icon svg:first-child{opacity:0;transform:rotate(30deg) scale(.8)}
+ .ios .expanded .menu-icon svg:last-child{opacity:1;transform:none}
+ .ios .topbar nav{
+   display:flex;position:absolute;inset:44px 0 0;flex-direction:column;gap:3px;
+   border:0;border-radius:0;background:none;box-shadow:none;padding:8px 12px 14px;
+   -webkit-backdrop-filter:none;backdrop-filter:none;
+   overflow-y:auto;overscroll-behavior:contain;
+   opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);
+   transition:opacity .12s ease,transform .2s ease,visibility 0s .12s;
+ }
+ .ios .topbar:not(.expanded) nav a{pointer-events:none}
+ .ios .topbar.expanded nav{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .23s ease .15s,transform .32s var(--glide) .13s,visibility 0s .15s}
+ .ios .topbar nav a{width:100%;justify-content:center;flex:0 0 45px;outline-offset:-3px}
  .ios .name{top:22%;font-size:14.2vw}
  .ios .bio-line{bottom:5%;color:white;text-shadow:0 1px 5px #000}
  .ios .bio-line>span{color:white}
@@ -279,7 +303,7 @@
  .ios .socials a{padding-inline:12px;gap:6px;font-size:14px}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){
-  .ios .topbar nav,.ios .topbar nav a{transition-duration:0s;transition-delay:0s}
+  .ios .topbar .menu-shell,.ios .topbar.expanded .menu-shell,.ios .topbar nav,.ios .topbar.expanded nav,.ios .menu-icon svg{transition:none}
 }
 @media(prefers-reduced-motion:reduce){
  .ios *,.ios *:before,.ios *:after{animation:none!important;transition:none!important}
@@ -412,7 +436,6 @@ html[data-intro-active] .ios .sound-toggle:hover{background:white}
   .ios .sheet-inner {padding-bottom:calc(80px + var(--safe-bottom))}
   .ios .topbar,.ios .topbar.compact {padding-top:calc(8px + var(--safe-top))}
   .ios .bio-line,.ios .show-work {bottom:max(5%,calc(16px + var(--safe-bottom)))}
-  .ios .topbar nav {max-height:calc(100dvh - 110px - var(--safe-top) - var(--safe-bottom));overflow-y:auto}
 }
 
 /* Paint the document behind the page, including iOS overscroll and safe areas. */
@@ -422,7 +445,7 @@ html:has(.ios),body:has(.ios) {
 }
 
 @media(max-width:700px) {
-  .ios .topbar nav,.ios .menu,.ios .sound-toggle,.ios .language {
+  .ios .menu-shell,.ios .sound-toggle,.ios .language {
     background:rgba(249,249,246,.55);
     -webkit-backdrop-filter:blur(22px) saturate(155%);
     backdrop-filter:blur(22px) saturate(155%);
@@ -433,7 +456,7 @@ html:has(.ios),body:has(.ios) {
   .ios .sound-toggle {width:44px;height:44px}
 }
 @media(prefers-reduced-transparency:reduce) {
-  .ios .topbar nav,.ios .menu,.ios .sound-toggle,.ios .language {
+  .ios .menu-shell,.ios .sound-toggle,.ios .language {
     background:#f4f4f1;-webkit-backdrop-filter:none;backdrop-filter:none;
   }
 }

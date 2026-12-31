@@ -61,14 +61,18 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
     {opening}
     <HeaderMark onActivate={()=>{setOpen(false);play('logo',0)}}/>
-    <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>} Menu</button>
-    <nav id="sections" aria-label={en?'Sections':'Seções'}>
-      {links.map(([id,...label],i)=><a key={id} href={'#'+id} aria-current={active===i?'location':undefined}
-        onPointerEnter={swap} onFocus={swap} onClick={()=>setOpen(false)}>
-        <span className="swap" aria-hidden>{[...label[en]].map((s,k)=><i key={k} data-letter={s}>{s}</i>)}</span>
-        <span className="sr-only">{label[en]}</span>
-      </a>)}
-    </nav>
+    <div className="menu-slot"><div className="menu-shell">
+      <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>setOpen(open=>!open)}>
+        <span className="menu-icon" aria-hidden><Menu/><X/></span> Menu
+      </button>
+      <nav id="sections" aria-label={en?'Sections':'Seções'}>
+        {links.map(([id,...label],i)=><a key={id} href={'#'+id} aria-current={active===i?'location':undefined}
+          onPointerEnter={swap} onFocus={swap} onClick={()=>setOpen(false)}>
+          <span className="swap" aria-hidden>{[...label[en]].map((s,k)=><i key={k} data-letter={s}>{s}</i>)}</span>
+          <span className="sr-only">{label[en]}</span>
+        </a>)}
+      </nav>
+    </div></div>
     <div className="right">
       <SoundToggle en={en} hint/>
       <button className="language" onClick={toggle} aria-label={en?'Mudar para português':'Switch to English'}><b>{en?'EN':'PT'}</b> / {en?'PT':'EN'}</button>
