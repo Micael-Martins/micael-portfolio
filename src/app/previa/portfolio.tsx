@@ -62,12 +62,12 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
     {opening}
     <HeaderMark onActivate={()=>{setOpen(false);play('logo',0)}}/>
     <div className="menu-slot"><div className="menu-shell">
-      <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>setOpen(open=>!open)}>
+      <button className="menu" ref={menu} aria-expanded={open} aria-controls="sections" onClick={()=>{play('tabBar',0);setOpen(open=>!open)}}>
         <span className="menu-icon" aria-hidden><Menu/><X/></span> Menu
       </button>
       <nav id="sections" aria-label={en?'Sections':'Seções'}>
         {links.map(([id,...label],i)=><a key={id} href={'#'+id} aria-current={active===i?'location':undefined}
-          onPointerEnter={swap} onFocus={swap} onClick={()=>setOpen(false)}>
+          onPointerEnter={swap} onFocus={swap} onClick={()=>{play('tabBar',i);setOpen(false)}}>
           <span className="swap" aria-hidden>{[...label[en]].map((s,k)=><i key={k} data-letter={s}>{s}</i>)}</span>
           <span className="sr-only">{label[en]}</span>
         </a>)}
@@ -76,7 +76,7 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
     <div className="right">
       <SoundToggle en={en} hint/>
       <button className="language" onClick={toggle} aria-label={en?'Mudar para português':'Switch to English'}><b>{en?'EN':'PT'}</b> / {en?'PT':'EN'}</button>
-      <a className="talk" href="#contato">{en?'Get in touch':'Vamos conversar'} <ArrowUpRight size={17}/></a>
+      <a className="talk" href="#contato" onClick={()=>play('letsTalkButton',0)}>{en?'Get in touch':'Vamos conversar'} <ArrowUpRight size={17}/></a>
     </div>
   </header>;
 }
@@ -101,7 +101,7 @@ function Hero({en}:{en:number}){
             <div data-depth={[70,48,32][i]}>
               <a onPointerEnter={e=>{if(e.pointerType==='mouse')play('hover',i)}}
                 onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('hover',i)}}
-                href={'#app-'+p.id} aria-label={(en?'Explore ':'Conhecer ')+p.name}>
+                href={'#app-'+p.id} onClick={()=>play('appClick',i)} aria-label={(en?'Explore ':'Conhecer ')+p.name}>
                 <span className="tile"><Photo file={p.icon} priority /></span>
                 <span className="tooltip">{p.name} ↗</span>
               </a>
@@ -237,7 +237,7 @@ export default function Portfolio() {
         {event.projectIds.length>0 && <div className="period-apps">
           {event.projectIds.map((id,i)=>{
             const app=projectById(id);
-            return <a key={id} href={'#app-'+id}
+            return <a key={id} href={'#app-'+id} onClick={()=>play('appClick',i)}
               onPointerEnter={e=>{if(e.pointerType==='mouse')play('journey',i)}}
               onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('journey',i)}}>
               <span style={{background:app.color}}>{app.icon?<Photo file={app.icon}/>:<app.symbol aria-hidden size={19}/>}</span>

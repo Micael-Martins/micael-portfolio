@@ -1,4 +1,4 @@
-tap.wav and snap.wav — blended, filtered and retuned excerpts of hi75-soft, ps5-snappy
+tap.wav — blended, filtered and retuned excerpts of hi75-soft, ps5-snappy
 and popper-empty from Button Sounds, https://github.com/joshwcomeau/button-sounds
 
 MIT License

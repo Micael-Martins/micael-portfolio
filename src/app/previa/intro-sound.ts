@@ -42,11 +42,12 @@ export function createIntroSound(){
   master.connect(warmth).connect(output);
   let closed=false;
   const key=makeKey(context);
-  const samples:Partial<Record<"tap"|"snap",AudioBuffer>>={};
+  const samples:Partial<Record<"tap"|"appClick"|"appHover"|"tabBar"|"letsTalkButton",AudioBuffer>>={};
   const request=new AbortController();
   // A missed download must never delay the opening or replay a stale hover.
-  for(const name of ['tap','snap'] as const){
-    void fetch(asset('audio/'+name+'.wav'),{signal:request.signal})
+  for(const name of ['tap','appClick','appHover','tabBar','letsTalkButton'] as const){
+    const file=name==='tap' ? 'audio/tap.wav' : 'audio/sfx/'+name+'.mp3';
+    void fetch(asset(file),{signal:request.signal})
     .then(response=>{
       if(!response.ok)throw new Error('Sample unavailable');
       return response.arrayBuffer();
@@ -125,7 +126,7 @@ export function createIntroSound(){
   function click(level:number,rate=1){
     strike(samples.tap??key,samples.tap ? level : level*.15,rate);
   }
-  function interaction(kind:'hover'|'journey'|'tech'|'topic'|'logo',index:number){
+  function interaction(kind:'hover'|'journey'|'tech'|'topic'|'logo'|'appClick'|'tabBar'|'letsTalkButton',index:number){
     if(closed)return;
     if(context.state!=='running'){
       if(kind==='hover' || kind==='journey')return;
@@ -133,6 +134,11 @@ export function createIntroSound(){
       void context.resume().then(()=>{
         if(context.state==='running' && performance.now()-started<180)interaction(kind,index);
       }).catch(()=>{});
+      return;
+    }
+    if(kind==='appClick' || kind==='tabBar' || kind==='letsTalkButton'){
+      const sample=samples[kind];
+      if(sample)strike(sample,kind==='appClick' ? .55 : .4);
       return;
     }
     if(kind==='logo'){
@@ -156,8 +162,7 @@ export function createIntroSound(){
       if(gap<.115)return;
       lastHover=context.currentTime;
       const level=gap<.35 ? .29 : .43;
-      if(samples.snap)strike(samples.snap,level,1+(index%3-1)*.025);
-      else click(level,1.14);
+      if(samples.appHover)strike(samples.appHover,level,1+(index%3-1)*.025);
       return;
     }
     if(kind==='hover'){
@@ -165,7 +170,7 @@ export function createIntroSound(){
       if(gap<.16)return;
       lastHover=context.currentTime;
       const level=gap<.38 ? .38 : .56;
-      click(level,[.96,1,1.03][index]);
+      if(samples.appHover)strike(samples.appHover,level,[.96,1,1.03][index]);
       return;
     }
 
