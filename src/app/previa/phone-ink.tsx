@@ -140,19 +140,23 @@ export default function PhoneInk() {
     const ctx=surface.getContext('2d');
     if(!ctx)return;
     const motion=matchMedia('(prefers-reduced-motion:no-preference)');
-    let frame=0,elapsed=0,last=0;
+    const mobile=matchMedia('(hover:none) and (pointer:coarse)');
+    let frame=0,elapsed=0,last=0,lastPaint=0;
     const draw=(now:number)=>{
       frame=0;
       const playing=motion.matches && host.hasAttribute('data-playing');
       if(playing && last)elapsed+=Math.min(60,now-last);
       last=playing?now:0;
-      paint(ctx,elapsed/1000,motion.matches?Number(host.style.getPropertyValue('--turn')||1):1);
+      if(!playing || !mobile.matches || now-lastPaint>=1000/45){
+        paint(ctx,elapsed/1000,motion.matches?Number(host.style.getPropertyValue('--turn')||1):1);
+        lastPaint=now;
+      }
       if(playing)frame=requestAnimationFrame(draw);
     };
     const refresh=()=>{
       cancelAnimationFrame(frame);
       if(!surface.clientWidth)return;
-      const ratio=Math.min(devicePixelRatio,2,2400/surface.clientWidth);
+      const ratio=Math.min(devicePixelRatio,mobile.matches?1.5:2,2400/surface.clientWidth);
       surface.width=Math.round(surface.clientWidth*ratio);
       surface.height=Math.round(surface.clientHeight*ratio);
       ctx.setTransform(surface.width/1600,0,0,surface.height/900,0,0);

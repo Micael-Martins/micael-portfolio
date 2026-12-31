@@ -6,10 +6,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize:true});
     const mm = gsap.matchMedia();
     const host = root.current!;
     const q = gsap.utils.selector(host);
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add('(min-width:768px) and (prefers-reduced-motion: no-preference)', () => {
       const scene = q('.scene')[0];
       const panel = q('.sky')[0];
       const icons = q('.satellite');
@@ -26,6 +27,13 @@ export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
       const bio = q('.bio')[0];
       gsap.fromTo(q('.bio i'), {opacity:.24}, {opacity:1, stagger:.014, duration:.18, ease:'none',
         scrollTrigger:{trigger:bio, start:'top 82%', end:'bottom 48%', scrub:.2}});
+    });
+    mm.add('(max-width:767px) and (prefers-reduced-motion: no-preference)', () => {
+      const bio=q('.bio')[0];
+      gsap.fromTo(bio,{opacity:.62},{opacity:1,ease:'none',
+        scrollTrigger:{trigger:bio,start:'top 82%',end:'bottom 48%',scrub:.2}});
+    });
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(q('.tools button'), {rotationX:65, y:48}, {rotationX:0,y:0,stagger:.09,
         scrollTrigger:{trigger:q('.tools')[0],start:'top 98%',end:'top 70%',scrub:.3}});
       q('.chapter').forEach((chapter: HTMLElement) => {
@@ -45,9 +53,15 @@ export function useScene(root: RefObject<HTMLElement | null>, lang: number) {
         scrollTrigger:{trigger:q('.journey ol')[0],start:'top 70%',end:'bottom 60%',scrub:.2}});
       gsap.from(q('.invitation'),{rotationX:38,yPercent:24,ease:'none',
         scrollTrigger:{trigger:q('.invitation')[0], start:'top bottom',end:'top 55%',scrub:.3}});
-      const refresh = new ResizeObserver(() => ScrollTrigger.refresh());
+      let refreshDelay: ReturnType<typeof setTimeout> | undefined;
+      const refresh = new ResizeObserver(() => {
+        if (ScrollTrigger.isTouch) {
+          clearTimeout(refreshDelay);
+          refreshDelay=setTimeout(() => ScrollTrigger.refresh(),220);
+        } else ScrollTrigger.refresh();
+      });
       refresh.observe(host);
-      return () => refresh.disconnect();
+      return () => {refresh.disconnect();clearTimeout(refreshDelay)};
     },host);
     mm.add('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)', () => {
       const sky = q('.sky')[0] as HTMLElement;
