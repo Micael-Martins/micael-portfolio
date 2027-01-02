@@ -42,11 +42,11 @@ export function createIntroSound(){
   master.connect(warmth).connect(output);
   let closed=false;
   const key=makeKey(context);
-  const samples:Partial<Record<"tap"|"appClick"|"appHover"|"tabBar"|"letsTalkButton",AudioBuffer>>={};
+  const samples:Partial<Record<"tap"|"snap"|"appClick"|"appHover"|"tabBar"|"letsTalkButton",AudioBuffer>>={};
   const request=new AbortController();
   // A missed download must never delay the opening or replay a stale hover.
-  for(const name of ['tap','appClick','appHover','tabBar','letsTalkButton'] as const){
-    const file=name==='tap' ? 'audio/tap.wav' : 'audio/sfx/'+name+'.mp3';
+  for(const name of ['tap','snap','appClick','appHover','tabBar','letsTalkButton'] as const){
+    const file=name==='tap' || name==='snap' ? 'audio/'+name+'.wav' : 'audio/sfx/'+name+'.mp3';
     void fetch(asset(file),{signal:request.signal})
     .then(response=>{
       if(!response.ok)throw new Error('Sample unavailable');
@@ -138,7 +138,7 @@ export function createIntroSound(){
     }
     if(kind==='appClick' || kind==='tabBar' || kind==='letsTalkButton'){
       const sample=samples[kind];
-      if(sample)strike(sample,kind==='appClick' ? .55 : .4);
+      if(sample)strike(sample,kind==='appClick' ? .55 : .4,kind==='tabBar' ? 2**(-3/12) : 1);
       return;
     }
     if(kind==='logo'){
@@ -162,7 +162,8 @@ export function createIntroSound(){
       if(gap<.115)return;
       lastHover=context.currentTime;
       const level=gap<.35 ? .29 : .43;
-      if(samples.appHover)strike(samples.appHover,level,1+(index%3-1)*.025);
+      if(samples.snap)strike(samples.snap,level,1+(index%3-1)*.025);
+      else click(level,1.14);
       return;
     }
     if(kind==='hover'){

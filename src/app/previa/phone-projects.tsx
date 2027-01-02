@@ -26,7 +26,7 @@ function AppHome({en}:{en:number}) {
           {app.icon?<Photo file={app.icon}/>:<app.symbol aria-hidden strokeWidth={1.7}/>}
         </span><span className="app-caption">{app.name}</span></>;
         return <li key={app.id}>{findPhoneCase(app.id)
-          ? <motion.a href={`#app-${app.id}`} data-phone-app={app.id} data-flipp={app.id==='flipp'?true:undefined} whileTap={{scale:.92}} onPointerEnter={event=>{if(event.pointerType==='mouse')play('hover',0)}} onFocus={()=>play('hover',0)} onClick={()=>play('appClick',0)} aria-label={`${en?'Open':'Abrir'} ${app.name}`}>{art}</motion.a>
+          ? <motion.a href={`#app-${app.id}`} data-phone-app={app.id} data-flipp={app.id==='flipp'?true:undefined} whileTap={{scale:.92}} onClick={()=>play('appClick',0)} aria-label={`${en?'Open':'Abrir'} ${app.name}`}>{art}</motion.a>
           : <span className="app-sample">{art}</span>}</li>;
       })}
     </ul>
