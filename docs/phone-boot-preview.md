@@ -16,7 +16,7 @@ No servidor de desenvolvimento, abra [a prévia desde Sobre mim](http://127.0.0.
 ## Comportamento da prévia
 
 1. **Primeira chegada:** OLED preto → Apple branca com fade curto → “hello” desenhado perto do fim do giro → rolagem adicional acende a vitrine por fade. A escrita permanece confinada ao OLED e acompanha a projeção 3D.
-2. **Visitas seguintes no mesmo navegador:** OLED preto durante o giro → fade para a vitrine no mesmo trecho final; sem marca nem “hello”.
+2. **Visitas seguintes no mesmo navegador:** a vitrine permanece ligada, inclusive ao voltar a rolagem ou reabrir o site.
 3. **Persistência:** gravar a conclusão em `localStorage` somente quando a vitrine tiver acendido. Se a pessoa sair antes, a sequência completa continua disponível na próxima visita.
 4. No celular, o acendimento acompanha a rolagem sem giro 3D. Com movimento reduzido ou em telas de celular com menos de 510 px de altura, a vitrine aparece diretamente. O foco por teclado leva aos apps com a tela acesa.
 
@@ -24,6 +24,6 @@ No servidor de desenvolvimento, abra [a prévia desde Sobre mim](http://127.0.0.
 
 O alias `@/*` aponta para `src/*`. Assim, `src/components/ui` guarda os componentes reutilizáveis e permite os imports do exemplo. O projeto já inclui Motion, TypeScript e Tailwind em `src/app/globals.css`. Para configurar a CLI do shadcn futuramente, execute `npx shadcn@latest init` na raiz e escolha `@/components/ui` e a folha global indicada.
 
-O SVG do “hello” usa o traçado fornecido por Micael, de Chánh Đại (@ncdai). Na tela, a borda clara, o gradiente e o reflexo superior simulam vidro. A escrita termina mesmo quando a rolagem para. A rolagem seguinte controla o fade. Os estilos do aparelho ficam em `src/app/previa/phone.css`.
+O SVG do “hello” usa o traçado fornecido por Micael, de Chánh Đại (@ncdai). Na tela, a borda clara, o gradiente e o reflexo superior simulam vidro. A escrita acompanha a rolagem e retrocede ao subir. A rolagem seguinte controla o fade. Os estilos do aparelho ficam em `src/app/previa/phone.css`.
 
 Com o servidor ativo, rode `node --test tests/browser/phone-boot.test.mjs`. A variável `BOOT_CAPTURES` aceita uma pasta para as capturas dos quatro estados.

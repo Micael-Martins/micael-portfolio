@@ -49,19 +49,12 @@ for (const width of [1440,393]) test(`iPhone welcomes once and wakes on scroll a
   await move(apple);
   assert.ok(await opacity('.phone-apple')>.85);
   await capture('apple');
-  await move(desktop ? -1.2 : -.14);
+  await move(desktop ? -1.32 : -.23);
   const line = page.locator('.phone-hello path').last();
-  await page.waitForFunction(()=>{
-    const path = document.querySelector('.phone-hello g:last-child path');
-    return parseFloat(getComputedStyle(path).strokeDasharray) >= .999;
-  },null,{timeout:4000}).catch(async error=>{
-    t.diagnostic(await line.evaluate(el=>el.outerHTML.slice(-360)));
-    throw error;
-  });
-  assert.equal(await opacity('.phone-boot'),1);
-  await move(apple);
-  await move(desktop ? -1.2 : -.14);
-  assert.ok(await line.evaluate(el=>parseFloat(getComputedStyle(el).strokeDasharray) >= .999));
+  const stroke = () => line.evaluate(el=>parseFloat(getComputedStyle(el).strokeDasharray));
+  const forward = await stroke();
+  await move(desktop ? -1.15 : -.11);
+  assert.ok(await stroke() < forward, 'scrolling up reverses the lettering');
   await move(hello);
   assert.equal(await opacity('.phone-hello'),1);
   assert.equal(await opacity('.phone-apple'),0);
@@ -85,7 +78,7 @@ for (const width of [1440,393]) test(`iPhone welcomes once and wakes on scroll a
   assert.equal(await opacity('.phone-apple'),0);
   await move(hello);
   assert.equal(await opacity('.phone-hello'),0);
-  assert.equal(await opacity('.phone-boot'),1);
+  assert.equal(await opacity('.phone-boot'),0);
   await move(home);
   assert.equal(await opacity('.phone-boot'),0);
   assert.deepEqual(errors,[]);
@@ -105,6 +98,6 @@ test('a quick swipe after the logo counts only when the apps light up',async t=>
   await stage.evaluate(el=>el.scrollIntoView({block:'end',behavior:'instant'}));
   await page.locator('#projetos[data-awake]').waitFor();
   await stage.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
-  await page.locator('#projetos:not([data-awake])').waitFor();
+  await page.locator('#projetos[data-awake]').waitFor();
   assert.equal(await page.locator('.phone-apple').evaluate(el=>getComputedStyle(el).opacity),'0');
 });

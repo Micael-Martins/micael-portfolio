@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { animate, useMotionValue } from 'motion/react';
+import { useMotionValue } from 'motion/react';
 import { FaApple } from 'react-icons/fa6';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -45,7 +45,6 @@ export default function PhoneBoot() {
         if (!replay && event.key === storageKey && event.newValue === '1' && !started) first = false;
       }
       window.addEventListener('storage',syncVisit);
-      let pen: ReturnType<typeof animate> | undefined;
       writing.set(0);
 
       // The screen faces the viewer again after 76% of the turn. Normalize
@@ -55,19 +54,17 @@ export default function PhoneBoot() {
         : [.06, .43, .54, .75, .87, .95, 1.19];
       function update(self:ScrollTrigger) {
         const distance = self.progress * (desktop ? 2.65 : 1.35);
-        const awake = ramp(distance,fade,end);
+        const awake = first ? ramp(distance,fade,end) : 1;
         // A quick swipe may go straight from the logo to the apps. A deep
         // link past the device, however, must not consume the first visit.
         if (distance > logoIn && distance < fade) introduced = true;
         if (first && !started && distance >= hello && distance < fade) {
           started = true;
-          // Let the pen finish if scrolling pauses, and catch up on a fast swipe.
-          pen = animate(0,1,{duration:1.55,ease:'easeInOut',onUpdate:v=>writing.set(Math.max(v,writing.get()))});
+
         }
-        if (started && first) writing.set(Math.max(writing.get(),ramp(distance,hello,written)));
+        if (started && first) writing.set(ramp(distance,hello,written));
         if (first && introduced && awake === 1) {
           first = false;
-          pen?.stop();
           if (!replay) {
             welcomed = true;
             try { localStorage.setItem(storageKey,'1'); } catch { /* Use memory if storage is unavailable. */ }
@@ -98,7 +95,6 @@ export default function PhoneBoot() {
         window.removeEventListener('storage',syncVisit);
         grid.removeEventListener('focusin',reveal);
         scroll.kill();
-        pen?.stop();
         grid.style.pointerEvents = '';
         display.removeAttribute('style');
         section.removeAttribute('data-waking');
