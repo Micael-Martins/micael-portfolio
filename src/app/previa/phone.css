@@ -115,7 +115,15 @@
   .ios .launch-copy h2 {font-size:48px}
 }
 
+/* The launch passes beneath the fixed navigation; the project itself fills the viewport. */
+.phone-dialog[data-phase='home'][data-project],
+.phone-dialog[data-phase='opening'][data-project],
+.phone-dialog[data-phase='closing'][data-project] {
+  clip-path:inset(calc(64px + var(--safe-top)) 0 0);
+}
 @media(min-width:768px) {
-  .phone-dialog {clip-path:inset(calc(72px + var(--safe-top)) 0 0)}
+  .phone-dialog[data-phase='home'][data-project],
+  .phone-dialog[data-phase='opening'][data-project],
+  .phone-dialog[data-phase='closing'][data-project] {clip-path:inset(calc(72px + var(--safe-top)) 0 0)}
   .phone-projected .phone-home {clip-path:inset(2px round 17% / 7.7%)}
 }

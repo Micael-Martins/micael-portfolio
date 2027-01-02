@@ -9,6 +9,7 @@ import { HeaderMark } from './header-mark';
 import { Details, Photo } from './gallery';
 import { events, heroProjects, projects, projectById } from './catalog';
 import { useColorTrail } from './color-trail';
+import { asset } from './asset';
 import PhoneProjects from './phone-projects';
 import { useScene } from './motion';
 
@@ -109,7 +110,7 @@ function Hero({en}:{en:number}){
           </div>)}
         </div>
         <div className="bio-line">
-          <p><FaSwift/>{en?'Mobile Developer':'Desenvolvedor Mobile'}</p>
+          <p><span className="hero-device-symbol" aria-hidden="true" style={{maskImage:`url("${asset('icons/sf-iphone.png')}")`,WebkitMaskImage:`url("${asset('icons/sf-iphone.png')}")`}}/>{en?'Mobile Developer':'Desenvolvedor Mobile'}</p>
           <span>{en?'Brasília, Brazil':'Brasília, Brasil'}</span>
         </div>
         <a href="#sobre" className="drop" aria-label={en?'About me':'Sobre mim'}><ArrowDown/></a>

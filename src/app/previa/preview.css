@@ -477,6 +477,12 @@ html:has(.ios),body:has(.ios) {
   }
 }
 
+.ios .hero-device-symbol{display:inline-block;flex:none;width:1.23em;height:1.23em;background:var(--orange);mask-position:center;mask-size:contain;mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;transition:background-color .35s ease-in-out}
+.ios .hero-device-symbol[data-on-ink]{background:#fff}
+.ios .show-work span{transition:transform .52s var(--glide),background-color .35s ease-in-out,color .4s}
+.ios .show-work span[data-on-ink]{background:#fff}
+@media(prefers-reduced-motion:reduce){.ios .hero-device-symbol,.ios .show-work span{transition:none}}
+
 /* Anchor destinations must clear the fixed navigation, including the notch. */
 .ios :is(#sobre,#projetos,#acervo,#trajetoria,#contato) {
   scroll-margin-top:calc(88px + var(--safe-top));
