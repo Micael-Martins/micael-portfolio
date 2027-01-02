@@ -42,10 +42,10 @@ export function createIntroSound(){
   master.connect(warmth).connect(output);
   let closed=false;
   const key=makeKey(context);
-  const samples:Partial<Record<"tap"|"snap"|"appClick"|"appHover"|"tabBar"|"letsTalkButton",AudioBuffer>>={};
+  const samples:Partial<Record<"tap"|"snap"|"appClick"|"appHover"|"letsTalkButton",AudioBuffer>>={};
   const request=new AbortController();
   // A missed download must never delay the opening or replay a stale hover.
-  for(const name of ['tap','snap','appClick','appHover','tabBar','letsTalkButton'] as const){
+  for(const name of ['tap','snap','appClick','appHover','letsTalkButton'] as const){
     const file=name==='tap' || name==='snap' ? 'audio/'+name+'.wav' : 'audio/sfx/'+name+'.mp3';
     void fetch(asset(file),{signal:request.signal})
     .then(response=>{
@@ -126,7 +126,7 @@ export function createIntroSound(){
   function click(level:number,rate=1){
     strike(samples.tap??key,samples.tap ? level : level*.15,rate);
   }
-  function interaction(kind:'hover'|'journey'|'tech'|'topic'|'logo'|'appClick'|'tabBar'|'letsTalkButton',index:number){
+  function interaction(kind:'hover'|'journey'|'tech'|'topic'|'logo'|'tabBar'|'letsTalkButton',index:number){
     if(closed)return;
     if(context.state!=='running'){
       if(kind==='hover' || kind==='journey')return;
@@ -136,9 +136,9 @@ export function createIntroSound(){
       }).catch(()=>{});
       return;
     }
-    if(kind==='appClick' || kind==='tabBar' || kind==='letsTalkButton'){
-      const sample=samples[kind];
-      if(sample)strike(sample,kind==='appClick' ? .55 : .4,kind==='tabBar' ? 2**(-3/12) : 1);
+    if(kind==='tabBar' || kind==='letsTalkButton'){
+      const sample=kind==='tabBar' ? samples.appClick : samples.letsTalkButton;
+      if(sample)strike(sample,kind==='tabBar' ? .22 : .4);
       return;
     }
     if(kind==='logo'){

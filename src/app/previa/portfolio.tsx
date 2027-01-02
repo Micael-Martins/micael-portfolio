@@ -101,7 +101,7 @@ function Hero({en}:{en:number}){
             <div data-depth={[70,48,32][i]}>
               <a onPointerEnter={e=>{if(e.pointerType==='mouse')play('hover',i)}}
                 onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('hover',i)}}
-                href={'#app-'+p.id} onClick={()=>play('appClick',i)} aria-label={(en?'Explore ':'Conhecer ')+p.name}>
+                href={'#app-'+p.id} aria-label={(en?'Explore ':'Conhecer ')+p.name}>
                 <span className="tile"><Photo file={p.icon} priority /></span>
                 <span className="tooltip">{p.name} ↗</span>
               </a>
@@ -237,7 +237,7 @@ export default function Portfolio() {
         {event.projectIds.length>0 && <div className="period-apps">
           {event.projectIds.map((id,i)=>{
             const app=projectById(id);
-            return <a key={id} href={'#app-'+id} onClick={()=>play('appClick',i)}
+            return <a key={id} href={'#app-'+id}
               onPointerEnter={e=>{if(e.pointerType==='mouse')play('journey',i)}}
               onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))play('journey',i)}}>
               <span style={{background:app.color}}>{app.icon?<Photo file={app.icon}/>:<app.symbol aria-hidden size={19}/>}</span>
