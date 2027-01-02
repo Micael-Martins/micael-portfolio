@@ -30,8 +30,10 @@
 .ios .topbar {
   position:fixed;z-index:20;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:clamp(18px,3.3svh,44px) var(--pad);pointer-events:none;color:var(--coal);
-  transition:padding .6s var(--glide);font-size:14px;font-weight:700;
+  transition:padding .6s var(--glide),opacity .36s ease,visibility 0s;font-size:14px;font-weight:700;
 }
+.ios .topbar.phone-hidden {opacity:0;visibility:hidden;transition:padding .6s var(--glide),opacity .36s ease,visibility 0s .36s}
+@media(prefers-reduced-motion:reduce){.ios .topbar,.ios .topbar.phone-hidden{transition:none}}
 .ios .topbar :is(a,button,nav){pointer-events:auto}
 .ios :is(.menu-slot,.menu-shell){display:contents}
 .ios .mi {width:46px;height:48px;display:grid;align-items:center;transition:opacity .38s ease,visibility 0s}

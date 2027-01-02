@@ -40,7 +40,7 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
       const threshold=window.scrollY+innerHeight*.42;
       let next=0;
       while(next+1<tops.length && tops[next+1]<threshold)next++;
-      if(last!==next){last=next;setActive(next)}
+      if(last!==next){last=next;setActive(next);if(next===2)setOpen(false)}
     }
     function measure(){
       tops=sections.map(section=>section.getBoundingClientRect().top+window.scrollY);
@@ -57,7 +57,7 @@ function Header({en,toggle}: {en:number;toggle:()=>void}) {
       window.removeEventListener('resize',measure);
     };
   },[]);
-  return <header className={'topbar '+(active?'compact ':'')+(open?'expanded':'')}
+  return <header className={'topbar '+(active?'compact ':'')+(active===2?'phone-hidden ':'')+(open?'expanded':'')}
     onKeyDown={e=>{if(!opening && e.key==='Escape'){setOpen(false);menu.current?.focus()}}}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
     {opening}
