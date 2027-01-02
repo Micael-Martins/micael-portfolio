@@ -11,6 +11,7 @@ test('navigation fades during the iPhone section and returns at Journey', async 
     await page.waitForFunction(() => document.querySelector('.topbar')?.classList.contains('phone-hidden'));
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.topbar')).opacity === '0');
 
+    await page.locator('#projetos').evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
     await page.getByRole('link', { name: 'Abrir Flipp!', exact: true }).click();
     await page.locator('.phone-dialog[data-phase="opening"]').waitFor();
     assert.equal(await page.locator('.phone-dialog').evaluate(el => getComputedStyle(el).clipPath), 'none');

@@ -12,6 +12,7 @@ import type { PhoneSceneProps } from './phone-scene';
 import PhoneInk from './phone-ink';
 import {findPhoneCase} from './phone-cases';
 import PhoneLaunch from './phone-launch';
+import PhoneBoot from './phone-boot';
 import './phone.css';
 
 function AppHome({en}:{en:number}) {
@@ -29,6 +30,7 @@ function AppHome({en}:{en:number}) {
       })}
     </ul>
     <div className="phone-home-line" aria-hidden/>
+    <PhoneBoot/>
   </div>;
 }
 
@@ -109,7 +111,10 @@ export default function PhoneProjects({en}:{en:number}) {
         </div>}
         <div className={active?'phone-projected':'phone-fallback'} ref={screen}><AppHome en={en}/></div>
       </div>
-      {active && <div className="phone-instruction"><ArrowDown aria-hidden size={16}/><span>{en?'Scroll to turn':'Role para girar'}</span></div>}
+      <div className="phone-instruction"><ArrowDown aria-hidden size={16}/>
+        <span>{active ? (en?'Scroll to turn':'Role para girar') : (en?'Scroll to wake':'Role para ligar')}</span>
+        <span>{en?'Scroll to wake':'Role para ligar'}</span>
+      </div>
     </div>
     <PhoneLaunch en={en} section={section} busy={busy} onReturn={returned}/>
   </section>;
